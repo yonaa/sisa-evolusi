@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jam Pasir Embrio</title>
+<meta name="claude:search" content="Embryo hourglass explainer: zebrafish, frog, chicken and human embryos drawn across five stages from cleavage to just before birth or hatching. Slide or play through time, or see all stages in a grid like Haeckel's plate, with a schematic hourglass chart and sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Tomorrow:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#53a6a2;--asoft:rgba(83,166,162,.2);
+ --body:#8a8580;--bodyhi:#b8b2aa;--bodylo:#4a4643;--yolk:#d9b52a;--yolklo:#8a6f10;--arch:#ef8a3c;--tail:#c77dd6;--limb:#6fb0f0;--eye:#111;--heart:#d96060}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--raised:#fff;--line2:#d2d2d4;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#2b7b77;--asoft:rgba(83,166,162,.18);
+ --body:#c9bfb5;--bodyhi:#ece6df;--bodylo:#9a8f84;--yolk:#e8c64a;--yolklo:#b8941a;--arch:#c25e12;--tail:#8e3fa0;--limb:#0b5aa8;--eye:#1a1a1a;--heart:#c04848}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--text);font:15px/1.5 'Libre Franklin',system-ui,sans-serif;padding:30px;max-width:1100px}
+h1{margin:0 0 5px;font-size:30px;font-weight:700;color:var(--strong)}h2{margin:0 0 5px;font-size:20px;font-weight:600;color:var(--strong)}
+p{margin:0 0 15px;color:var(--muted)}a{color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;align-items:center}
+button{background:none;color:var(--text);border:1px solid var(--line2);border-radius:30px;padding:5px 15px;cursor:pointer;font:500 13px 'Libre Franklin',system-ui,sans-serif}
+button:hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--asoft)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{background:var(--surface);border-radius:15px;padding:20px;margin:25px 0}
+svg{width:100%;display:block}
+#cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+#cells.all{grid-template-columns:90px repeat(5,1fr);gap:8px;align-items:center}
+#cells.all .hd{font:500 12px Tomorrow,monospace;color:var(--muted);text-align:center}#cells.all .rh{font-weight:600;color:var(--strong);font-size:13px}
+.cell{background:var(--canvas);border-radius:10px;padding:10px;text-align:center}.cell b{font-weight:600;color:var(--strong);font-size:14px}.cell small{display:block;font:500 12px Tomorrow,monospace;color:var(--muted)}
+#cells.all .cell{padding:5px}
+#t{width:100%;accent-color:var(--accent);margin:15px 0 0}
+.ticks{position:relative;height:36px;font:500 12px Tomorrow,monospace;color:var(--muted)}.ticks span{position:absolute;top:0;width:19%;text-align:center;transform:translateX(-50%)}.ticks span:first-child{transform:none;text-align:start}.ticks span:last-child{transform:translateX(-100%);text-align:end}
+.note{background:var(--asoft);border-radius:10px;padding:10px;min-height:44px;color:var(--text);margin:10px 0}
+.leg{display:flex;flex-wrap:wrap;gap:5px 15px;font-size:13px;margin:10px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.sm{font:500 11px Tomorrow,monospace;fill:var(--muted)}
+.src a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:2px 0}.src a:hover{color:var(--accent)}
+.hide{display:none!important}
+@media(max-width:700px){body{padding:15px}#cells.all{grid-template-columns:60px repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<div class="bar" id="langs" style="justify-content:flex-end"></div>
+<a id="back" href="index.html"></a>
+<h1 id="ttl"></h1>
+<p id="sub"></p>
+
+<section>
+<div class="bar"><button id="mOne" aria-pressed="true"></button><button id="mAll" aria-pressed="false"></button></div>
+<div class="leg" id="leg"></div>
+<div id="cells"></div>
+<div id="ctl">
+<input type="range" id="t" min="0" max="4" step="0.01" value="2">
+<div class="ticks" id="ticks"></div>
+<div class="bar" style="margin-top:10px"><button id="play"></button><span id="scheme" style="font-size:12px;color:var(--muted)"></span></div>
+<div class="note" id="note" aria-live="polite"></div>
+</div>
+</section>
+
+<section>
+<h2 id="hgT"></h2>
+<svg id="hg" viewBox="0 0 640 150" role="img"></svg>
+</section>
+
+<section>
+<h2 id="hkT"></h2>
+<p id="hk" style="color:var(--text)"></p>
+<div class="src">
+<a href="https://doi.org/10.1007/s004290050082" target="_blank" rel="noopener">↗ Richardson et al. 1997, There is no highly conserved embryonic stage in the vertebrates, Anat Embryol</a>
+<a href="https://doi.org/10.1038/ncomms1248" target="_blank" rel="noopener">↗ Irie &amp; Kuratani 2011, Vertebrate phylotypic period during organogenesis, Nat Commun</a>
+<a href="https://doi.org/10.1038/nature09632" target="_blank" rel="noopener">↗ Domazet-Lošo &amp; Tautz 2010, Transcriptome age index mirrors ontogenetic divergence, Nature</a>
+<a href="https://doi.org/10.1038/nature09634" target="_blank" rel="noopener">↗ Kalinka et al. 2010, Gene expression divergence recapitulates the hourglass model, Nature</a>
+<a href="https://doi.org/10.1002/aja.1002030302" target="_blank" rel="noopener">↗ Kimmel et al. 1995, Stages of embryonic development of the zebrafish, Dev Dyn</a>
+<a href="https://doi.org/10.1002/jmor.1050880104" target="_blank" rel="noopener">↗ Hamburger &amp; Hamilton 1951, A series of normal stages in the development of the chick embryo, J Morphol</a>
+</div>
+</section>
+
+<script>
+const T={
+id:{t:'Jam Pasir Embrio',sub:'Embrio vertebrata mulai berbeda, menjadi paling mirip di tengah, lalu berpisah lagi sampai lahir atau menetas. Geser waktunya.',back:'← Sisa Evolusi',
+ sp:{fish:'Ikan zebra',frog:'Katak',chick:'Ayam',human:'Manusia'},st:['Pembelahan','Somit','Faringula (filotipik)','Organ & tungkai','Sebelum lahir/menetas'],
+ leg:{yolk:'Kuning telur',arch:'Lengkung faring & turunannya (insang, telinga)',tail:'Ekor',limb:'Tungkai / sirip / sayap',heart:'Jantung'},u:{h:'jam',d:'hari',w:'minggu'},
+ one:'Geser waktu',all:'Semua tahap (seperti pelat Haeckel)',play:'▶ Putar',pause:'❚❚ Jeda',scheme:'Skematis, tidak sesuai skala. Umur setelah pembuahan.',
+ n:['Pembelahan: titik awal sangat berbeda. Ikan dan ayam membelah hanya di tudung kecil di atas kuning telur, katak membelah seluruh telurnya, manusia menjadi bola berongga (blastokista) yang hampir tanpa kuning telur.',
+  'Somit: tubuh memanjang dan blok otot-tulang (somit) muncul berurutan. Masih tampak berbeda karena bentuk kuning telurnya.',
+  'Faringula: tahap paling mirip. Semua punya lengkung faring mirip insang, ekor, jantung yang menonjol, dan tunas tungkai atau sirip.',
+  'Organ & tungkai: jalan berpisah. Lengkung faring menjadi insang pada ikan dan katak, tetapi menjadi rahang, telinga, dan laring pada ayam dan manusia. Ekor manusia menyusut sekitar minggu ke-8.',
+  'Sebelum lahir/menetas: ikan dan katak menetas sebagai larva berekor, anak ayam meringkuk dalam cangkang, bayi meringkuk dalam rahim. Daun telinga manusia (oranye) berasal dari lengkung faring 1 dan 2.'],
+ hg:'Perbedaan antarspesies sepanjang perkembangan',hgY:'beda',hgMid:'paling mirip',hgNote:'skematis, mengikuti data ekspresi gen Irie & Kuratani 2011',
+ hk:'Haeckel atau bukan?',hkp:'Gambar embrio Haeckel (1874) melebih-lebihkan kemiripan. Richardson dkk. (1997) membandingkan embrio asli dan menemukan ukuran, jumlah somit, dan waktu tumbuh tungkai berbeda-beda. Namun data ekspresi gen (2010–2011) menunjukkan tahap tengah memang paling terkonservasi. Jadi kemiripannya nyata, hanya tidak sesempurna gambar Haeckel.'},
+en:{t:'The Embryo Hourglass',sub:'Vertebrate embryos start different, look most alike in the middle, then diverge again until birth or hatching. Slide through time.',back:'← Evolutionary Leftovers',
+ sp:{fish:'Zebrafish',frog:'Frog',chick:'Chicken',human:'Human'},st:['Cleavage','Somites','Pharyngula (phylotypic)','Organs & limbs','Before birth/hatching'],
+ leg:{yolk:'Yolk',arch:'Pharyngeal arches & derivatives (gills, ear)',tail:'Tail',limb:'Limbs / fins / wings',heart:'Heart'},u:{h:'h',d:'d',w:'wk'},
+ one:'Slide time',all:'All stages (like Haeckel\'s plate)',play:'▶ Play',pause:'❚❚ Pause',scheme:'Schematic, not to scale. Age after fertilisation.',
+ n:['Cleavage: very different starting points. Fish and chick divide only in a small cap on top of the yolk, the frog divides its whole egg, a human becomes a hollow ball (blastocyst) with almost no yolk.',
+  'Somites: the body lengthens and muscle-bone blocks (somites) appear one after another. They still look different because of their yolk.',
+  'Pharyngula: the most similar stage. All have gill-like pharyngeal arches, a tail, a bulging heart and limb or fin buds.',
+  'Organs & limbs: paths split. The arches become gills in fish and frog, but jaw, ear and larynx in chick and human. The human tail regresses around week 8.',
+  'Before birth/hatching: fish and frog hatch as tailed larvae, the chick is curled in its shell, the baby is curled in the womb. The human outer ear (orange) comes from pharyngeal arches 1 and 2.'],
+ hg:'Difference between species across development',hgY:'difference',hgMid:'most alike',hgNote:'schematic, after gene-expression data of Irie & Kuratani 2011',
+ hk:'Haeckel or not?',hkp:'Haeckel\'s embryo drawings (1874) exaggerated the similarity. Richardson et al. (1997) compared real embryos and found differences in size, somite number and limb timing. Yet gene-expression data (2010–2011) show the middle stage is indeed the most conserved. The similarity is real, just not as perfect as Haeckel drew it.'},
+zh:{t:'胚胎沙漏',sub:'脊椎动物胚胎起初各不相同,中期最相似,之后再次分化,直到出生或孵化。拖动时间看看。',back:'← 人体中的进化遗迹',
+ sp:{fish:'斑马鱼',frog:'青蛙',chick:'鸡',human:'人'},st:['卵裂','体节','咽胚期(系统发育型)','器官与肢体','出生/孵化前'],
+ leg:{yolk:'卵黄',arch:'咽弓及其衍生物(鳃、耳)',tail:'尾',limb:'肢/鳍/翼',heart:'心脏'},u:{h:'小时',d:'天',w:'周'},
+ one:'拖动时间',all:'全部阶段(类似海克尔图版)',play:'▶ 播放',pause:'❚❚ 暂停',scheme:'示意图,未按比例。受精后时间。',
+ n:['卵裂:起点差别很大。鱼和鸡只在卵黄顶部的小帽中分裂,青蛙整个卵都分裂,人变成几乎没有卵黄的空心球(囊胚)。','体节:身体伸长,肌肉-骨骼块(体节)依次出现。因卵黄不同,外形仍有差异。','咽胚期:最相似的阶段。都有类似鳃的咽弓、尾、突出的心脏以及肢芽或鳍芽。','器官与肢体:开始分道扬镳。咽弓在鱼和蛙中变成鳃,在鸡和人中变成颌、耳和喉。人的尾巴约在第8周退化。','出生/孵化前:鱼和蛙孵化为有尾的幼体,小鸡蜷缩在壳中,婴儿蜷缩在子宫里。人的外耳(橙色)来自第1和第2咽弓。'],
+ hg:'发育过程中物种间的差异',hgY:'差异',hgMid:'最相似',hgNote:'示意图,依据 Irie & Kuratani 2011 的基因表达数据',
+ hk:'海克尔对不对?',hkp:'海克尔(1874)的胚胎图夸大了相似性。Richardson 等(1997)比较真实胚胎,发现大小、体节数和肢体出现时间都不同。但基因表达数据(2010–2011)显示中期确实最保守。相似是真实的,只是没有海克尔画得那么完美。'},
+ja:{t:'胚の砂時計',sub:'脊椎動物の胚は最初は違い、中ごろに最も似て、誕生や孵化までにまた分かれていく。時間を動かしてみよう。',back:'← 人体に残る進化の名残',
+ sp:{fish:'ゼブラフィッシュ',frog:'カエル',chick:'ニワトリ',human:'ヒト'},st:['卵割','体節','咽頭胚(ファイロティピック)','器官と肢','誕生・孵化の直前'],
+ leg:{yolk:'卵黄',arch:'咽頭弓と派生物(エラ・耳)',tail:'尾',limb:'肢・ひれ・翼',heart:'心臓'},u:{h:'時間',d:'日',w:'週'},
+ one:'時間を動かす',all:'全段階(ヘッケルの図版風)',play:'▶ 再生',pause:'❚❚ 一時停止',scheme:'模式図、縮尺は正確ではない。受精後の時間。',
+ n:['卵割:出発点が大きく違う。魚とニワトリは卵黄の上の小さな帽子だけが分裂し、カエルは卵全体が分裂し、ヒトは卵黄がほぼない中空の球(胚盤胞)になる。','体節:体が伸び、筋肉と骨のブロック(体節)が順に現れる。卵黄の形のせいでまだ違って見える。','咽頭胚:最も似ている段階。どれもエラに似た咽頭弓、尾、膨らんだ心臓、肢芽やひれ芽を持つ。','器官と肢:道が分かれる。咽頭弓は魚とカエルではエラに、ニワトリとヒトではあご・耳・喉頭になる。ヒトの尾は8週ごろ退縮する。','誕生・孵化の直前:魚とカエルは尾のある幼生として孵化し、ヒナは殻の中で丸まり、赤ちゃんは子宮の中で丸まる。ヒトの耳介(オレンジ)は第1・第2咽頭弓に由来する。'],
+ hg:'発生を通じた種間の違い',hgY:'違い',hgMid:'最も似る',hgNote:'模式図、Irie & Kuratani 2011 の遺伝子発現データに基づく',
+ hk:'ヘッケルは正しい?',hkp:'ヘッケル(1874)の胚の図は類似を誇張していた。Richardson ら(1997)は実際の胚を比べ、大きさ・体節数・肢の出現時期の違いを示した。それでも遺伝子発現データ(2010–2011)では中期が最も保存されている。似ているのは本当だが、ヘッケルの絵ほど完全ではない。'},
+es:{t:'El reloj de arena embrionario',sub:'Los embriones de vertebrados empiezan distintos, se parecen más a mitad del desarrollo y vuelven a divergir hasta nacer o eclosionar. Desliza el tiempo.',back:'← Restos evolutivos',
+ sp:{fish:'Pez cebra',frog:'Rana',chick:'Pollo',human:'Humano'},st:['Segmentación','Somitas','Faríngula (filotípica)','Órganos y miembros','Antes de nacer/eclosionar'],
+ leg:{yolk:'Vitelo',arch:'Arcos faríngeos y derivados (branquias, oreja)',tail:'Cola',limb:'Miembros / aletas / alas',heart:'Corazón'},u:{h:'h',d:'d',w:'sem'},
+ one:'Deslizar tiempo',all:'Todas las etapas (como la lámina de Haeckel)',play:'▶ Reproducir',pause:'❚❚ Pausa',scheme:'Esquemático, no a escala. Edad tras la fecundación.',
+ n:['Segmentación: puntos de partida muy distintos. Pez y pollo se dividen solo en un pequeño casquete sobre el vitelo, la rana divide todo el huevo, el humano se vuelve una bola hueca (blastocisto) casi sin vitelo.','Somitas: el cuerpo se alarga y aparecen bloques de músculo y hueso (somitas) uno tras otro. Aún se ven distintos por su vitelo.','Faríngula: la etapa más parecida. Todos tienen arcos faríngeos parecidos a branquias, cola, corazón abultado y esbozos de miembros o aletas.','Órganos y miembros: los caminos se separan. Los arcos forman branquias en pez y rana, pero mandíbula, oído y laringe en pollo y humano. La cola humana se reabsorbe hacia la semana 8.','Antes de nacer/eclosionar: pez y rana eclosionan como larvas con cola, el pollito está enroscado en la cáscara, el bebé enroscado en el útero. La oreja humana (naranja) viene de los arcos faríngeos 1 y 2.'],
+ hg:'Diferencia entre especies a lo largo del desarrollo',hgY:'diferencia',hgMid:'más parecidos',hgNote:'esquemático, según datos de expresión génica de Irie & Kuratani 2011',
+ hk:'¿Haeckel sí o no?',hkp:'Los dibujos de Haeckel (1874) exageraban el parecido. Richardson et al. (1997) compararon embriones reales y hallaron diferencias de tamaño, número de somitas y momento de los miembros. Aun así, los datos de expresión génica (2010–2011) muestran que la etapa media es la más conservada. El parecido es real, solo que no tan perfecto como lo dibujó Haeckel.'},
+fr:{t:'Le sablier embryonnaire',sub:'Les embryons de vertébrés commencent différents, se ressemblent le plus au milieu, puis divergent jusqu\'à la naissance ou l\'éclosion. Faites glisser le temps.',back:'← Vestiges de l\'évolution',
+ sp:{fish:'Poisson-zèbre',frog:'Grenouille',chick:'Poulet',human:'Humain'},st:['Segmentation','Somites','Pharyngula (phylotypique)','Organes et membres','Avant la naissance/l\'éclosion'],
+ leg:{yolk:'Vitellus',arch:'Arcs pharyngiens et dérivés (branchies, oreille)',tail:'Queue',limb:'Membres / nageoires / ailes',heart:'Cœur'},u:{h:'h',d:'j',w:'sem'},
+ one:'Faire glisser',all:'Tous les stades (comme la planche de Haeckel)',play:'▶ Lire',pause:'❚❚ Pause',scheme:'Schéma, pas à l\'échelle. Âge après la fécondation.',
+ n:['Segmentation : départs très différents. Poisson et poulet ne se divisent que dans une petite calotte sur le vitellus, la grenouille divise tout l\'œuf, l\'humain devient une boule creuse (blastocyste) presque sans vitellus.','Somites : le corps s\'allonge et des blocs muscle-os (somites) apparaissent l\'un après l\'autre. Ils diffèrent encore à cause du vitellus.','Pharyngula : le stade le plus semblable. Tous ont des arcs pharyngiens semblables à des branchies, une queue, un cœur saillant et des bourgeons de membres ou de nageoires.','Organes et membres : les chemins se séparent. Les arcs deviennent des branchies chez le poisson et la grenouille, mais mâchoire, oreille et larynx chez le poulet et l\'humain. La queue humaine régresse vers la 8e semaine.','Avant la naissance/l\'éclosion : poisson et grenouille éclosent en larves à queue, le poussin est replié dans sa coquille, le bébé replié dans l\'utérus. L\'oreille externe humaine (orange) vient des arcs pharyngiens 1 et 2.'],
+ hg:'Différence entre espèces au cours du développement',hgY:'différence',hgMid:'les plus semblables',hgNote:'schéma, d\'après les données d\'expression génique d\'Irie & Kuratani 2011',
+ hk:'Haeckel, vrai ou faux ?',hkp:'Les dessins d\'embryons de Haeckel (1874) exagéraient la ressemblance. Richardson et al. (1997) ont comparé de vrais embryons : taille, nombre de somites et apparition des membres diffèrent. Pourtant les données d\'expression génique (2010–2011) montrent que le stade du milieu est bien le plus conservé. La ressemblance est réelle, mais pas aussi parfaite que chez Haeckel.'},
+ar:{t:'ساعة الأجنة الرملية',sub:'تبدأ أجنة الفقاريات مختلفة، وتتشابه أكثر في المنتصف، ثم تتباعد حتى الولادة أو الفقس. حرّك الزمن.',back:'بقايا التطور →',
+ sp:{fish:'سمك الزرد',frog:'ضفدع',chick:'دجاج',human:'إنسان'},st:['الانقسام','الجسيدات','البلعومية (النمطية)','الأعضاء والأطراف','قبل الولادة/الفقس'],
+ leg:{yolk:'المح',arch:'الأقواس البلعومية ومشتقاتها (خياشيم، أذن)',tail:'الذيل',limb:'أطراف / زعانف / أجنحة',heart:'القلب'},u:{h:'ساعة',d:'يوم',w:'أسبوع'},
+ one:'حرّك الزمن',all:'كل المراحل (مثل لوحة هيكل)',play:'▶ تشغيل',pause:'❚❚ إيقاف',scheme:'رسم تخطيطي، ليس بمقياس حقيقي. العمر بعد الإخصاب.',
+ n:['الانقسام: بدايات مختلفة جدًا. السمك والدجاج ينقسمان فقط في قبعة صغيرة فوق المح، والضفدع يقسم بيضته كلها، والإنسان يصبح كرة مجوفة (كيسة أريمية) شبه خالية من المح.','الجسيدات: يطول الجسم وتظهر كتل العضلات والعظام (الجسيدات) واحدة تلو الأخرى. ما زالت تبدو مختلفة بسبب المح.','البلعومية: أكثر المراحل تشابهًا. للجميع أقواس بلعومية تشبه الخياشيم وذيل وقلب بارز وبراعم أطراف أو زعانف.','الأعضاء والأطراف: تفترق الطرق. تصبح الأقواس خياشيم في السمك والضفدع، وفكًا وأذنًا وحنجرة في الدجاج والإنسان. يضمر ذيل الإنسان نحو الأسبوع الثامن.','قبل الولادة/الفقس: يفقس السمك والضفدع يرقات ذات ذيل، والكتكوت ملتفّ في قشرته، والجنين ملتفّ في الرحم. أذن الإنسان الخارجية (البرتقالية) تأتي من القوسين البلعوميين 1 و2.'],
+ hg:'الاختلاف بين الأنواع عبر مراحل النمو',hgY:'اختلاف',hgMid:'أكثر تشابهًا',hgNote:'تخطيطي، وفق بيانات التعبير الجيني لـ Irie & Kuratani 2011',
+ hk:'هل كان هيكل محقًا؟',hkp:'بالغت رسوم هيكل للأجنة (1874) في التشابه. قارن ريتشاردسون وزملاؤه (1997) أجنة حقيقية فوجدوا اختلافًا في الحجم وعدد الجسيدات وتوقيت ظهور الأطراف. ومع ذلك تُظهر بيانات التعبير الجيني (2010–2011) أن المرحلة الوسطى هي الأكثر حفظًا. التشابه حقيقي، لكنه ليس مثاليًا كما رسمه هيكل.'}};
+const NAMES={id:'Indonesia',en:'English',zh:'中文',ja:'日本語',es:'Español',fr:'Français',ar:'العربية'};
+// approx age after fertilisation per stage (Kimmel 1995, Nieuwkoop & Faber, Hamburger & Hamilton 1951, Carnegie stages)
+const AGE={fish:[[3,'h'],[12,'h'],[24,'h'],[36,'h'],[60,'h']],frog:[[7,'h'],[20,'h'],[30,'h'],[44,'h'],[50,'h']],chick:[[0,'d'],[2,'d'],[3.5,'d'],[8,'d'],[20,'d']],human:[[1,'w'],[4,'w'],[5,'w'],[8,'w'],[38,'w']]};
+
+/* ---------- drawing kit ---------- */
+const f1=n=>(+n).toFixed(1);
+const cr=(p,closed=true)=>{const n=p.length,g=i=>closed?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))];let d=`M${f1(p[0][0])},${f1(p[0][1])}`;
+  for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);d+=`C${f1(b[0]+(c[0]-a[0])/6)},${f1(b[1]+(c[1]-a[1])/6)} ${f1(c[0]-(e[0]-b[0])/6)},${f1(c[1]-(e[1]-b[1])/6)} ${f1(c[0])},${f1(c[1])}`}return d+(closed?'Z':'')};
+const tng=(c,i)=>{const a=c[Math.max(0,i-1)],b=c[Math.min(c.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]};
+const at=(c,u)=>{const n=c.length-1,x=Math.max(0,Math.min(n,u*n)),i=Math.min(Math.floor(x),n-1),f=x-i,a=c[i],b=c[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]};
+const seg=(c,u0,u1)=>{const n=c.length-1,o=[at(c,u0)];for(let i=Math.floor(u0*n)+1;i<u1*n;i++)o.push(c[i]);o.push(at(c,u1));return o};
+const tubeD=c=>{const L=[],R=[];c.forEach((p,i)=>{const[tx,ty]=tng(c,i),h=p[2]/2;L.push([p[0]-ty*h,p[1]+tx*h]);R.push([p[0]+ty*h,p[1]-tx*h])});
+  const s=c[0],e=c[c.length-1],[sx,sy]=tng(c,0),[ex,ey]=tng(c,c.length-1);return cr([...L,[e[0]+ex*e[2]*.5,e[1]+ey*e[2]*.5],...R.reverse(),[s[0]-sx*s[2]*.5,s[1]-sy*s[2]*.5]])};
+const F=k=>k==='body'?'url(#gB)':k==='yolk'?'url(#gY)':`var(--${k})`,OP=o=>o<1?` opacity="${o}"`:'';
+const LN=' stroke="var(--bodylo)" stroke-width=".8"';
+const tube=(c,k='body',o=1,line=true)=>`<path d="${tubeD(c)}" fill="${F(k)}"${OP(o)}${line&&k==='body'?LN:''}/>`;
+const blob=(p,k='body',o=1)=>`<path d="${cr(p)}" fill="${F(k)}"${OP(o)}${k==='body'?LN:''}/>`;
+const C=(x,y,r,k='body',o=1)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${F(k)}"${OP(o)}${k==='body'?LN:''}/>`;
+const E=(x,y,rx,ry,k='body',rot=0,o=1)=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${F(k)}"${rot?` transform="rotate(${rot} ${f1(x)} ${f1(y)})"`:''}${OP(o)}${k==='body'?LN:''}/>`;
+const ring=(x,y,rx,ry,dash,w=1.5)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--muted)" stroke-width="${w}" opacity=".6"${dash?' stroke-dasharray="3 4"':''}/>`;
+const line=(p,w=1,k='bodylo',o=1)=>`<path d="${cr(p,false)}" fill="none" stroke="var(--${k})" stroke-width="${w}" stroke-linecap="round"${OP(o)}/>`;
+const eye=(x,y,r)=>C(x,y,r,'eye')+C(x+r*.3,y-r*.3,r*.28,'bodyhi',.8);   // pigmented eye + lens highlight
+const optic=(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="none" stroke="var(--bodylo)" stroke-width="1.2"/>`;
+const arc=(cx,cy,r,a0,a1,ws)=>ws.map((w,i)=>{const a=(a0+(a1-a0)*i/(ws.length-1))*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a),w]});
+const somites=(c,u0,u1,n,fr=.7)=>{let s='';for(let j=0;j<n;j++){const u=u0+(u1-u0)*(j+.5)/n,p=at(c,u),q=at(c,Math.min(1,u+.005)),dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1,h=p[2]*fr/2;
+  s+=`<line x1="${f1(p[0]-dy/l*h)}" y1="${f1(p[1]+dx/l*h)}" x2="${f1(p[0]+dy/l*h)}" y2="${f1(p[1]-dx/l*h)}" stroke="var(--bodylo)" stroke-width="1" opacity=".7"/>`}return s};
+const arches=(pts,rx,ry,rot=0,o=1)=>pts.map(([x,y])=>E(x,y,rx,ry,'arch',rot,o)).join('');
+const cel=(pts,r)=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--bodylo)" stroke-width=".8" opacity=".8"/>`).join('');
+const lin=(a,b,n)=>[...Array(n)].map((_,i)=>a+(b-a)*i/(n-1));
+const tail=(c,u)=>tube(seg(c,u,1),'tail',1,false);
+
+/* ---------- drawings: 4 species x 5 stages, box -100..100 ---------- */
+const DR={
+fish:[
+ ()=>{let s=C(0,20,50,'yolk')+blob([[-46,2],[-36,-26],[0,-40],[36,-26],[46,2],[24,-10],[0,-14],[-24,-10]]);
+   return s+cel([[-28,-16],[-14,-26],[0,-30],[14,-26],[28,-16],[-8,-18],[8,-18],[-20,-6],[20,-6]],6)},
+ ()=>{const c=arc(0,10,52,150,392,lin(20,7,26));let s=C(0,10,44,'yolk')+tube(c)+somites(c,.28,.78,12)+tail(c,.82);
+   const h=c[0];return s+C(h[0]-2,h[1]+4,13)+optic(h[0]-4,h[1]+2,6)+line([[h[0]+6,h[1]-8],[c[5][0],c[5][1]]],1.2)},
+ ()=>{const c=[[-40,-10,28],[-15,-12,21],[15,-10,16],[45,-6,12],[72,-1,7],[94,4,2]];
+   return C(-30,20,27,'yolk')+E(8,22,32,9,'yolk')+tube([[8,-15,4],[45,-7,24],[72,-1,21],[97,4,5]],'body',.35,false)+tube(c)+somites(c,.2,.88,16)+tail(c,.55)
+   +C(-46,-8,18)+E(-44,-20,10,6,'body',-10)+optic(-52,-10,7)+C(-52,-10,4,'bodylo',.6)+arches([[-33,8],[-27,10],[-21,12]],2.5,5.5,-15)+C(-24,18,5,'heart')+E(-12,8,6,3.5,'limb',20)},
+ ()=>{const c=[[-48,-10,26],[-20,-11,19],[15,-9,14],[50,-5,10],[78,0,6],[98,4,2]];
+   return C(-30,20,20,'yolk')+E(0,21,26,7,'yolk')+tube([[-2,-14,4],[40,-8,24],[75,-2,22],[100,4,5]],'body',.35,false)+tube(c)+somites(c,.2,.9,18)+tail(c,.6)
+   +C(-52,-9,17)+E(-50,-21,10,6,'body',-10)+eye(-57,-11,8)+arches([[-40,8],[-34,10],[-28,11],[-22,12]],2.3,5,-15)+C(-33,22,5,'heart')+E(-20,6,10,4,'limb',25)
+   +[...Array(8)].map((_,i)=>C(-25+i*13,-3+i*.6,1.6,'eye',.6)).join('')},
+ ()=>{const c=[[-56,-9,24],[-30,-10,18],[10,-8,13],[50,-4,9],[85,0,5],[103,3,2]];
+   return E(-32,13,19,10,'yolk')+E(-6,13,18,5,'yolk')+tube([[-18,-12,4],[30,-6,26],[75,-1,26],[104,3,7]],'body',.35,false)+tube(c)+somites(c,.25,.92,20)+tail(c,.6)
+   +C(-60,-8,15)+E(-73,-2,6,4)+line([[-79,-1],[-70,2]],1)+eye(-62,-11,7.5)+arches([[-48,4],[-43,5],[-38,6],[-33,6.5],[-28,7]],1.8,4.5,-10)+C(-42,14,4,'heart')+E(-30,-1,13,5,'limb',-12)
+   +[...Array(12)].map((_,i)=>C(-24+i*10,-1+i*.35,1.5,'eye',.7)).join('')+[...Array(9)].map((_,i)=>C(-18+i*11,-15+i*.8,1.2,'eye',.5)).join('')}],
+frog:[
+ ()=>C(0,5,50,'yolk')+`<path d="M-50,5A50,50 0 0 1 50,5Q25,16 0,16Q-25,16 -50,5Z" fill="url(#gB)"${LN}/>`
+   +cel([[-30,-20],[-12,-30],[8,-30],[26,-20],[-38,-2],[-18,-10],[2,-12],[22,-8],[38,-2]],8)+cel([[-25,28],[0,34],[25,28]],13),
+ ()=>E(0,5,56,44,'yolk')+blob([[-56,2],[-48,-26],[-20,-40],[18,-40],[46,-28],[56,0],[30,-6],[-25,-6]])+line([[-50,-24],[-20,-38],[18,-38],[44,-26]],1.6,'bodylo')+line([[-48,-18],[-20,-32],[18,-32],[42,-20]],1.2,'bodylo',.7)
+   +somites([[-30,-36,10],[0,-37,10],[30,-30,10]],0,1,10,.9)+C(-50,-12,7,'body')+optic(-50,-12,4),
+ ()=>{const c=[[-48,-4,46],[-20,-8,52],[15,-6,46],[42,0,30],[60,6,14],[70,10,4]];
+   return tube(c)+E(-2,12,38,17,'yolk',0,.85)+somites(c,.32,.72,10,.5)+tail(c,.6)+eye(-52,-14,6)+E(-62,-24,8,5,'body',-20)+C(-68,8,3,'eye',.6)
+   +arches([[-38,6],[-32,8],[-26,10]],2.5,6,-10)+C(-40,20,5,'heart')},
+ ()=>{const c=[[-56,-4,40],[-30,-6,40],[5,-5,36],[35,-2,22],[70,2,12],[96,6,3]];
+   return tube([[15,-8,6],[50,-2,36],[82,3,28],[100,6,5]],'body',.35,false)+tube(c)+E(-12,8,32,13,'yolk',0,.85)+somites(c,.38,.85,14,.5)+tail(c,.55)
+   +eye(-61,-13,7)+E(-68,-24,9,5,'body',-20)+C(-76,8,3,'eye',.6)+arches([[-44,6],[-39,8],[-34,10]],3,6,-25)+C(-46,18,5,'heart')},
+ ()=>{const c=[[-60,-4,38],[-32,-6,36],[0,-5,30],[30,-2,18],[70,2,10],[102,6,2]];
+   return tube([[0,-8,6],[40,-1,40],[80,3,32],[104,6,6]],'body',.35,false)+tube(c)+E(-20,8,30,11,'yolk',0,.85)+somites(c,.42,.88,16,.5)+tail(c,.5)
+   +eye(-64,-12,7.5)+E(-72,-22,9,5,'body',-20)+C(-80,6,3,'eye',.6)+line([[-82,0],[-74,3]],1.2)
+   +tube([[-44,6,4],[-40,16,3],[-44,24,2]],'arch')+tube([[-38,8,4],[-33,18,3],[-36,27,2]],'arch')+tube([[-32,9,4],[-26,18,3],[-27,26,2]],'arch')+C(-50,16,5,'heart')
+   +[...Array(10)].map((_,i)=>C(-34+i*11,-16+i*.9,1.4,'eye',.55)).join('')}],
+chick:[
+ ()=>ring(0,0,70,90,false,2)+C(0,12,56,'yolk')+C(0,12,16,'yolklo',.35)+E(0,-42,18,4.5)+cel([[-10,-43],[0,-43],[10,-43]],3),
+ ()=>{const c=[[-56,-14,22],[-34,-18,14],[0,-19,11],[35,-17,9],[58,-14,5]];
+   return C(0,112,92,'yolk')+`<path d="M-80,60Q0,-60 80,60" fill="none" stroke="var(--heart)" stroke-width="1" opacity=".35"/>`+E(0,-17,78,22,'body',0,.25)
+   +tube(c)+somites(c,.3,.85,12)+C(-58,-15,13)+optic(-62,-15,6)+E(-40,-3,8,6,'heart')},
+ ()=>{const c=arc(0,0,34,155,418,[...lin(26,16,18),...lin(15,3,10)]);const h=c[0],at2=i=>[c[i][0]*.66,c[i][1]*.66];
+   return C(8,96,46,'yolk')+tube([[2,22,9],[6,52,7]])+tube(c)+somites(c,.32,.72,14,.6)+tail(c,.72)
+   +C(h[0]-8,h[1]+6,22)+C(h[0]-16,h[1]-8,12)+eye(h[0]-13,h[1]+6,8)+arches([at2(1),at2(2),at2(3),at2(4)].map(([x,y])=>[x-4,y+4]),3,6.5,-30)
+   +E(-6,12,12,11,'heart')+E(at2(10)[0]*1.05,at2(10)[1]*1.05,8,4.5,'limb',-10)+E(at2(19)[0],at2(19)[1],8,4.5,'limb',60)},
+ ()=>C(22,74,24,'yolk')+tube([[14,34,8],[20,52,6]])+E(14,14,36,30)+tube([[-24,-14,20],[-8,2,26],[10,8,26]],'body',1,false)
+   +C(-30,-36,26)+eye(-36,-38,13)+blob([[-54,-32],[-68,-24],[-52,-22]])+E(-22,-56,10,6,'body',20)
+   +tube([[0,-2,11],[16,10,9],[26,22,5]],'limb')+tube([[26,30,11],[20,46,7],[30,56,4]],'limb')+line([[30,56],[38,60]],2,'limb')+line([[30,56],[34,64]],2,'limb')
+   +E(50,6,7,4,'tail',-20)+C(-10,14,6,'heart',.8)+[...Array(14)].map((_,i)=>C(-2+(i%5)*10,-6+Math.floor(i/5)*10,1.2,'bodylo',.6)).join(''),
+ ()=>ring(0,0,72,92,false,2)+`<path d="M-50,-66Q0,-84 50,-66" fill="none" stroke="var(--muted)" stroke-width="1.2" opacity=".6"/>`
+   +blob([[-34,-50],[0,-62],[38,-48],[56,-10],[54,36],[28,68],[-14,74],[-46,50],[-56,8],[-48,-28]])
+   +[...Array(22)].map((_,i)=>line([[-30+(i%6)*15,-30+Math.floor(i/6)*22],[-26+(i%6)*15,-22+Math.floor(i/6)*22]],1,'bodylo',.6)).join('')
+   +E(16,-4,26,40,'limb',-18,.9)+line([[2,-30],[14,0],[22,30]],1.2,'canvas',.4)+line([[12,-34],[24,-4],[32,24]],1.2,'canvas',.4)
+   +C(-26,-36,20)+eye(-32,-40,6)+blob([[-40,-48],[-34,-70],[-26,-52]],'yolklo')
+   +tube([[24,42,12],[0,52,9],[-22,44,6]],'limb')+line([[-22,44],[-34,36]],2,'limb')+line([[-22,44],[-34,46]],2,'limb')+line([[-22,44],[-30,54]],2,'limb')+C(0,30,10,'yolk',.6)],
+human:[
+ ()=>ring(0,0,56,56,true)+`<circle r="45" fill="none" stroke="url(#gB)" stroke-width="7"/>`+blob([[-22,-36],[0,-44],[22,-36],[18,-20],[0,-16],[-18,-20]])
+   +cel([[-10,-32],[4,-34],[14,-26],[-4,-24]],5)+[...Array(16)].map((_,i)=>{const a=i/16*6.283;return `<line x1="${f1(41.5*Math.cos(a))}" y1="${f1(41.5*Math.sin(a))}" x2="${f1(48.5*Math.cos(a))}" y2="${f1(48.5*Math.sin(a))}" stroke="var(--bodylo)" stroke-width=".8"/>`}).join(''),
+ ()=>{const c=arc(0,0,44,190,372,lin(28,8,24));const h=c[0];
+   return tube([[4,30,7],[8,48,6]])+C(10,62,15,'yolk')+tube(c)+somites(c,.22,.8,16)+tail(c,.86)+C(h[0]+2,h[1]-6,18)+optic(h[0]-2,h[1]-6,5)
+   +line([[h[0]+8,h[1]-22],[c[6][0],c[6][1]-12],[c[14][0],c[14][1]-10]],1.4,'bodylo',.8)+arches([[h[0]+12,h[1]+12],[h[0]+18,h[1]+16]],3,5.5,-20)+E(-14,18,13,11,'heart')},
+ ()=>{const c=arc(0,2,32,160,422,[...lin(32,20,16),...lin(19,3,12)]);const h=c[0],at2=(i,k=.6)=>[c[i][0]*k,2+(c[i][1]-2)*k];
+   return C(34,68,10,'yolk')+tube([[8,22,8],[28,60,4]])+tube(c)+somites(c,.3,.74,14,.6)+tail(c,.76)
+   +C(h[0]-4,h[1]-2,27)+C(h[0]+4,h[1]-20,14)+eye(h[0]-14,h[1]+2,4.5)+arches([[h[0]+6,h[1]+18],[h[0]+12,h[1]+22],[h[0]+18,h[1]+24],[h[0]+23,h[1]+24]],3,6.5,-30)
+   +E(-6,16,15,13,'heart')+E(at2(10)[0],at2(10)[1],9,5,'limb',-15)+E(at2(19,.55)[0],at2(19,.55)[1],9,5,'limb',60)},
+ ()=>tube([[10,30,7],[36,52,6],[48,78,6]],'body',.7)+blob([[-12,-6],[14,-10],[30,8],[32,32],[18,46],[-6,40],[-18,18]])
+   +tube([[-14,-14,22],[-4,4,24]],'body',1,false)+C(-14,-34,32)+eye(-30,-34,4.5)+line([[-38,-24],[-34,-21]],1.5)+E(-4,-26,4,6.5,'arch')+line([[-30,-54],[-8,-62],[12,-52]],1,'bodylo',.5)
+   +tube([[-6,2,11],[-18,16,9],[-26,20,7]],'limb')+C(-30,22,6.5,'limb')+[...Array(4)].map((_,i)=>line([[-31,22],[-38+i*2,16+i*4]],1.4,'limb')).join('')
+   +tube([[22,34,14],[6,52,10],[-10,54,8]],'limb')+E(-14,52,6,8,'limb',20)+C(4,14,6,'heart',.7),
+ ()=>ring(0,0,74,94,true)+tube([[6,12,6],[36,8,6],[52,36,6],[44,70,6]],'body',.6)
+   +blob([[-32,34],[-46,-4],[-38,-44],[-8,-70],[26,-62],[44,-30],[40,6],[22,30]])+C(-6,54,31)
+   +line([[-18,56],[-10,60]],1.6)+E(12,50,4.5,7.5,'arch')+line([[-30,40],[-16,32],[0,30]],1,'bodylo',.4)+line([[-26,72],[-14,80],[2,80]],1,'bodylo',.5)
+   +tube([[30,-48,22],[14,-22,18],[-6,-12,14]],'limb')+tube([[-6,-12,13],[10,4,11],[30,-6,9]],'limb')+E(34,-10,6,10,'limb',30)
+   +tube([[18,20,11],[2,24,9],[-14,20,8]],'limb')+C(-18,18,6.5,'limb')]};
+let DRS;
+const D=x=>.18+.82*((x-2)/2)**2;// schematic divergence, minimum at phylotypic stage
+
+const st={lang:localStorage.evoLang||(T[(navigator.language||'id').slice(0,2)]?navigator.language.slice(0,2):'id'),t:2,play:0,all:location.hash==='#all'};
+{const h=parseFloat(location.hash.slice(1));if(!isNaN(h))st.t=Math.min(4,Math.max(0,h))}
+const DEFS='<defs><radialGradient id="gB" cx=".35" cy=".3" r=".9"><stop offset="0" style="stop-color:var(--bodyhi)"/><stop offset=".55" style="stop-color:var(--body)"/><stop offset="1" style="stop-color:var(--bodylo)"/></radialGradient><radialGradient id="gY" cx=".35" cy=".3" r=".9"><stop offset="0" style="stop-color:var(--yolk)"/><stop offset="1" style="stop-color:var(--yolklo)"/></radialGradient></defs>';
+const svg=(inner,lab)=>`<svg viewBox="-100 -100 200 200" role="img" aria-label="${lab}">${DEFS}${inner}</svg>`;
+const age=(k,i)=>{const[a,u]=AGE[k][i];return `~${a} ${T[st.lang].u[u]}`};
+function draw(){
+  const N=T[st.lang];
+  if(st.all){cells.innerHTML='<div></div>'+N.st.map(s=>`<div class="hd">${s}</div>`).join('')+Object.keys(DR).map(k=>`<div class="rh">${N.sp[k]}</div>`+DRS[k].map((d,i)=>`<div class="cell">${svg(d,N.sp[k]+', '+N.st[i])}<small>${age(k,i)}</small></div>`).join('')).join('');return}
+  const t=st.t,i=Math.min(Math.floor(t),3),f=Math.max(0,Math.min(1,(t-i-.4)/.2)),si=Math.round(t);// short fade near midpoint, no long double exposure
+  cells.innerHTML=Object.keys(DR).map(k=>`<div class="cell">${svg((f<1?`<g opacity="${f1(1-f)}">${DRS[k][i]}</g>`:'')+(f>0?`<g opacity="${f1(f)}">${DRS[k][i+1]}</g>`:''),N.sp[k]+', '+N.st[si])}<b>${N.sp[k]}</b><small>${age(k,si)}</small></div>`).join('');
+  note.textContent=N.n[si];
+  const x=40+t/4*560;hgCur.setAttribute('x1',x);hgCur.setAttribute('x2',x);
+}
+function build(){
+  const N=T[st.lang];document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';
+  document.title=ttl.textContent=N.t;sub.textContent=N.sub;back.textContent=N.back;scheme.textContent=N.scheme;play.textContent=st.play?N.pause:N.play;mOne.textContent=N.one;mAll.textContent=N.all;
+  mOne.setAttribute('aria-pressed',!st.all);mAll.setAttribute('aria-pressed',st.all);cells.classList.toggle('all',st.all);ctl.classList.toggle('hide',st.all);
+  langs.innerHTML=Object.entries(NAMES).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===st.lang}">${v}</button>`).join('');
+  leg.innerHTML=Object.entries(N.leg).map(([k,v])=>`<span><i style="background:var(--${k})"></i>${v}</span>`).join('');
+  ticks.innerHTML=N.st.map((s,i)=>`<span style="inset-inline-start:${i*25}%">${s}</span>`).join('');t.setAttribute('aria-label',N.t);
+  hgT.textContent=N.hg;hk.textContent=N.hkp;hkT.textContent=N.hk;hg.setAttribute('aria-label',N.hg+'. '+N.hgNote);
+  const pts=[...Array(41)].map((_,i)=>{const x=i/10;return[40+x/4*560,D(x)*50]});
+  hg.innerHTML=`<path d="M${pts.map(([x,d])=>x+','+f1(70-d)).join('L')}L${pts.reverse().map(([x,d])=>x+','+f1(70+d)).join('L')}Z" fill="var(--asoft)" stroke="var(--accent)"/>
+   <line id="hgCur" y1="10" y2="130" stroke="var(--strong)" stroke-width="2"/>
+   <text class="sm" x="320" y="${70-D(2)*50-6}" text-anchor="middle">${N.hgMid}</text>
+   ${N.st.map((s,i)=>`<text class="sm" x="${40+i*140}" y="145" text-anchor="${['start','middle','middle','middle','end'][i]}">${s}</text>`).join('')}
+   <text class="sm" x="40" y="12">↕ ${N.hgY} · ${N.hgNote}</text>`;
+  draw();
+}
+DRS=Object.fromEntries(Object.entries(DR).map(([k,a])=>[k,a.map(fn=>fn())]));
+langs.onclick=e=>{const k=e.target.dataset.k;if(k){st.lang=localStorage.evoLang=k;build()}};
+mOne.onclick=()=>{st.all=false;build()};mAll.onclick=()=>{st.all=true;build()};
+t.oninput=()=>{st.t=+t.value;draw()};
+let raf;play.onclick=()=>{st.play=!st.play;play.textContent=T[st.lang][st.play?'pause':'play'];if(st.play){if(st.t>=4)st.t=0;let last=performance.now();
+  const step=n=>{st.t=Math.min(4,st.t+(n-last)/2500);last=n;t.value=st.t;draw();if(st.t<4&&st.play)raf=requestAnimationFrame(step);else{st.play=0;play.textContent=T[st.lang].play}};raf=requestAnimationFrame(step)}else cancelAnimationFrame(raf)};
+t.value=st.t;build();
+</script>
+</body>
+</html>

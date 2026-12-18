@@ -1,0 +1,588 @@
+{
+ "eras": [
+  {
+   "id": "fish",
+   "label": "Ikan",
+   "ma": 500
+  },
+  {
+   "id": "lobe",
+   "label": "Ikan berparu",
+   "ma": 400
+  },
+  {
+   "id": "tetra",
+   "label": "Tetrapoda/amfibi",
+   "ma": 370
+  },
+  {
+   "id": "amniote",
+   "label": "Amniota",
+   "ma": 320
+  },
+  {
+   "id": "synapsid",
+   "label": "Sinapsida",
+   "ma": 250
+  },
+  {
+   "id": "mammal",
+   "label": "Mamalia",
+   "ma": 200
+  },
+  {
+   "id": "primate",
+   "label": "Primata",
+   "ma": 60
+  },
+  {
+   "id": "ape",
+   "label": "Kera besar",
+   "ma": 25
+  },
+  {
+   "id": "hominin",
+   "label": "Hominin",
+   "ma": 6
+  }
+ ],
+ "ev": {
+  "K": "Kuat",
+  "H": "Hipotesis",
+  "D": "Diperdebatkan",
+  "M": "Mitos"
+ },
+ "items": [
+  {
+   "id": "goosebumps",
+   "n": "Merinding",
+   "g": "see",
+   "b": "skin",
+   "era": "mammal",
+   "ev": "K",
+   "why": "Otot arrector pili menegakkan bulu: hangat & tampak besar. Bulu manusia tipis, efek hilang.",
+   "try": "Ingat lagu yang bikin merinding.",
+   "src": [
+    {
+     "t": "Shwartz et al. 2020, Cell",
+     "u": "https://doi.org/10.1016/j.cell.2020.06.031"
+    }
+   ]
+  },
+  {
+   "id": "ear-muscle",
+   "n": "Otot telinga",
+   "g": "see",
+   "b": "ear",
+   "era": "mammal",
+   "ev": "K",
+   "why": "Mamalia memutar telinga ke suara. Otot manusia masih berkedut ke arah suara.",
+   "try": "Coba gerakkan telinga di depan cermin.",
+   "src": [
+    {
+     "t": "Strauss et al. 2020, eLife",
+     "u": "https://doi.org/10.7554/eLife.54536"
+    },
+    {
+     "t": "Hackley 2015, Psychophysiology",
+     "u": "https://doi.org/10.1111/psyp.12501"
+    }
+   ]
+  },
+  {
+   "id": "plica",
+   "n": "Plica semilunaris",
+   "g": "see",
+   "b": "eye",
+   "era": "amniote",
+   "ev": "D",
+   "why": "Lipatan sudut mata, sisa kelopak ketiga (membran niktitans) burung/reptil/kucing.",
+   "try": "Lihat sudut dalam mata di cermin.",
+   "src": [
+    {
+     "t": "Atavistic and vestigial structures, Anat Sci Int 2023",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/36680662/"
+    }
+   ]
+  },
+  {
+   "id": "palmaris",
+   "n": "Palmaris longus",
+   "g": "see",
+   "b": "arm",
+   "era": "primate",
+   "ev": "K",
+   "why": "Otot untuk memanjat. ~15% orang tak punya, genggaman tetap normal.",
+   "try": "Tempel jempol ke kelingking, tekuk pergelangan: ada tendon tengah?",
+   "src": [
+    {
+     "t": "Palmaris longus agenesis meta-analysis, Clin Anat 2013",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/23825029/"
+    }
+   ]
+  },
+  {
+   "id": "coccyx",
+   "n": "Tulang ekor",
+   "g": "see",
+   "b": "back",
+   "era": "ape",
+   "ev": "K",
+   "why": "Ekor hilang pada kera besar (mutasi TBXT). Embrio manusia masih punya ekor s/d minggu 8.",
+   "try": "Raba ujung tulang belakang.",
+   "src": [
+    {
+     "t": "Xia et al. 2024, Nature",
+     "u": "https://doi.org/10.1038/s41586-024-07095-8"
+    }
+   ]
+  },
+  {
+   "id": "wisdom",
+   "n": "Gigi bungsu",
+   "g": "see",
+   "b": "mouth",
+   "era": "hominin",
+   "ev": "K",
+   "why": "Rahang menyusut, gigi ketiga tak muat: tumbuh miring/tak muncul.",
+   "src": [
+    {
+     "t": "Third molar agenesis & craniofacial form, Eur J Orthod 2024",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/37870430/"
+    }
+   ]
+  },
+  {
+   "id": "darwin-tubercle",
+   "n": "Darwin's tubercle",
+   "g": "see",
+   "b": "ear",
+   "era": "primate",
+   "ev": "D",
+   "why": "Tonjolan lipatan telinga, diduga sisa ujung telinga runcing.",
+   "try": "Raba tepi atas telinga.",
+   "src": [
+    {
+     "t": "Darwin's Tubercle: review, Dermatol Ther 2016",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/27055539/"
+    }
+   ]
+  },
+  {
+   "id": "preauricular",
+   "n": "Sinus preauricular",
+   "g": "see",
+   "b": "ear",
+   "era": "fish",
+   "ev": "K",
+   "why": "Lubang kecil depan telinga, sisa sambungan lengkung faring (mirip insang) embrio.",
+   "src": [
+    {
+     "t": "Preauricular sinus: review, Int J Pediatr Otorhinolaryngol 2005",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/16125253/"
+    }
+   ]
+  },
+  {
+   "id": "extra-nipple",
+   "n": "Puting tambahan",
+   "g": "see",
+   "b": "chest",
+   "era": "mammal",
+   "ev": "K",
+   "why": "Atavisme garis susu ketiak-selangkangan; mamalia lain punya puting berderet.",
+   "src": [
+    {
+     "t": "Polythelia as atavism, Int J Surg Pathol 2025",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/40396943/"
+    }
+   ]
+  },
+  {
+   "id": "grasp",
+   "n": "Refleks genggam bayi",
+   "g": "see",
+   "b": "hand",
+   "era": "primate",
+   "ev": "K",
+   "why": "Bayi primata berpegangan pada bulu induk. Kaki bayi juga menggenggam.",
+   "src": [
+    {
+     "t": "Primitive reflexes review, Pediatr Neurol 2004",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/15246484/"
+    }
+   ]
+  },
+  {
+   "id": "moro",
+   "n": "Refleks Moro",
+   "g": "see",
+   "b": "whole",
+   "era": "primate",
+   "ev": "H",
+   "why": "Bayi kaget merentang lalu memeluk, diduga meraih induk. Teori lain: sinyal minta digendong.",
+   "src": [
+    {
+     "t": "Futagi et al. 2012: grasp & Moro reflexes",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/22778756/"
+    },
+    {
+     "t": "Moro reaction as nonverbal communication, 2017",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/28222331/"
+    }
+   ]
+  },
+  {
+   "id": "blind-spot",
+   "n": "Titik buta",
+   "g": "see",
+   "b": "eye",
+   "era": "fish",
+   "ev": "K",
+   "why": "Retina vertebrata terbalik, saraf menembus retina. Mata gurita tanpa titik buta.",
+   "try": "Tes titik buta: tutup satu mata, titik hilang.",
+   "src": [
+    {
+     "t": "Lamb et al. 2007, Nat Rev Neurosci",
+     "u": "https://doi.org/10.1038/nrn2283"
+    }
+   ]
+  },
+  {
+   "id": "hiccup",
+   "n": "Cegukan",
+   "g": "feel",
+   "b": "chest",
+   "era": "tetra",
+   "ev": "H",
+   "why": "Pola saraf mirip napas insang+paru berudu (Straus 2003). Alternatif: refleks buang udara lambung bayi.",
+   "src": [
+    {
+     "t": "Straus et al. 2003, BioEssays",
+     "u": "https://doi.org/10.1002/bies.10224"
+    }
+   ]
+  },
+  {
+   "id": "phrenic",
+   "n": "Saraf diafragma dari leher",
+   "g": "feel",
+   "b": "neck",
+   "era": "fish",
+   "ev": "K",
+   "why": "Otot napas berasal dari daerah leher lalu turun; saraf ikut panjang. Masalah diafragma terasa di bahu.",
+   "src": [
+    {
+     "t": "Origin of the mammalian diaphragm, Evol Dev 2012",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/22947313/"
+    }
+   ]
+  },
+  {
+   "id": "choking",
+   "n": "Tersedak",
+   "g": "feel",
+   "b": "neck",
+   "era": "lobe",
+   "ev": "K",
+   "why": "Paru tumbuh dari tabung cerna ikan berparu: jalur napas & makan bersilang.",
+   "src": [
+    {
+     "t": "Aerodigestive tract: evolutionary view, Am J Med 1997",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/9422615/"
+    }
+   ]
+  },
+  {
+   "id": "hernia",
+   "n": "Hernia inguinal",
+   "g": "feel",
+   "b": "groin",
+   "era": "mammal",
+   "ev": "K",
+   "why": "Gonad ikan di dada; testis mamalia turun keluar, tinggalkan jalur lemah.",
+   "src": [
+    {
+     "t": "Hutson 2005, J Pediatr Urol",
+     "u": "https://doi.org/10.1016/j.jpurol.2004.11.001"
+    }
+   ]
+  },
+  {
+   "id": "ossicles",
+   "n": "Tulang pendengaran",
+   "g": "feel",
+   "b": "ear",
+   "era": "synapsid",
+   "ev": "K",
+   "why": "Martil & landasan dulu tulang rahang reptil purba, lebih jauh dari lengkung insang.",
+   "src": [
+    {
+     "t": "Anthwal et al. 2012, J Anatomy",
+     "u": "https://doi.org/10.1111/j.1469-7580.2012.01526.x"
+    }
+   ]
+  },
+  {
+   "id": "diving",
+   "n": "Refleks menyelam",
+   "g": "feel",
+   "b": "head",
+   "era": "mammal",
+   "ev": "K",
+   "why": "Wajah di air dingin: jantung melambat otomatis, seperti mamalia laut.",
+   "try": "Basuh wajah air dingin, rasakan nadi.",
+   "src": [
+    {
+     "t": "Panneton 2013, Physiology",
+     "u": "https://doi.org/10.1152/physiol.00020.2013"
+    }
+   ]
+  },
+  {
+   "id": "hypnic",
+   "n": "Sentakan mau tidur",
+   "g": "feel",
+   "b": "whole",
+   "era": "primate",
+   "ev": "D",
+   "why": "Diduga alarm jatuh primata tidur di pohon.",
+   "src": [
+    {
+     "t": "Sleep-related movement: hypnic jerks 2018, Curr Sleep Med Rep",
+     "u": "https://doi.org/10.1007/s40675-018-0104-9"
+    }
+   ]
+  },
+  {
+   "id": "prune",
+   "n": "Jari keriput di air",
+   "g": "feel",
+   "b": "hand",
+   "era": null,
+   "ev": "D",
+   "why": "Dikendalikan saraf; diduga bantu genggam basah.",
+   "src": [
+    {
+     "t": "Kareklas et al. 2013, Biology Letters",
+     "u": "https://doi.org/10.1098/rsbl.2012.0999"
+    }
+   ]
+  },
+  {
+   "id": "back-pain",
+   "n": "Sakit punggung & lutut",
+   "g": "feel",
+   "b": "back",
+   "era": "hominin",
+   "ev": "K",
+   "why": "Tulang belakang hewan berkaki empat dipaksa tegak.",
+   "src": [
+    {
+     "t": "Whitcome et al. 2007, Nature",
+     "u": "https://doi.org/10.1038/nature06342"
+    },
+    {
+     "t": "Plomp et al. 2015, BMC Evol Biol",
+     "u": "https://doi.org/10.1186/s12862-015-0336-y"
+    }
+   ]
+  },
+  {
+   "id": "vit-c",
+   "n": "Butuh vitamin C",
+   "g": "feel",
+   "b": "dna",
+   "era": "primate",
+   "ev": "K",
+   "why": "Gen GULO rusak, kita bisa skorbut. Anjing tidak.",
+   "src": [
+    {
+     "t": "Drouin et al. 2011, Curr Genomics",
+     "u": "https://doi.org/10.2174/138920211796429736"
+    }
+   ]
+  },
+  {
+   "id": "rln",
+   "n": "Saraf laring memutar",
+   "g": "hidden",
+   "b": "neck",
+   "era": "fish",
+   "ev": "K",
+   "why": "Saraf pita suara turun ke dada, memutar aorta, naik lagi: sisa arteri insang. Jerapah ~4 m.",
+   "src": [
+    {
+     "t": "McGill Office for Science and Society",
+     "u": "https://www.mcgill.ca/oss/node/9120"
+    },
+    {
+     "t": "Recurrent laryngeal nerve in man & giraffe, Acta Otolaryngol 1981",
+     "u": "https://pubmed.ncbi.nlm.nih.gov/7023176/"
+    }
+   ]
+  },
+  {
+   "id": "plantaris",
+   "n": "Otot plantaris",
+   "g": "hidden",
+   "b": "leg",
+   "era": "primate",
+   "ev": "D",
+   "why": "Dulu dianggap sisa kaki penggenggam; absen di ~4-22% orang. Studi baru: mungkin punya fungsi sensorik, bukan vestigial.",
+   "src": [
+    {
+     "t": "Plantaris not vestigial?, Surg Radiol Anat 2020",
+     "u": "https://doi.org/10.1007/s00276-020-02478-8"
+    },
+    {
+     "t": "Plantaris absent in ~22% of limbs, Sci Rep 2021",
+     "u": "https://doi.org/10.1038/s41598-021-96391-8"
+    }
+   ]
+  },
+  {
+   "id": "appendix",
+   "n": "Usus buntu",
+   "g": "hidden",
+   "b": "belly",
+   "era": "mammal",
+   "ev": "D",
+   "why": "Sekum menyusut, tapi punya fungsi imun. Bukan 'tak berguna'.",
+   "src": [
+    {
+     "t": "Smith et al. 2009, J Evol Biol",
+     "u": "https://doi.org/10.1111/j.1420-9101.2009.01809.x"
+    }
+   ]
+  },
+  {
+   "id": "arches",
+   "n": "Lengkung faring embrio",
+   "g": "embryo",
+   "b": "neck",
+   "era": "fish",
+   "ev": "K",
+   "why": "Mirip insang minggu 4; jadi rahang, telinga tengah, laring, tiroid.",
+   "src": [
+    {
+     "t": "Graham 2001, J Anatomy",
+     "u": "https://doi.org/10.1046/j.1469-7580.2001.19910133.x"
+    }
+   ]
+  },
+  {
+   "id": "embryo-tail",
+   "n": "Ekor embrio",
+   "g": "embryo",
+   "b": "back",
+   "era": "ape",
+   "ev": "K",
+   "why": "Tumbuh lalu menyusut jadi tulang ekor.",
+   "src": [
+    {
+     "t": "Xia et al. 2024, Nature",
+     "u": "https://doi.org/10.1038/s41586-024-07095-8"
+    }
+   ]
+  },
+  {
+   "id": "lanugo",
+   "n": "Lanugo",
+   "g": "embryo",
+   "b": "skin",
+   "era": "mammal",
+   "ev": "K",
+   "why": "Bulu halus seluruh tubuh janin, rontok sebelum lahir.",
+   "src": [
+    {
+     "t": "UNSW Embryology: Hair Development",
+     "u": "https://embryology.med.unsw.edu.au/embryology/index.php/Integumentary_System_-_Hair_Development"
+    },
+    {
+     "t": "Cleveland Clinic: Lanugo",
+     "u": "https://my.clevelandclinic.org/health/body/22487-lanugo"
+    }
+   ]
+  },
+  {
+   "id": "yolk",
+   "n": "Kantung kuning telur",
+   "g": "embryo",
+   "b": "belly",
+   "era": "amniote",
+   "ev": "K",
+   "why": "Hampir kosong; gen kuning telur (VIT) masih ada tapi rusak.",
+   "src": [
+    {
+     "t": "Brawand et al. 2008, PLoS Biol",
+     "u": "https://doi.org/10.1371/journal.pbio.0060063"
+    }
+   ]
+  },
+  {
+   "id": "olfactory",
+   "n": "Gen penciuman mati",
+   "g": "genome",
+   "b": "dna",
+   "era": "primate",
+   "ev": "K",
+   "why": "~Separuh gen reseptor bau jadi pseudogen.",
+   "src": [
+    {
+     "t": "Gilad et al. 2004, PLoS Biol",
+     "u": "https://doi.org/10.1371/journal.pbio.0020005"
+    }
+   ]
+  },
+  {
+   "id": "erv",
+   "n": "Virus purba di DNA",
+   "g": "genome",
+   "b": "dna",
+   "era": null,
+   "ev": "K",
+   "why": "~8% genom = sisa retrovirus endogen.",
+   "src": [
+    {
+     "t": "Human Genome Consortium 2001, Nature",
+     "u": "https://doi.org/10.1038/35057062"
+    }
+   ]
+  },
+  {
+   "id": "male-nipple",
+   "n": "Puting pria",
+   "g": "myth",
+   "b": "chest",
+   "era": null,
+   "ev": "M",
+   "why": "Bukan sisa evolusi: terbentuk sebelum jenis kelamin ditentukan.",
+   "src": [
+    {
+     "t": "Live Science: Why do men have nipples?",
+     "u": "https://www.livescience.com/32467-why-do-men-have-nipples.html"
+    },
+    {
+     "t": "UNSW Sydney newsroom 2019",
+     "u": "https://www.unsw.edu.au/newsroom/news/2019/09/why-do-men-have-nipples"
+    }
+   ]
+  },
+  {
+   "id": "tonsil",
+   "n": "Amandel",
+   "g": "myth",
+   "b": "mouth",
+   "era": null,
+   "ev": "M",
+   "why": "Bukan sisa evolusi: organ imun aktif.",
+   "src": [
+    {
+     "t": "Regionalized immune function of tonsils 1999, Immunol Today",
+     "u": "https://doi.org/10.1016/s0167-5699(99)01498-x"
+    }
+   ]
+  }
+ ]
+}

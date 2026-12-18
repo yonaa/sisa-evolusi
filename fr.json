@@ -1,0 +1,196 @@
+{
+ "ui": {
+  "title": "Vestiges évolutifs dans le corps humain",
+  "sub": "Des traces de nos ancêtres que vous pouvez encore voir et sentir. Classées de la plus ancienne à la plus récente.",
+  "try": "Essayez",
+  "items": "éléments",
+  "ma": "Ma",
+  "allEv": "Toutes les preuves",
+  "g": {
+   "all": "Tous",
+   "see": "Visibles",
+   "feel": "Ressentis",
+   "hidden": "Cachés",
+   "embryo": "Embryon",
+   "genome": "Génome",
+   "myth": "Mythe"
+  },
+  "b": {
+   "all": "Toutes les parties",
+   "head": "Tête",
+   "eye": "Œil",
+   "ear": "Oreille",
+   "mouth": "Bouche",
+   "neck": "Cou",
+   "chest": "Thorax",
+   "arm": "Bras",
+   "hand": "Main",
+   "belly": "Abdomen",
+   "back": "Dos/queue",
+   "groin": "Aine",
+   "leg": "Jambe",
+   "skin": "Peau",
+   "whole": "Corps entier",
+   "dna": "ADN"
+  }
+ },
+ "ev": {
+  "K": "Solide",
+  "H": "Hypothèse",
+  "D": "Débattu",
+  "M": "Mythe"
+ },
+ "eras": {
+  "fish": "Poissons",
+  "lobe": "Poissons à nageoires charnues",
+  "tetra": "Tétrapodes/amphibiens",
+  "amniote": "Amniotes",
+  "synapsid": "Synapsides",
+  "mammal": "Mammifères",
+  "primate": "Primates",
+  "ape": "Grands singes",
+  "hominin": "Hominines"
+ },
+ "items": {
+  "goosebumps": {
+   "n": "Chair de poule",
+   "why": "Les muscles arrecteurs des poils dressent le pelage pour retenir la chaleur et paraître plus gros. Les poils humains sont trop fins : l'effet est perdu.",
+   "try": "Repensez à une chanson qui vous donne des frissons."
+  },
+  "ear-muscle": {
+   "n": "Muscles de l'oreille",
+   "why": "Les mammifères orientent leurs oreilles vers les sons. Les muscles de l'oreille humaine se contractent encore vers les sons.",
+   "try": "Bougez vos oreilles devant un miroir."
+  },
+  "plica": {
+   "n": "Repli semi-lunaire",
+   "why": "Pli au coin de l'œil, vestige de la troisième paupière (membrane nictitante) des oiseaux, des reptiles et des chats.",
+   "try": "Regardez le coin interne de votre œil dans un miroir."
+  },
+  "palmaris": {
+   "n": "Muscle long palmaire",
+   "why": "Un muscle de grimpeur. ~15 % des gens en sont dépourvus, sans perte de force de préhension.",
+   "try": "Joignez le pouce et le petit doigt et fléchissez le poignet : voyez-vous un tendon central ?"
+  },
+  "coccyx": {
+   "n": "Coccyx",
+   "why": "Queue perdue chez les grands singes (mutation de TBXT). Les embryons humains ont encore une queue jusqu'à la semaine 8.",
+   "try": "Sentez l'extrémité de votre colonne vertébrale."
+  },
+  "wisdom": {
+   "n": "Dents de sagesse",
+   "why": "Les mâchoires ont rétréci, les troisièmes molaires n'ont plus de place : elles poussent de travers ou n'émergent jamais."
+  },
+  "darwin-tubercle": {
+   "n": "Tubercule de Darwin",
+   "why": "Bosse sur le bord de l'oreille, peut-être le vestige d'une pointe d'oreille.",
+   "try": "Palpez le bord supérieur de votre oreille."
+  },
+  "preauricular": {
+   "n": "Fistule préauriculaire",
+   "why": "Minuscule orifice devant l'oreille, vestige de la fusion des arcs pharyngiens (semblables à des branchies) de l'embryon."
+  },
+  "extra-nipple": {
+   "n": "Mamelons surnuméraires",
+   "why": "Atavisme le long de la ligne mammaire, de l'aisselle à l'aine ; les autres mammifères ont plusieurs rangées de mamelons."
+  },
+  "grasp": {
+   "n": "Réflexe de préhension du nourrisson",
+   "why": "Les bébés primates s'accrochent au pelage de leur mère. Les pieds du bébé agrippent aussi."
+  },
+  "moro": {
+   "n": "Réflexe de Moro",
+   "why": "Surpris, le bébé écarte les bras puis les referme, peut-être pour s'agripper à sa mère. Autre hypothèse : un signal pour être pris dans les bras."
+  },
+  "blind-spot": {
+   "n": "Tache aveugle",
+   "why": "La rétine des vertébrés est câblée à l'envers ; le nerf la traverse. L'œil de la pieuvre n'a pas de tache aveugle.",
+   "try": "Test de la tache aveugle : couvrez un œil, un point disparaît."
+  },
+  "hiccup": {
+   "n": "Hoquet",
+   "why": "Le circuit nerveux ressemble à la respiration par branchies et poumons du têtard (Straus 2003). Autre hypothèse : un réflexe pour expulser l'air de l'estomac du nourrisson allaité."
+  },
+  "phrenic": {
+   "n": "Nerf du diaphragme issu du cou",
+   "why": "Les muscles respiratoires sont nés dans la région du cou puis sont descendus ; le nerf a suivi. Les problèmes de diaphragme se ressentent dans l'épaule."
+  },
+  "choking": {
+   "n": "Fausse route",
+   "why": "Les poumons sont issus du tube digestif des poissons à nageoires charnues : les voies aériennes et alimentaires se croisent."
+  },
+  "hernia": {
+   "n": "Hernie inguinale",
+   "why": "Chez les poissons, les gonades sont dans le thorax ; chez les mammifères, les testicules descendent à l'extérieur, laissant un passage fragile."
+  },
+  "ossicles": {
+   "n": "Osselets de l'oreille",
+   "why": "Le marteau et l'enclume étaient des os de la mâchoire d'ancêtres reptiliens anciens, et avant cela des arcs branchiaux."
+  },
+  "diving": {
+   "n": "Réflexe de plongée",
+   "why": "Visage dans l'eau froide : le cœur ralentit automatiquement, comme chez les mammifères marins.",
+   "try": "Aspergez-vous le visage d'eau froide et sentez votre pouls."
+  },
+  "hypnic": {
+   "n": "Sursauts d'endormissement",
+   "why": "Peut-être une alarme de chute héritée des primates qui dormaient dans les arbres."
+  },
+  "prune": {
+   "n": "Doigts fripés",
+   "why": "Contrôlé par les nerfs ; améliore peut-être la prise sur surface mouillée."
+  },
+  "back-pain": {
+   "n": "Douleurs au dos et aux genoux",
+   "why": "Une colonne conçue pour quatre pattes, forcée à la station debout."
+  },
+  "vit-c": {
+   "n": "Besoin de vitamine C",
+   "why": "Le gène GULO est défectueux, d'où le risque de scorbut. Pas chez le chien."
+  },
+  "rln": {
+   "n": "Nerf laryngé récurrent",
+   "why": "Le nerf du larynx descend dans le thorax, contourne l'aorte et remonte : vestige des artères branchiales. Chez la girafe : ~4 m."
+  },
+  "plantaris": {
+   "n": "Muscle plantaire grêle",
+   "why": "Longtemps vu comme un reste de pied préhensile ; absent chez ~4 à 22 % des gens. Études récentes : il pourrait avoir un rôle sensoriel, il n'est pas vestigial."
+  },
+  "appendix": {
+   "n": "Appendice",
+   "why": "Cæcum atrophié, mais doté d'un rôle immunitaire. Pas « inutile »."
+  },
+  "arches": {
+   "n": "Arcs pharyngiens embryonnaires",
+   "why": "Semblables à des branchies à la semaine 4 ; ils deviennent la mâchoire, l'oreille moyenne, le larynx et la thyroïde."
+  },
+  "embryo-tail": {
+   "n": "Queue embryonnaire",
+   "why": "Elle pousse puis régresse pour former le coccyx."
+  },
+  "lanugo": {
+   "n": "Lanugo",
+   "why": "Fin duvet qui recouvre le fœtus, perdu avant la naissance."
+  },
+  "yolk": {
+   "n": "Vésicule vitelline",
+   "why": "Presque vide ; les gènes du vitellus (VIT) restent dans notre ADN, inactivés."
+  },
+  "olfactory": {
+   "n": "Gènes de l'odorat éteints",
+   "why": "~La moitié des gènes de récepteurs olfactifs sont des pseudogènes."
+  },
+  "erv": {
+   "n": "Virus anciens dans l'ADN",
+   "why": "~8 % du génome est constitué de restes de rétrovirus endogènes."
+  },
+  "male-nipple": {
+   "n": "Mamelons masculins",
+   "why": "Pas un vestige évolutif : ils se forment avant la détermination du sexe."
+  },
+  "tonsil": {
+   "n": "Amygdales",
+   "why": "Pas un vestige évolutif : organe immunitaire actif."
+  }
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "ui": {
+  "title": "Vestigios evolutivos en el cuerpo humano",
+  "sub": "Huellas de nuestros ancestros que aún puedes ver y sentir. Ordenadas de la más antigua a la más reciente.",
+  "try": "Pruébalo",
+  "items": "elementos",
+  "ma": "Maa",
+  "allEv": "Toda la evidencia",
+  "g": {
+   "all": "Todos",
+   "see": "Visibles",
+   "feel": "Sensibles",
+   "hidden": "Ocultos",
+   "embryo": "Embrión",
+   "genome": "Genoma",
+   "myth": "Mito"
+  },
+  "b": {
+   "all": "Todas las partes",
+   "head": "Cabeza",
+   "eye": "Ojo",
+   "ear": "Oído",
+   "mouth": "Boca",
+   "neck": "Cuello",
+   "chest": "Pecho",
+   "arm": "Brazo",
+   "hand": "Mano",
+   "belly": "Abdomen",
+   "back": "Espalda/cóccix",
+   "groin": "Ingle",
+   "leg": "Pierna",
+   "skin": "Piel",
+   "whole": "Todo el cuerpo",
+   "dna": "ADN"
+  }
+ },
+ "ev": {
+  "K": "Sólida",
+  "H": "Hipótesis",
+  "D": "Debatida",
+  "M": "Mito"
+ },
+ "eras": {
+  "fish": "Peces",
+  "lobe": "Peces de aletas lobuladas",
+  "tetra": "Tetrápodos/anfibios",
+  "amniote": "Amniotas",
+  "synapsid": "Sinápsidos",
+  "mammal": "Mamíferos",
+  "primate": "Primates",
+  "ape": "Grandes simios",
+  "hominin": "Homininos"
+ },
+ "items": {
+  "goosebumps": {
+   "n": "Piel de gallina",
+   "why": "Los músculos erectores del pelo levantan el vello para retener calor y parecer más grandes. El vello humano es demasiado fino, así que el efecto se pierde.",
+   "try": "Recuerda una canción que te ponga la piel de gallina."
+  },
+  "ear-muscle": {
+   "n": "Músculos de la oreja",
+   "why": "Los mamíferos orientan las orejas hacia los sonidos. Los músculos de la oreja humana aún se contraen hacia los sonidos.",
+   "try": "Intenta mover las orejas frente a un espejo."
+  },
+  "plica": {
+   "n": "Pliegue semilunar",
+   "why": "Pliegue en el rincón del ojo, vestigio del tercer párpado (membrana nictitante) de aves, reptiles y gatos.",
+   "try": "Mira el ángulo interno de tu ojo en un espejo."
+  },
+  "palmaris": {
+   "n": "Palmar largo",
+   "why": "Un músculo para trepar. Cerca del 15 % de las personas carece de él, con un agarre normal.",
+   "try": "Junta el pulgar con el meñique y flexiona la muñeca: ¿se ve un tendón en el centro?"
+  },
+  "coccyx": {
+   "n": "Cóccix",
+   "why": "Cola perdida en los grandes simios (mutación en TBXT). Los embriones humanos aún tienen cola hasta la semana 8.",
+   "try": "Palpa el extremo de tu columna."
+  },
+  "wisdom": {
+   "n": "Muelas del juicio",
+   "why": "Las mandíbulas se encogieron y los terceros molares no caben: crecen de lado o nunca salen."
+  },
+  "darwin-tubercle": {
+   "n": "Tubérculo de Darwin",
+   "why": "Protuberancia en el pliegue de la oreja, posible vestigio de una punta de oreja puntiaguda.",
+   "try": "Palpa el borde superior de tu oreja."
+  },
+  "preauricular": {
+   "n": "Fístula preauricular",
+   "why": "Pequeño orificio delante de la oreja, vestigio de la fusión embrionaria de los arcos faríngeos (similares a branquias)."
+  },
+  "extra-nipple": {
+   "n": "Pezones supernumerarios",
+   "why": "Atavismo a lo largo de la línea mamaria, de la axila a la ingle; otros mamíferos tienen hileras de pezones."
+  },
+  "grasp": {
+   "n": "Reflejo de prensión del bebé",
+   "why": "Las crías de primates se aferran al pelaje de su madre. Los pies del bebé también se aferran."
+  },
+  "moro": {
+   "n": "Reflejo de Moro",
+   "why": "Los bebés sobresaltados abren los brazos y luego los cierran en abrazo, quizá para agarrarse a la madre. Otra teoría: una señal para que los carguen."
+  },
+  "blind-spot": {
+   "n": "Punto ciego",
+   "why": "La retina de los vertebrados está conectada al revés; el nervio la atraviesa. Los ojos del pulpo no tienen punto ciego.",
+   "try": "Prueba del punto ciego: tapa un ojo y un punto desaparece."
+  },
+  "hiccup": {
+   "n": "Hipo",
+   "why": "El patrón nervioso se parece a la respiración con branquias y pulmones de un renacuajo (Straus 2003). Alternativa: un reflejo para expulsar el aire del estómago de un bebé lactante."
+  },
+  "phrenic": {
+   "n": "Nervio del diafragma desde el cuello",
+   "why": "Los músculos respiratorios se originaron en la región del cuello y descendieron; el nervio los siguió. Los problemas del diafragma se sienten en el hombro."
+  },
+  "choking": {
+   "n": "Atragantamiento",
+   "why": "Los pulmones surgieron del tubo digestivo de los peces de aletas lobuladas: la vía aérea y la del alimento se cruzan."
+  },
+  "hernia": {
+   "n": "Hernia inguinal",
+   "why": "Las gónadas de los peces están en el tórax; los testículos de los mamíferos descienden hacia afuera y dejan un trayecto débil."
+  },
+  "ossicles": {
+   "n": "Huesecillos del oído",
+   "why": "El martillo y el yunque eran huesos de la mandíbula de ancestros parecidos a reptiles y, antes, arcos branquiales."
+  },
+  "diving": {
+   "n": "Reflejo de buceo",
+   "why": "Con la cara en agua fría, el corazón se ralentiza automáticamente, como en los mamíferos marinos.",
+   "try": "Salpícate la cara con agua fría y siente tu pulso."
+  },
+  "hypnic": {
+   "n": "Sacudidas hípnicas",
+   "why": "Posiblemente una alarma de caída de primates que dormían en los árboles."
+  },
+  "prune": {
+   "n": "Dedos arrugados",
+   "why": "Controlado por los nervios; posiblemente mejora el agarre en mojado."
+  },
+  "back-pain": {
+   "n": "Dolor de espalda y rodillas",
+   "why": "Una columna diseñada para cuatro patas, obligada a mantenerse erguida."
+  },
+  "vit-c": {
+   "n": "Necesidad de vitamina C",
+   "why": "El gen GULO está dañado, por eso podemos sufrir escorbuto. Los perros no."
+  },
+  "rln": {
+   "n": "Nervio laríngeo recurrente",
+   "why": "El nervio de la laringe baja al tórax, rodea la aorta y vuelve a subir: vestigio de las arterias branquiales. En la jirafa: ~4 m."
+  },
+  "plantaris": {
+   "n": "Músculo plantar",
+   "why": "Antes se veía como vestigio de pies prensiles; falta en ~4-22 % de las personas. Estudios recientes: podría tener función sensorial, no es vestigial."
+  },
+  "appendix": {
+   "n": "Apéndice",
+   "why": "Ciego reducido, pero con función inmunitaria. No es «inútil»."
+  },
+  "arches": {
+   "n": "Arcos faríngeos embrionarios",
+   "why": "Parecidos a branquias en la semana 4; se convierten en mandíbula, oído medio, laringe y tiroides."
+  },
+  "embryo-tail": {
+   "n": "Cola embrionaria",
+   "why": "Crece y luego se reduce hasta formar el cóccix."
+  },
+  "lanugo": {
+   "n": "Lanugo",
+   "why": "Vello fino que cubre al feto y se desprende antes del nacimiento."
+  },
+  "yolk": {
+   "n": "Saco vitelino",
+   "why": "Casi vacío; los genes de la vitelogenina (VIT) siguen en nuestro ADN, inactivos."
+  },
+  "olfactory": {
+   "n": "Genes olfativos inactivos",
+   "why": "~La mitad de los genes de receptores olfativos son pseudogenes."
+  },
+  "erv": {
+   "n": "Virus antiguos en el ADN",
+   "why": "~8 % del genoma son restos de retrovirus endógenos."
+  },
+  "male-nipple": {
+   "n": "Pezones masculinos",
+   "why": "No son un vestigio evolutivo: se forman antes de que se determine el sexo."
+  },
+  "tonsil": {
+   "n": "Amígdalas",
+   "why": "No son un vestigio evolutivo: son un órgano inmunitario activo."
+  }
+ }
+}

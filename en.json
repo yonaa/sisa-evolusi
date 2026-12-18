@@ -1,0 +1,196 @@
+{
+ "ui": {
+  "title": "Evolutionary Leftovers in the Human Body",
+  "sub": "Traces of our ancestors you can still see and feel. Sorted oldest first.",
+  "try": "Try",
+  "items": "items",
+  "ma": "Mya",
+  "allEv": "All evidence",
+  "g": {
+   "all": "All",
+   "see": "Visible",
+   "feel": "Felt",
+   "hidden": "Hidden",
+   "embryo": "Embryo",
+   "genome": "Genome",
+   "myth": "Myth"
+  },
+  "b": {
+   "all": "All parts",
+   "head": "Head",
+   "eye": "Eye",
+   "ear": "Ear",
+   "mouth": "Mouth",
+   "neck": "Neck",
+   "chest": "Chest",
+   "arm": "Arm",
+   "hand": "Hand",
+   "belly": "Belly",
+   "back": "Back/tail",
+   "groin": "Groin",
+   "leg": "Leg",
+   "skin": "Skin",
+   "whole": "Whole body",
+   "dna": "DNA"
+  }
+ },
+ "ev": {
+  "K": "Strong",
+  "H": "Hypothesis",
+  "D": "Debated",
+  "M": "Myth"
+ },
+ "eras": {
+  "fish": "Fish",
+  "lobe": "Lobe-finned fish",
+  "tetra": "Tetrapods/amphibians",
+  "amniote": "Amniotes",
+  "synapsid": "Synapsids",
+  "mammal": "Mammals",
+  "primate": "Primates",
+  "ape": "Great apes",
+  "hominin": "Hominins"
+ },
+ "items": {
+  "goosebumps": {
+   "n": "Goosebumps",
+   "why": "Arrector pili muscles raise body hair to trap heat and look bigger. Human hair is too thin, so the effect is lost.",
+   "try": "Recall a song that gives you chills."
+  },
+  "ear-muscle": {
+   "n": "Ear muscles",
+   "why": "Mammals turn their ears toward sounds. Human ear muscles still twitch toward sounds.",
+   "try": "Wiggle your ears in front of a mirror."
+  },
+  "plica": {
+   "n": "Plica semilunaris",
+   "why": "Fold in the eye corner, remnant of the third eyelid (nictitating membrane) of birds, reptiles and cats.",
+   "try": "Look at the inner corner of your eye in a mirror."
+  },
+  "palmaris": {
+   "n": "Palmaris longus",
+   "why": "A climbing muscle. ~15% of people lack it, with normal grip.",
+   "try": "Touch thumb to little finger and flex the wrist: is there a middle tendon?"
+  },
+  "coccyx": {
+   "n": "Tailbone",
+   "why": "Tail lost in great apes (TBXT mutation). Human embryos still have a tail until week 8.",
+   "try": "Feel the tip of your spine."
+  },
+  "wisdom": {
+   "n": "Wisdom teeth",
+   "why": "Jaws shrank, third molars don't fit: they grow sideways or never erupt."
+  },
+  "darwin-tubercle": {
+   "n": "Darwin's tubercle",
+   "why": "Bump on the ear fold, possibly remnant of a pointed ear tip.",
+   "try": "Feel the upper rim of your ear."
+  },
+  "preauricular": {
+   "n": "Preauricular sinus",
+   "why": "Tiny pit in front of the ear, remnant of embryonic pharyngeal (gill-like) arch fusion."
+  },
+  "extra-nipple": {
+   "n": "Extra nipples",
+   "why": "Atavism along the armpit-to-groin milk line; other mammals have rows of nipples."
+  },
+  "grasp": {
+   "n": "Infant grasp reflex",
+   "why": "Primate babies cling to their mother's fur. Baby feet grasp too."
+  },
+  "moro": {
+   "n": "Moro reflex",
+   "why": "Startled babies fling arms out then hug, possibly to grab the mother. Other theory: a signal to be picked up."
+  },
+  "blind-spot": {
+   "n": "Blind spot",
+   "why": "The vertebrate retina is wired backwards; the nerve pierces it. Octopus eyes have no blind spot.",
+   "try": "Blind spot test: cover one eye, a dot vanishes."
+  },
+  "hiccup": {
+   "n": "Hiccups",
+   "why": "Nerve pattern resembles tadpole gill+lung breathing (Straus 2003). Alternative: reflex to expel air from a nursing baby's stomach."
+  },
+  "phrenic": {
+   "n": "Diaphragm nerve from the neck",
+   "why": "Breathing muscles originated in the neck region and moved down; the nerve followed. Diaphragm problems are felt in the shoulder."
+  },
+  "choking": {
+   "n": "Choking",
+   "why": "Lungs grew from the gut tube of lobe-finned fish: airway and food path cross."
+  },
+  "hernia": {
+   "n": "Inguinal hernia",
+   "why": "Fish gonads sit in the chest; mammal testes descend outside, leaving a weak path."
+  },
+  "ossicles": {
+   "n": "Ear bones",
+   "why": "Hammer and anvil were jaw bones of ancient reptile-like ancestors, and before that gill arches."
+  },
+  "diving": {
+   "n": "Diving reflex",
+   "why": "Face in cold water: heart slows automatically, like in marine mammals.",
+   "try": "Splash cold water on your face and feel your pulse."
+  },
+  "hypnic": {
+   "n": "Sleep starts",
+   "why": "Possibly a falling alarm from primates sleeping in trees."
+  },
+  "prune": {
+   "n": "Pruney fingers",
+   "why": "Nerve-controlled; possibly improves wet grip."
+  },
+  "back-pain": {
+   "n": "Back & knee pain",
+   "why": "A spine built for four legs forced upright."
+  },
+  "vit-c": {
+   "n": "Needing vitamin C",
+   "why": "The GULO gene is broken, so we can get scurvy. Dogs can't."
+  },
+  "rln": {
+   "n": "Looping laryngeal nerve",
+   "why": "Voice-box nerve goes down to the chest, loops the aorta, comes back up: remnant of gill arteries. Giraffe: ~4 m."
+  },
+  "plantaris": {
+   "n": "Plantaris muscle",
+   "why": "Once seen as a leftover of grasping feet; absent in ~4-22% of people. Newer studies: may have a sensory role, not vestigial."
+  },
+  "appendix": {
+   "n": "Appendix",
+   "why": "Shrunken cecum, but has an immune role. Not 'useless'."
+  },
+  "arches": {
+   "n": "Embryonic pharyngeal arches",
+   "why": "Gill-like at week 4; become jaw, middle ear, larynx, thyroid."
+  },
+  "embryo-tail": {
+   "n": "Embryonic tail",
+   "why": "Grows then shrinks into the tailbone."
+  },
+  "lanugo": {
+   "n": "Lanugo",
+   "why": "Fine hair covering the fetus, shed before birth."
+  },
+  "yolk": {
+   "n": "Yolk sac",
+   "why": "Nearly empty; yolk genes (VIT) remain in our DNA, broken."
+  },
+  "olfactory": {
+   "n": "Dead smell genes",
+   "why": "~Half of odor receptor genes are pseudogenes."
+  },
+  "erv": {
+   "n": "Ancient viruses in DNA",
+   "why": "~8% of the genome is endogenous retrovirus remnants."
+  },
+  "male-nipple": {
+   "n": "Male nipples",
+   "why": "Not an evolutionary leftover: they form before sex is determined."
+  },
+  "tonsil": {
+   "n": "Tonsils",
+   "why": "Not an evolutionary leftover: active immune organ."
+  }
+ }
+}
