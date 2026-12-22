@@ -168,8 +168,8 @@ for (const w of [1280, 360]) {
   assert.ok(await rm.evaluate(() => !st.run && play.getAttribute('aria-pressed') === 'false'), 'brownian reduced motion starts paused'); await rm.close();
   const ix3 = await page(w, 'index.html');
   assert.equal(await ix3.locator('#brownLink[href="brownian.html"]').count(), 1);
-  // videos: every item except darwin-tubercle (no reputable video found) and placenta (no media entry yet) has >= 1 YouTube id, and the filled gaps render on cards
-  assert.deepEqual(await ix3.evaluate(() => D.items.map(i => i.id).filter(k => !(MEDIA[k]?.v.length && MEDIA[k].v.every(([v]) => /^[\w-]{11}$/.test(v))))), ['darwin-tubercle', 'placenta']);
+  // videos: every item except darwin-tubercle (no reputable video found) has >= 1 YouTube id, and the filled gaps render on cards
+  assert.deepEqual(await ix3.evaluate(() => D.items.map(i => i.id).filter(k => !(MEDIA[k]?.v.length && MEDIA[k].v.every(([v]) => /^[\w-]{11}$/.test(v))))), ['darwin-tubercle']);
   await ix3.click('#langs [data-k=en]');
   for (const k of ['phrenic', 'back-pain', 'vit-c', 'lanugo', 'yolk']) {
     const id = await ix3.evaluate(k => MEDIA[k].v[0][0], k);
