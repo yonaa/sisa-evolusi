@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerak Brown</title>
+<meta name="claude:search" content="Brownian motion simulation: a large speck jittered by hundreds of invisible molecules, with temperature and particle-size sliders, molecules and trail toggles. Brown 1827, Einstein 1905 and Perrin's measurements. How fast a protein diffuses in water, in cytoplasm and in E. coli as bars, and why diffusion works across one cell but takes days across a centimetre, so large animals needed blood and hearts. Seven languages, sources, dark or light.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Tomorrow:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#53a6a2;--asoft:rgba(83,166,162,.2);--big:#ef8a3c;--mol:#6fb0f0}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--raised:#fff;--line2:#d2d2d4;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#2b7b77;--asoft:rgba(83,166,162,.18);--big:#c25e12;--mol:#0b5aa8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--text);font:15px/1.5 'Libre Franklin',system-ui,sans-serif;padding:30px;max-width:1100px}
+h1{margin:0 0 5px;font-size:30px;font-weight:700;color:var(--strong)}h2{margin:0 0 5px;font-size:20px;font-weight:600;color:var(--strong)}
+p{margin:0 0 15px;color:var(--muted)}a{color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;align-items:center}
+button{background:none;color:var(--text);border:1px solid var(--line2);border-radius:30px;padding:5px 15px;cursor:pointer;font:500 13px 'Libre Franklin',system-ui,sans-serif}
+button:hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--asoft)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{background:var(--surface);border-radius:15px;padding:20px;margin:25px 0}
+#cv{width:100%;height:360px;display:block;background:var(--canvas);border-radius:10px;touch-action:pan-y}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:5px 20px;margin:10px 0}
+.slide{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}.slide input{flex:1;min-width:0;accent-color:var(--accent)}.slide b{font:500 12px Tomorrow,monospace;min-width:3.5em;text-align:end}
+.note{font-size:12px;color:var(--muted);margin:5px 0 0}
+.rows{display:grid;gap:5px;margin:10px 0}
+.r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:13px}
+.r b{font:500 12px Tomorrow,monospace;color:var(--muted);text-align:end}.r i{display:block;height:12px;border-radius:0 3px 3px 0;background:var(--accent)}
+.r i.rg{background:linear-gradient(90deg,var(--accent) var(--a),color-mix(in srgb,var(--accent) 40%,transparent) var(--a))}
+.src a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:2px 0}.src a:hover{color:var(--accent)}
+@media(max-width:700px){body{padding:15px}h1{font-size:24px}section{padding:15px}#cv{height:300px}.r{grid-template-columns:minmax(0,7em) minmax(0,1fr) 6.5em}}
+</style>
+</head>
+<body>
+<div class="bar" id="langs" style="justify-content:flex-end"></div>
+<a id="back" href="index.html"></a>
+<h1 id="ttl"></h1><p id="sub"></p>
+
+<section id="sim">
+<h2 id="simT"></h2><p id="simP"></p>
+<canvas id="cv" role="img"></canvas>
+<div class="ctl">
+ <label class="slide"><span id="tempL"></span><input id="temp" type="range" min="0.2" max="3" step="0.1" value="1"><b id="tempV" dir="ltr"></b></label>
+ <label class="slide"><span id="sizeL"></span><input id="size" type="range" min="6" max="40" step="1" value="18"><b id="sizeV" dir="ltr"></b></label>
+</div>
+<div class="bar"><button id="play" aria-pressed="false"></button><button id="mols" aria-pressed="true"></button><button id="trail" aria-pressed="true"></button><button id="reset"></button></div>
+<p class="note" id="hint"></p>
+</section>
+
+<section id="cell">
+<h2 id="inT"></h2><p id="inP"></p>
+<div class="rows" id="dRows"></div>
+<p class="note" id="crowd"></p>
+</section>
+
+<section id="why">
+<h2 id="whyT"></h2><p id="whyP"></p>
+<div class="rows" id="tRows"></div>
+<p class="note" id="whyN"></p>
+</section>
+
+<section class="src"><h2 id="srcT"></h2>
+<a href="https://doi.org/10.1080/14786442808674769" target="_blank" rel="noopener">Brown 1828 · A brief account of microscopical observations made in the months of June, July and August 1827, on the particles contained in the pollen of plants · The Philosophical Magazine</a>
+<a href="https://doi.org/10.1002/andp.19053220806" target="_blank" rel="noopener">Einstein 1905 · Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen · Annalen der Physik</a>
+<a href="https://www.nobelprize.org/prizes/physics/1926/perrin/lecture/" target="_blank" rel="noopener">Perrin 1926 · Discontinuous structure of matter · Nobel Lecture</a>
+<a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101997" target="_blank" rel="noopener">BioNumbers 101997 · GFP diffusion coefficient in eukaryotic cytoplasm</a>
+<a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105897" target="_blank" rel="noopener">BioNumbers 105897 · GFP diffusion in E. coli cytoplasm versus water</a>
+<a href="https://doi.org/10.1098/rsif.2017.0047" target="_blank" rel="noopener">Smith et al. 2017 · Macromolecular crowding directs the motion of small molecules inside cells · J R Soc Interface (PMC5493789)</a>
+<a href="https://doi.org/10.1088/0034-4885/76/4/046602" target="_blank" rel="noopener">Höfling &amp; Franosch 2013 · Anomalous transport in the crowded world of biological cells · Rep Prog Phys</a>
+</section>
+
+<script>
+const NAMES={id:'Indonesia',en:'English',zh:'中文',ja:'日本語',es:'Español',fr:'Français',ar:'العربية'};
+// GFP-sized protein, µm²/s: [key, low, high]
+const DIF=[['water',87,87],['cyto',24,27],['ecoli',3,14]];
+// distance in µm; time = x²/(6D) with D = 25 µm²/s (eukaryotic cytoplasm)
+const DIST=[['bact',1],['cellH',10],['mm',1000],['cm',10000]];
+const T={
+id:{title:'Gerak Brown',sub:'Semua di dalam selmu terus ditabrak molekul air. Tabrakan acak itulah yang menggerakkan protein ke tempatnya.',back:'← Sisa Evolusi',
+ simT:'Bintik yang tak bisa diam',simP:'Tahun 1827 ahli botani Robert Brown melihat butiran kecil dari serbuk sari bergerak-gerak di air tanpa henti. Einstein (1905) menjelaskannya: butiran itu ditabrak molekul air dari segala arah, dan tabrakan yang tidak seimbang mendorongnya ke sana kemari. Ia juga meramalkan seberapa jauh butiran berpindah. Jean Perrin mengukurnya (1908) dan cocok: bukti kuat bahwa atom dan molekul nyata.',
+ tempL:'Suhu',sizeL:'Ukuran bintik',play:'Jalankan',pause:'Jeda',mols:'Tampilkan molekul',trail:'Jejak',reset:'Ulang',
+ hint:'Bintik oranye = butiran yang terlihat di mikroskop; titik biru = molekul air (jauh lebih banyak dan lebih kecil di dunia nyata). Panas: molekul lebih cepat, bintik makin gelisah. Besar: bintik lebih berat, geraknya lebih lamban. Matikan molekul untuk melihat apa yang dilihat Brown.',
+ inT:'Di dalam sel',inP:'Protein juga bergerak dengan cara ini. Koefisien difusi D menunjukkan seberapa cepat: makin besar, makin cepat menyebar. Untuk protein seukuran GFP:',
+ d:{water:'Air',cyto:'Sitoplasma sel hewan',ecoli:'Sitoplasma E. coli'},unit:'µm²/s',
+ crowd:'Sitoplasma itu sesak: hingga sekitar 40% volumenya berisi makromolekul. Protein menabrak lebih banyak rintangan, jadi bergerak lebih lambat dan sering menyimpang dari gerak Brown biasa (difusi anomali).',
+ whyT:'Kenapa hewan besar butuh jantung',whyP:'Difusi cepat untuk jarak pendek tapi lambat sekali untuk jarak jauh: waktunya naik dengan kuadrat jarak. Waktu rata-rata protein menempuh jarak tertentu di sitoplasma (D ≈ 25 µm²/s):',
+ t:{bact:'Satu bakteri (1 µm)',cellH:'Satu sel manusia (10 µm)',mm:'1 milimeter',cm:'1 sentimeter'},
+ whyN:'Karena itu makhluk satu sel bisa hidup hanya dengan difusi, sedangkan hewan besar perlu darah, pembuluh dan jantung untuk membawa oksigen dan makanan ke dekat setiap sel. Perkiraan memakai t = x²/6D.',
+ u:{ms:'mdtk',s:'dtk',min:'mnt',h:'jam',d:'hari'},srcT:'Sumber'},
+en:{title:'Brownian Motion',sub:'Everything inside your cells is constantly hit by water molecules. Those random kicks are what move proteins to where they work.',back:'← Sisa Evolusi',
+ simT:'The speck that never sits still',simP:'In 1827 the botanist Robert Brown saw tiny particles from pollen jiggling in water without stopping. Einstein (1905) explained it: the particle is hit by water molecules from every side, and the unequal kicks shove it about. He also predicted how far it should wander. Jean Perrin measured it (1908) and it matched: strong evidence that atoms and molecules are real.',
+ tempL:'Temperature',sizeL:'Speck size',play:'Run',pause:'Pause',mols:'Show molecules',trail:'Trail',reset:'Reset',
+ hint:'Orange speck = a particle you could see in a microscope; blue dots = water molecules (far more numerous and smaller in reality). Hotter: molecules move faster and the speck gets more restless. Bigger: the speck is heavier and moves more slowly. Hide the molecules to see what Brown saw.',
+ inT:'Inside the cell',inP:'Proteins move the same way. The diffusion coefficient D says how fast: the larger it is, the faster they spread. For a GFP-sized protein:',
+ d:{water:'Water',cyto:'Animal cell cytoplasm',ecoli:'E. coli cytoplasm'},unit:'µm²/s',
+ crowd:'Cytoplasm is crowded: up to about 40% of its volume is large molecules. Proteins bump into more obstacles, so they move more slowly and often stray from plain Brownian motion (anomalous diffusion).',
+ whyT:'Why big animals need a heart',whyP:'Diffusion is fast over short distances but very slow over long ones: the time grows with the square of the distance. Average time for a protein to cover a distance in cytoplasm (D ≈ 25 µm²/s):',
+ t:{bact:'One bacterium (1 µm)',cellH:'One human cell (10 µm)',mm:'1 millimetre',cm:'1 centimetre'},
+ whyN:'That is why single cells can live by diffusion alone, while large animals need blood, vessels and a heart to bring oxygen and food close to every cell. Estimate uses t = x²/6D.',
+ u:{ms:'ms',s:'s',min:'min',h:'h',d:'days'},srcT:'Sources'},
+zh:{title:'布朗运动',sub:'细胞里的一切都不断被水分子撞击。正是这些随机的撞击把蛋白质送到工作的地方。',back:'← Sisa Evolusi',
+ simT:'停不下来的小颗粒',simP:'1827年,植物学家罗伯特·布朗看到花粉中的微小颗粒在水中不停地抖动。爱因斯坦(1905)解释说:颗粒从各个方向被水分子撞击,不平衡的撞击推着它四处移动。他还预测了颗粒会漂移多远。让·佩兰测量了这一点(1908),结果吻合:这是原子和分子真实存在的有力证据。',
+ tempL:'温度',sizeL:'颗粒大小',play:'运行',pause:'暂停',mols:'显示分子',trail:'轨迹',reset:'重置',
+ hint:'橙色颗粒 = 显微镜下能看到的颗粒;蓝点 = 水分子(现实中数量多得多、也小得多)。温度越高,分子越快,颗粒越躁动。颗粒越大越重,动得越慢。隐藏分子,就能看到布朗当年看到的景象。',
+ inT:'细胞内部',inP:'蛋白质也是这样移动的。扩散系数 D 表示速度:D 越大,扩散越快。以 GFP 大小的蛋白质为例:',
+ d:{water:'水',cyto:'动物细胞质',ecoli:'大肠杆菌细胞质'},unit:'µm²/s',
+ crowd:'细胞质很拥挤:多达约40%的体积被大分子占据。蛋白质碰到更多障碍,所以移动更慢,并且常常偏离普通的布朗运动(反常扩散)。',
+ whyT:'为什么大动物需要心脏',whyP:'扩散在短距离内很快,在长距离上却极慢:所需时间随距离的平方增长。蛋白质在细胞质中(D ≈ 25 µm²/s)走过一段距离的平均时间:',
+ t:{bact:'一个细菌(1 µm)',cellH:'一个人体细胞(10 µm)',mm:'1 毫米',cm:'1 厘米'},
+ whyN:'所以单细胞生物仅靠扩散就能生存,而大型动物需要血液、血管和心脏,把氧气和养分送到每个细胞附近。估算公式 t = x²/6D。',
+ u:{ms:'毫秒',s:'秒',min:'分',h:'小时',d:'天'},srcT:'来源'},
+ja:{title:'ブラウン運動',sub:'細胞の中のすべては水分子にたえずぶつけられています。そのでたらめな衝突が、タンパク質を働く場所へ運びます。',back:'← Sisa Evolusi',
+ simT:'じっとしていない粒',simP:'1827年、植物学者ロバート・ブラウンは花粉から出た小さな粒が水中で止まらずに揺れ動くのを見ました。アインシュタイン(1905)はこれを説明しました:粒は四方から水分子にぶつけられ、その偏りが粒をあちこちへ押すのです。どれだけ遠くまでさまようかも予測しました。ジャン・ペランがそれを測定し(1908)、一致しました。原子と分子が実在する強い証拠です。',
+ tempL:'温度',sizeL:'粒の大きさ',play:'実行',pause:'一時停止',mols:'分子を表示',trail:'軌跡',reset:'リセット',
+ hint:'オレンジの粒 = 顕微鏡で見える粒子、青い点 = 水分子(実際ははるかに多く、はるかに小さい)。熱いほど分子は速く、粒は落ち着きがなくなります。大きいほど粒は重く、動きはゆっくりです。分子を隠すとブラウンが見た光景になります。',
+ inT:'細胞の中',inP:'タンパク質も同じように動きます。拡散係数 D は速さを表し、大きいほど速く広がります。GFP ほどの大きさのタンパク質では:',
+ d:{water:'水',cyto:'動物細胞の細胞質',ecoli:'大腸菌の細胞質'},unit:'µm²/s',
+ crowd:'細胞質は混み合っています:体積の最大約40%が大きな分子です。タンパク質はより多くの障害物にぶつかるため動きが遅くなり、普通のブラウン運動からずれることがよくあります(異常拡散)。',
+ whyT:'大きな動物に心臓が必要なわけ',whyP:'拡散は短い距離なら速いが、長い距離ではとても遅い:かかる時間は距離の2乗で増えます。細胞質(D ≈ 25 µm²/s)でタンパク質がある距離を進む平均時間:',
+ t:{bact:'細菌1個(1 µm)',cellH:'ヒトの細胞1個(10 µm)',mm:'1 ミリメートル',cm:'1 センチメートル'},
+ whyN:'だから単細胞生物は拡散だけで生きられますが、大きな動物は血液・血管・心臓で酸素と栄養をすべての細胞の近くまで運ぶ必要があります。見積もりは t = x²/6D。',
+ u:{ms:'ミリ秒',s:'秒',min:'分',h:'時間',d:'日'},srcT:'出典'},
+es:{title:'Movimiento browniano',sub:'Todo lo que hay en tus células recibe sin parar golpes de moléculas de agua. Esos golpes al azar llevan a las proteínas a donde trabajan.',back:'← Sisa Evolusi',
+ simT:'La mota que nunca se queda quieta',simP:'En 1827 el botánico Robert Brown vio partículas diminutas del polen agitándose en el agua sin parar. Einstein (1905) lo explicó: el agua golpea la partícula por todos lados y los golpes desiguales la empujan de aquí para allá. También predijo cuánto debía desplazarse. Jean Perrin lo midió (1908) y coincidió: una prueba fuerte de que los átomos y las moléculas son reales.',
+ tempL:'Temperatura',sizeL:'Tamaño de la mota',play:'Iniciar',pause:'Pausa',mols:'Mostrar moléculas',trail:'Rastro',reset:'Reiniciar',
+ hint:'Mota naranja = una partícula visible al microscopio; puntos azules = moléculas de agua (en realidad muchas más y mucho más pequeñas). Más calor: las moléculas van más rápido y la mota se agita más. Más grande: la mota pesa más y se mueve más despacio. Oculta las moléculas para ver lo que vio Brown.',
+ inT:'Dentro de la célula',inP:'Las proteínas se mueven igual. El coeficiente de difusión D indica la rapidez: cuanto mayor, más rápido se dispersan. Para una proteína del tamaño de la GFP:',
+ d:{water:'Agua',cyto:'Citoplasma de célula animal',ecoli:'Citoplasma de E. coli'},unit:'µm²/s',
+ crowd:'El citoplasma está abarrotado: hasta cerca del 40% de su volumen son moléculas grandes. Las proteínas chocan con más obstáculos, así que van más lento y a menudo se apartan del movimiento browniano simple (difusión anómala).',
+ whyT:'Por qué los animales grandes necesitan corazón',whyP:'La difusión es rápida en distancias cortas pero muy lenta en las largas: el tiempo crece con el cuadrado de la distancia. Tiempo medio para que una proteína recorra una distancia en el citoplasma (D ≈ 25 µm²/s):',
+ t:{bact:'Una bacteria (1 µm)',cellH:'Una célula humana (10 µm)',mm:'1 milímetro',cm:'1 centímetro'},
+ whyN:'Por eso un organismo unicelular puede vivir solo de la difusión, mientras que los animales grandes necesitan sangre, vasos y corazón para llevar oxígeno y alimento cerca de cada célula. Estimación con t = x²/6D.',
+ u:{ms:'ms',s:'s',min:'min',h:'h',d:'días'},srcT:'Fuentes'},
+fr:{title:'Mouvement brownien',sub:'Tout ce qui se trouve dans tes cellules est sans cesse frappé par des molécules d\'eau. Ces chocs au hasard amènent les protéines là où elles travaillent.',back:'← Sisa Evolusi',
+ simT:'La particule qui ne tient pas en place',simP:'En 1827, le botaniste Robert Brown a vu de minuscules particules issues du pollen s\'agiter sans fin dans l\'eau. Einstein (1905) l\'a expliqué : la particule est frappée de tous côtés par les molécules d\'eau, et les chocs inégaux la poussent en tous sens. Il a aussi prédit la distance parcourue. Jean Perrin l\'a mesurée (1908) et cela concordait : une preuve forte que les atomes et les molécules existent.',
+ tempL:'Température',sizeL:'Taille de la particule',play:'Lancer',pause:'Pause',mols:'Afficher les molécules',trail:'Trace',reset:'Réinitialiser',
+ hint:'Particule orange = un grain visible au microscope ; points bleus = molécules d\'eau (en réalité bien plus nombreuses et plus petites). Plus chaud : les molécules vont plus vite et la particule s\'agite davantage. Plus grosse : elle est plus lourde et bouge plus lentement. Masque les molécules pour voir ce qu\'a vu Brown.',
+ inT:'Dans la cellule',inP:'Les protéines bougent de la même façon. Le coefficient de diffusion D dit à quelle vitesse : plus il est grand, plus elles se répandent vite. Pour une protéine de la taille de la GFP :',
+ d:{water:'Eau',cyto:'Cytoplasme de cellule animale',ecoli:'Cytoplasme d\'E. coli'},unit:'µm²/s',
+ crowd:'Le cytoplasme est encombré : jusqu\'à environ 40 % de son volume est fait de grosses molécules. Les protéines heurtent plus d\'obstacles, avancent plus lentement et s\'écartent souvent du mouvement brownien simple (diffusion anormale).',
+ whyT:'Pourquoi les grands animaux ont besoin d\'un cœur',whyP:'La diffusion est rapide sur de courtes distances mais très lente sur de longues : le temps croît avec le carré de la distance. Temps moyen pour qu\'une protéine parcoure une distance dans le cytoplasme (D ≈ 25 µm²/s) :',
+ t:{bact:'Une bactérie (1 µm)',cellH:'Une cellule humaine (10 µm)',mm:'1 millimètre',cm:'1 centimètre'},
+ whyN:'C\'est pourquoi un être unicellulaire peut vivre de la seule diffusion, alors que les grands animaux ont besoin de sang, de vaisseaux et d\'un cœur pour amener oxygène et nourriture près de chaque cellule. Estimation avec t = x²/6D.',
+ u:{ms:'ms',s:'s',min:'min',h:'h',d:'jours'},srcT:'Sources'},
+ar:{title:'الحركة البراونية',sub:'كل ما في خلاياك تصطدم به جزيئات الماء بلا توقف. هذه الضربات العشوائية هي ما يحمل البروتينات إلى أماكن عملها.',back:'Sisa Evolusi →',
+ simT:'الذرّة التي لا تهدأ',simP:'في عام 1827 رأى عالم النبات روبرت براون جسيمات دقيقة من حبوب اللقاح ترتجف في الماء بلا توقف. فسّر أينشتاين ذلك (1905): جزيئات الماء تضرب الجسيم من كل جانب، والضربات غير المتكافئة تدفعه هنا وهناك. وتنبأ أيضًا بمدى انتقاله. قاس جان بيران ذلك (1908) فجاء مطابقًا: دليل قوي على أن الذرات والجزيئات حقيقية.',
+ tempL:'الحرارة',sizeL:'حجم الجسيم',play:'تشغيل',pause:'إيقاف',mols:'إظهار الجزيئات',trail:'الأثر',reset:'إعادة',
+ hint:'الجسيم البرتقالي = جسيم يُرى بالمجهر؛ النقاط الزرقاء = جزيئات الماء (في الواقع أكثر عددًا وأصغر بكثير). كلما زادت الحرارة أسرعت الجزيئات وزاد اضطراب الجسيم. وكلما كبر الجسيم ثقل وتباطأ. أخفِ الجزيئات لترى ما رآه براون.',
+ inT:'داخل الخلية',inP:'تتحرك البروتينات بالطريقة نفسها. يدل معامل الانتشار D على السرعة: كلما كبر انتشرت أسرع. لبروتين بحجم GFP:',
+ d:{water:'الماء',cyto:'سيتوبلازم خلية حيوانية',ecoli:'سيتوبلازم الإشريكية القولونية'},unit:'µm²/s',
+ crowd:'السيتوبلازم مزدحم: ما يصل إلى نحو 40% من حجمه جزيئات كبيرة. تصطدم البروتينات بعوائق أكثر، فتتحرك أبطأ وتحيد غالبًا عن الحركة البراونية البسيطة (انتشار شاذ).',
+ whyT:'لماذا تحتاج الحيوانات الكبيرة إلى قلب',whyP:'الانتشار سريع في المسافات القصيرة لكنه بطيء جدًا في الطويلة: يزداد الزمن مع مربع المسافة. متوسط زمن قطع بروتين لمسافة في السيتوبلازم (D ≈ 25 µm²/s):',
+ t:{bact:'بكتيريا واحدة (1 µm)',cellH:'خلية بشرية واحدة (10 µm)',mm:'1 ملليمتر',cm:'1 سنتيمتر'},
+ whyN:'لهذا يعيش الكائن وحيد الخلية بالانتشار وحده، بينما تحتاج الحيوانات الكبيرة إلى الدم والأوعية والقلب لإيصال الأكسجين والغذاء قرب كل خلية. التقدير بالمعادلة t = x²/6D.',
+ u:{ms:'ملي ثانية',s:'ثانية',min:'دقيقة',h:'ساعة',d:'يوم'},srcT:'المصادر'}};
+const nav=(navigator.language||'id').slice(0,2);
+const Q=new URLSearchParams(location.hash.slice(1));
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=(v,a,b,d)=>isNaN(v)||v===null?d:Math.min(b,Math.max(a,v));
+const st={lang:localStorage.evoLang||(T[nav]?nav:'id'),temp:clamp(parseFloat(Q.get('temp')),.2,3,1),size:clamp(parseInt(Q.get('size')),6,40,18),run:!RM.matches,mols:Q.get('mols')!=='0',trail:Q.get('trail')!=='0'};
+temp.value=st.temp;size.value=st.size;
+const ctx=cv.getContext('2d');let W=0,H=0,B,M=[],TR=[],raf=0;
+// ponytail: ideal gas (molecules only hit the speck and the walls), enough to show the kicks; add molecule-molecule collisions if a velocity histogram is ever shown
+function seed(){
+  const rect=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;W=rect.width;H=rect.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(W*H/90),g=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return u-3};
+  M=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:g(),vy:g()}));
+  const v=1/Math.sqrt(mass());B={x:W/2,y:H/2,vx:g()*v,vy:g()*v};TR=[];
+}
+const mass=()=>(st.size/6)**2;
+function step(dt){
+  const sp=Math.sqrt(st.temp)*180*dt,R=st.size+1.5,m=mass();
+  for(const p of M){
+    p.x+=p.vx*sp;p.y+=p.vy*sp;
+    if(p.x<0){p.x=-p.x;p.vx=Math.abs(p.vx)}else if(p.x>W){p.x=2*W-p.x;p.vx=-Math.abs(p.vx)}
+    if(p.y<0){p.y=-p.y;p.vy=Math.abs(p.vy)}else if(p.y>H){p.y=2*H-p.y;p.vy=-Math.abs(p.vy)}
+    const dx=p.x-B.x,dy=p.y-B.y,d2=dx*dx+dy*dy;
+    if(d2<R*R&&d2>0){const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,rel=(p.vx-B.vx)*nx+(p.vy-B.vy)*ny;
+      if(rel<0){const j=2*rel/(1+m);p.vx-=j*m*nx;p.vy-=j*m*ny;B.vx+=j*nx;B.vy+=j*ny}
+      p.x=B.x+nx*R;p.y=B.y+ny*R}
+  }
+  B.x+=B.vx*sp;B.y+=B.vy*sp;
+  const r=st.size;if(B.x<r||B.x>W-r)B.vx*=-1;if(B.y<r||B.y>H-r)B.vy*=-1;B.x=Math.min(W-r,Math.max(r,B.x));B.y=Math.min(H-r,Math.max(r,B.y));
+  TR.push(B.x,B.y);if(TR.length>1600)TR.splice(0,2);
+}
+function draw(){
+  const cs=getComputedStyle(document.documentElement);ctx.clearRect(0,0,W,H);
+  if(st.mols){ctx.fillStyle=cs.getPropertyValue('--mol');for(const p of M)ctx.fillRect(p.x-.8,p.y-.8,1.6,1.6)}
+  if(st.trail&&TR.length>3){ctx.strokeStyle=cs.getPropertyValue('--muted');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(TR[0],TR[1]);for(let i=2;i<TR.length;i+=2)ctx.lineTo(TR[i],TR[i+1]);ctx.stroke()}
+  ctx.fillStyle=cs.getPropertyValue('--big');ctx.beginPath();ctx.arc(B.x,B.y,st.size,0,7);ctx.fill();
+}
+let last=0;
+function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;for(let i=0;i<3;i++)step(dt/3);draw();raf=st.run?requestAnimationFrame(loop):0}
+function run(on){st.run=on;play.setAttribute('aria-pressed',on);play.textContent=T[st.lang][on?'pause':'play'];if(on&&!raf){last=0;raf=requestAnimationFrame(loop)}if(!on){cancelAnimationFrame(raf);raf=0}}
+function hash(){history.replaceState(null,'',`#temp=${st.temp}&size=${st.size}`+(st.mols?'':'&mols=0')+(st.trail?'':'&trail=0'))}
+const fmt=(s,u)=>s<1?Math.round(s*1000)+' '+u.ms:s<120?(+s.toPrecision(2))+' '+u.s:s<7200?Math.round(s/60)+' '+u.min:s<172800?(+(s/3600).toPrecision(2))+' '+u.h:(+(s/86400).toPrecision(2))+' '+u.d;
+function build(){
+  const N=T[st.lang];document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';
+  document.title=ttl.textContent=N.title;
+  for(const id of ['sub','back','simT','simP','tempL','sizeL','reset','hint','inT','inP','crowd','whyT','whyP','whyN','srcT'])document.getElementById(id).textContent=N[id];
+  mols.textContent=N.mols;trail.textContent=N.trail;play.textContent=N[st.run?'pause':'play'];
+  mols.setAttribute('aria-pressed',st.mols);trail.setAttribute('aria-pressed',st.trail);play.setAttribute('aria-pressed',st.run);
+  tempV.textContent='×'+st.temp;sizeV.textContent=st.size+' px';
+  cv.setAttribute('aria-label',N.simT+'. '+N.hint);
+  langs.innerHTML=Object.entries(NAMES).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===st.lang}">${v}</button>`).join('');
+  dRows.innerHTML=DIF.map(([k,lo,hi])=>`<div class="r"><span>${N.d[k]}</span><div><i class="${lo<hi?'rg':''}" style="width:${hi/90*100}%;--a:${lo/hi*100}%"></i></div><b>${lo<hi?lo+'–'+hi:lo} ${N.unit}</b></div>`).join('');
+  // log-scale bars: 1 ms .. 30 days
+  const lo=Math.log10(.001),hi=Math.log10(30*86400);
+  tRows.innerHTML=DIST.map(([k,x])=>{const s=x*x/(6*25);return `<div class="r"><span>${N.t[k]}</span><div><i style="width:${Math.max(2,(Math.log10(s)-lo)/(hi-lo)*100)}%"></i></div><b>${fmt(s,N.u)}</b></div>`}).join('');
+}
+langs.onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){st.lang=localStorage.evoLang=k;build()}};
+temp.oninput=()=>{st.temp=+temp.value;tempV.textContent='×'+st.temp;hash()};
+size.oninput=()=>{st.size=+size.value;sizeV.textContent=st.size+' px';hash();if(!st.run)draw()};
+play.onclick=()=>run(!st.run);
+mols.onclick=()=>{st.mols=!st.mols;mols.setAttribute('aria-pressed',st.mols);hash();if(!st.run)draw()};
+trail.onclick=()=>{st.trail=!st.trail;trail.setAttribute('aria-pressed',st.trail);hash();if(!st.run)draw()};
+reset.onclick=()=>{seed();draw()};
+addEventListener('resize',()=>{const w=cv.getBoundingClientRect().width;if(Math.abs(w-W)>1){seed();draw()}});
+build();seed();
+if(st.run)run(true);else{for(let i=0;i<60;i++)step(.016);TR=[];draw()}
+</script>
+</body>
+</html>

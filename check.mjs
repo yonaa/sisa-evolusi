@@ -148,6 +148,29 @@ for (const w of [1280, 360]) {
   assert.equal(await ix2.locator('.card', { hasText: 'Infant grasp reflex' }).locator('a.more[href="homunculus.html"]').count(), 1);
   await ix2.close();
 
+  // brownian: speck moves under kicks (diffusive, not stuck), sliders + toggles + deep link, bars and times in 7 langs
+  const br = await page(w, 'brownian.html'); await br.goto(url('brownian.html') + '#temp=2&size=10'); await br.reload();
+  assert.ok(await br.evaluate(() => st.temp === 2 && st.size === 10 && +temp.value === 2), 'brownian deep link');
+  const p0 = await br.evaluate(() => [B.x, B.y]); await br.waitForTimeout(1500);
+  assert.ok(await br.evaluate(([x, y]) => Math.hypot(B.x - x, B.y - y) > 1 && TR.length > 20 && Number.isFinite(B.x), p0), 'brownian speck moves');
+  await br.click('#mols'); assert.ok(await br.evaluate(() => !st.mols && location.hash.includes('mols=0')), 'brownian mols toggle');
+  await br.locator('#size').fill('30'); assert.ok(await br.evaluate(() => st.size === 30 && location.hash.includes('size=30')), 'brownian size');
+  await br.click('#play'); const q = await br.evaluate(() => [B.x, B.y]); await br.waitForTimeout(300);
+  assert.deepEqual(await br.evaluate(() => [B.x, B.y]), q, 'brownian pause');
+  for (const lang of ['id', 'en', 'zh', 'ja', 'es', 'fr', 'ar']) {
+    await br.click(`#langs [data-k=${lang}]`);
+    assert.ok(await br.evaluate(() => dRows.children.length === 3 && tRows.children.length === 4 && [...tRows.querySelectorAll('b')].every(b => /\d/.test(b.textContent)) && ['simP', 'hint', 'crowd', 'whyN'].every(id => document.getElementById(id).textContent.length > 20)), `brownian ${lang}`);
+    await noOverflow(br, `brownian@${w} ${lang}`);
+  }
+  if (shots) { await br.click('#langs [data-k=en]'); await br.screenshot({ path: `${shots}/brownian-${w}.png`, fullPage: true }); }
+  await br.close();
+  const rm = await b.newPage({ viewport: { width: w, height: 800 }, reducedMotion: 'reduce' }); await rm.goto(url('brownian.html'));
+  assert.ok(await rm.evaluate(() => !st.run && play.getAttribute('aria-pressed') === 'false'), 'brownian reduced motion starts paused'); await rm.close();
+  const ix3 = await page(w, 'index.html');
+  assert.equal(await ix3.locator('#brownLink[href="brownian.html"]').count(), 1);
+  await ix3.close();
+  await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); b = await chromium.launch({ channel: 'chrome' });
+
   // globe: every #t<Ma> deep link used by index, stories, ear and bones lands on that age with dots, plates and env loaded
   const gl = await b.newPage({ viewport: { width: w, height: 800 } }); gl.on('pageerror', e => errs.push('globe: ' + e.message));
   const MAS = new Set(JSON.parse(await readFile(new URL('remnants.json', import.meta.url), 'utf8')).eras.map(e => e.ma));
