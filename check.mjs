@@ -4,12 +4,13 @@ import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 const url = f => pathToFileURL(new URL(f, import.meta.url).pathname).href;
 const shots = process.argv[2];
-const b = await chromium.launch({ channel: 'chrome' });
+let b; // relaunched per width: this machine kills Chrome after ~30 s
 const errs = [];
 const page = async (w, f) => { const p = await b.newPage({ viewport: { width: w, height: 800 } }); p.on('pageerror', e => errs.push(f + ': ' + e.message)); await p.goto(url(f)); return p; };
 const noOverflow = async (p, f) => assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), f + ' overflows horizontally');
 
 for (const w of [1280, 360]) {
+  b = await chromium.launch({ channel: 'chrome' });
   // stories: every step and language renders a caption + source
   const p = await page(w, 'stories.html');
   assert.equal(await p.locator('#steps button').count(), 6);
@@ -24,6 +25,8 @@ for (const w of [1280, 360]) {
   await noOverflow(p, 'stories@' + w);
   if (shots) { await p.click('#langs [data-k=en]'); await p.click('#steps [data-i="2"]'); await p.waitForTimeout(1500); await p.screenshot({ path: `${shots}/stories-${w}.png`, fullPage: true }); }
 
+  await p.close();
+
   // index: placenta card present
   const ix = await page(w, 'index.html');
   await ix.click('#langs [data-k=en]');
@@ -33,17 +36,40 @@ for (const w of [1280, 360]) {
   await noOverflow(ix, 'index@' + w);
   if (shots) await card.screenshot({ path: `${shots}/placenta-${w}.png` });
 
-  // bones: every species x pose x scale draws both limbs
+  await ix.close();
+
+  // bones: 16 species in 5 groups x pose x scale draw both limbs; every species caption + source in 7 langs
   const bo = await page(w, 'bones.html');
-  for (const sp of ['fish', 'human', 'bat', 'whale', 'horse', 'bird'])
-    for (const pose of ['natural', 'straight']) for (const sc of ['fit', 'real']) {
+  const GR = await bo.evaluate(() => GR);
+  assert.equal(GR.flat().length, 16);
+  for (const [gi, g] of GR.entries()) {
+    await bo.click(`#grps [data-g="${gi}"]`);
+    for (const sp of g) for (const pose of ['natural', 'straight']) for (const sc of ['fit', 'real']) {
       await bo.click(`#sps [data-k=${sp}]`); await bo.click(`#poses [data-k=${pose}]`); await bo.click(`#scales [data-k=${sc}]`);
-      assert.ok(await bo.locator('#arm path').count() > 3 && await bo.locator('#legsvg path').count() > 0, `bones ${sp} ${pose} ${sc}`);
+      assert.ok(await bo.locator('#arm path').count() > 3 && await bo.locator('#legsvg path, #legsvg text.lbl').count() > 0, `bones ${sp} ${pose} ${sc}`);
+      assert.ok(await bo.evaluate(() => location.hash.startsWith('#' + st.sp)), `bones hash ${sp}`);
     }
+  }
+  for (const lang of ['id', 'en', 'zh', 'ja', 'es', 'fr', 'ar']) {
+    await bo.click(`#langs [data-k=${lang}]`);
+    const bad = await bo.evaluate(() => GR.flat().filter(k => !(T[st.lang].sp[k] && T[st.lang].note[k]?.length > 5 && T[st.lang].lnote[k]?.length > 5 && SRC[k]?.every(x => /^10\./.test(DSR[x][1])))));
+    assert.deepEqual(bad, [], `bones captions ${lang}`);
+    assert.equal(await bo.locator('#grps button').count(), 5);
+    await noOverflow(bo, `bones@${w} ${lang}`);
+  }
+  await bo.click('#langs [data-k=en]'); await bo.click('#grps [data-g="0"]');
+  assert.equal(await bo.locator('#seq a[href^="globe.html#t"]').count(), 5);
+  for (const old of ['fish', 'human', 'bat', 'whale', 'horse', 'bird', 'mole']) {
+    await bo.goto(url('bones.html') + `#${old},real`); await bo.reload();
+    assert.ok(await bo.evaluate(k => st.sp === k && st.scale === 'real' && document.querySelector(`#sps [data-k=${k}]`).getAttribute('aria-pressed') === 'true', old), `deep link ${old}`);
+  }
   await noOverflow(bo, 'bones@' + w);
-  if (shots) { await bo.goto(url('bones.html') + '#horse'); await bo.reload(); await bo.waitForTimeout(800); await bo.locator('.limbs').screenshot({ path: `${shots}/bones-horse-${w}.png` }); }
+  if (shots) for (const sp of ['horse', 'eusthenopteron', 'acanthostega', 'ichthyostega', 'mole', 'ichthyosaur', 'penguin', 'frog', 'dolphin']) {
+    await bo.goto(url('bones.html') + '#' + sp); await bo.reload(); await bo.waitForTimeout(900);
+    await bo.locator('section').first().screenshot({ path: `${shots}/bones-${sp}-${w}.png` });
+  }
+  await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); // close can hang after screenshots
 }
 assert.deepEqual(errs, []);
 console.log('ok');
-await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); // close can hang after screenshots
 process.exit(0);
