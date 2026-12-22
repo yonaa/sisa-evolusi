@@ -315,13 +315,30 @@ const D={
    "b": "ear",
    "era": "synapsid",
    "ev": "K",
-   "why": "Martil & landasan dulu tulang rahang reptil purba, lebih jauh dari lengkung insang.",
+   "why": "Martil (maleus) dulu tulang artikular dan landasan (inkus) dulu tulang kuadrat: sendi rahang nenek moyang mirip reptil. Cincin penahan gendang telinga dulu tulang angular rahang bawah. Sanggurdi (stapes) lebih tua lagi: hiomandibula ikan yang menjadi kolumela, kisah terpisah. Pada embrio, martil tumbuh dari ujung belakang tulang rawan Meckel, masih menempel ke rahang, lalu lepas (teori Reichert–Gaupp: Reichert 1837, Gaupp 1913). Fosil Yanoconodon dan Liaoconodon (~125 jtl) menunjukkan tahap tengah: tulang telinga sudah lepas dari sendi rahang, tapi masih terhubung lewat tulang rawan Meckel yang mengeras. Pelepasan ini kemungkinan terjadi lebih dari sekali.",
    "src": [
     {
      "t": "Anthwal et al. 2012, J Anatomy",
      "u": "https://doi.org/10.1111/j.1469-7580.2012.01526.x"
+    },
+    {
+     "t": "Maier & Ruf 2016, J Anatomy (Reichert–Gaupp)",
+     "u": "https://doi.org/10.1111/joa.12379"
+    },
+    {
+     "t": "Meng et al. 2011, Nature (Liaoconodon)",
+     "u": "https://doi.org/10.1038/nature09921"
+    },
+    {
+     "t": "Ramírez-Chaves et al. 2016, Front Zool",
+     "u": "https://doi.org/10.1186/s12983-016-0171-z"
+    },
+    {
+     "t": "Ramírez-Chaves et al. 2016, Proc R Soc B",
+     "u": "https://doi.org/10.1098/rspb.2015.2606"
     }
-   ]
+   ],
+   "page": "ear.html"
   },
   {
    "id": "diving",
@@ -740,7 +757,7 @@ const L={"ar":{
   },
   "ossicles": {
    "n": "عظيمات الأذن",
-   "why": "كانت المطرقة والسندان عظمتين في فك أسلاف شبيهة بالزواحف، وقبل ذلك أقواسًا خيشومية."
+   "why": "كانت المطرقة العظمَ المفصلي والسندان العظمَ المربّعي: مفصل فك أسلاف شبيهة بالزواحف. والحلقة التي تحمل طبلة الأذن كانت العظم الزاوي في الفك السفلي. أما الركاب فأقدم: إنه العظم اللامي الفكي عند الأسماك الذي صار العُمَيد، وهذه قصة أخرى. في الجنين تنمو المطرقة من الطرف الخلفي لغضروف ميكل متصلة بالفك ثم تنفصل (نظرية رايشرت–غاوب: رايشرت 1837، غاوب 1913). وتُظهر أحافير يانوكونودون ولياوكونودون (نحو 125 مليون سنة) المرحلة الوسطى: عظام أذن انفصلت عن مفصل الفك لكنها ما زالت مرتبطة بغضروف ميكل متعظّم. ويُرجَّح أن هذا الانفصال تطوّر أكثر من مرة."
   },
   "diving": {
    "n": "منعكس الغوص",
@@ -939,7 +956,7 @@ const L={"ar":{
   },
   "ossicles": {
    "n": "Ear bones",
-   "why": "Hammer and anvil were jaw bones of ancient reptile-like ancestors, and before that gill arches."
+   "why": "The malleus (hammer) was the articular and the incus (anvil) the quadrate: the jaw joint of reptile-like ancestors. The ring that holds the eardrum was the angular bone of the lower jaw. The stapes is older still: the hyomandibula of fish, which became the columella, a separate story. In the embryo the malleus grows from the rear of Meckel's cartilage, still attached to the jaw, then detaches (Reichert–Gaupp theory: Reichert 1837, Gaupp 1913). Fossils Yanoconodon and Liaoconodon (~125 Mya) show the in-between: ear bones free of the jaw joint but still linked by ossified Meckel's cartilage. The detachment probably evolved more than once."
   },
   "diving": {
    "n": "Diving reflex",
@@ -1138,7 +1155,7 @@ const L={"ar":{
   },
   "ossicles": {
    "n": "Huesecillos del oído",
-   "why": "El martillo y el yunque eran huesos de la mandíbula de ancestros parecidos a reptiles y, antes, arcos branquiales."
+   "why": "El martillo era el hueso articular y el yunque el cuadrado: la articulación de la mandíbula de antepasados parecidos a reptiles. El anillo que sostiene el tímpano era el hueso angular de la mandíbula. El estribo es aún más antiguo: la hiomandíbula de los peces, que se convirtió en la columela, otra historia. En el embrión el martillo crece del extremo posterior del cartílago de Meckel, todavía unido a la mandíbula, y luego se separa (teoría de Reichert–Gaupp: Reichert 1837, Gaupp 1913). Los fósiles Yanoconodon y Liaoconodon (~125 Ma) muestran la etapa intermedia: huesos del oído libres de la articulación pero aún unidos por cartílago de Meckel osificado. La separación probablemente evolucionó más de una vez."
   },
   "diving": {
    "n": "Reflejo de buceo",
@@ -1337,7 +1354,7 @@ const L={"ar":{
   },
   "ossicles": {
    "n": "Osselets de l'oreille",
-   "why": "Le marteau et l'enclume étaient des os de la mâchoire d'ancêtres reptiliens anciens, et avant cela des arcs branchiaux."
+   "why": "Le marteau était l'os articulaire et l'enclume le carré : l'articulation de la mâchoire d'ancêtres proches des reptiles. L'anneau qui tient le tympan était l'os angulaire de la mâchoire inférieure. L'étrier est encore plus ancien : l'hyomandibulaire des poissons, devenu columelle, une autre histoire. Dans l'embryon, le marteau naît de l'extrémité arrière du cartilage de Meckel, encore attaché à la mâchoire, puis s'en détache (théorie de Reichert–Gaupp : Reichert 1837, Gaupp 1913). Les fossiles Yanoconodon et Liaoconodon (~125 Ma) montrent l'étape intermédiaire : osselets libérés de l'articulation mais encore reliés par un cartilage de Meckel ossifié. Ce détachement est probablement apparu plus d'une fois."
   },
   "diving": {
    "n": "Réflexe de plongée",
@@ -1537,7 +1554,7 @@ const L={"ar":{
   },
   "ossicles": {
    "n": "耳小骨",
-   "why": "ツチ骨とキヌタ骨は、爬虫類に似た古い祖先の顎の骨で、さらにさかのぼれば鰓弓でした。"
+   "why": "ツチ骨はもと関節骨、キヌタ骨はもと方形骨で、爬虫類に似た祖先のあご関節でした。鼓膜を支える輪は下あごの角骨でした。アブミ骨はさらに古く、魚の舌顎骨が耳小柱になったもので、別の話です。胚ではツチ骨がメッケル軟骨の後端から育ち、あごにつながったまま、のちに離れます(ライヘルト–ガウプ説:ライヘルト1837年、ガウプ1913年)。ヤノコノドンとリャオコノドンの化石(約1億2500万年前)は中間段階を示します:耳の骨はあご関節から離れていますが、骨化したメッケル軟骨でまだつながっています。この分離はおそらく複数回起きました。"
   },
   "diving": {
    "n": "潜水反射",
@@ -1736,7 +1753,7 @@ const L={"ar":{
   },
   "ossicles": {
    "n": "听小骨",
-   "why": "锤骨和砧骨原本是古代类爬行动物祖先的颌骨,更早之前则是鳃弓。"
+   "why": "锤骨曾是关节骨,砧骨曾是方骨:它们是类爬行动物祖先的颌关节。支撑鼓膜的骨环曾是下颌的隅骨。镫骨更古老:它来自鱼类的舌颌骨,后来成为耳柱骨,这是另一个故事。在胚胎中,锤骨从麦克尔软骨的后端长出,起初仍连着下颌,之后才分离(赖歇特–高普理论:赖歇特1837年,高普1913年)。燕尖齿兽和辽尖齿兽化石(约1.25亿年前)展示了中间阶段:耳骨已脱离颌关节,但仍通过骨化的麦克尔软骨相连。这种分离可能不止一次独立演化。"
   },
   "diving": {
    "n": "潜水反射",

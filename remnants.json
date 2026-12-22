@@ -315,13 +315,30 @@
    "b": "ear",
    "era": "synapsid",
    "ev": "K",
-   "why": "Martil & landasan dulu tulang rahang reptil purba, lebih jauh dari lengkung insang.",
+   "why": "Martil (maleus) dulu tulang artikular dan landasan (inkus) dulu tulang kuadrat: sendi rahang nenek moyang mirip reptil. Cincin penahan gendang telinga dulu tulang angular rahang bawah. Sanggurdi (stapes) lebih tua lagi: hiomandibula ikan yang menjadi kolumela, kisah terpisah. Pada embrio, martil tumbuh dari ujung belakang tulang rawan Meckel, masih menempel ke rahang, lalu lepas (teori Reichert–Gaupp: Reichert 1837, Gaupp 1913). Fosil Yanoconodon dan Liaoconodon (~125 jtl) menunjukkan tahap tengah: tulang telinga sudah lepas dari sendi rahang, tapi masih terhubung lewat tulang rawan Meckel yang mengeras. Pelepasan ini kemungkinan terjadi lebih dari sekali.",
    "src": [
     {
      "t": "Anthwal et al. 2012, J Anatomy",
      "u": "https://doi.org/10.1111/j.1469-7580.2012.01526.x"
+    },
+    {
+     "t": "Maier & Ruf 2016, J Anatomy (Reichert–Gaupp)",
+     "u": "https://doi.org/10.1111/joa.12379"
+    },
+    {
+     "t": "Meng et al. 2011, Nature (Liaoconodon)",
+     "u": "https://doi.org/10.1038/nature09921"
+    },
+    {
+     "t": "Ramírez-Chaves et al. 2016, Front Zool",
+     "u": "https://doi.org/10.1186/s12983-016-0171-z"
+    },
+    {
+     "t": "Ramírez-Chaves et al. 2016, Proc R Soc B",
+     "u": "https://doi.org/10.1098/rspb.2015.2606"
     }
-   ]
+   ],
+   "page": "ear.html"
   },
   {
    "id": "diving",

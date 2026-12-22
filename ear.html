@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dari Rahang ke Telinga</title>
+<meta name="claude:search" content="From jaw to ear: animated explainer of how the reptile jaw joint (articular and quadrate) became the mammal middle-ear bones (malleus and incus), and the angular became the eardrum ring, while the dentary formed a new joint with the squamosal. Five fossil steps from early synapsids to Yanoconodon and modern mammals, a time slider, shared colours per bone, Reichert-Gaupp theory, verified sources, seven languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Tomorrow:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#53a6a2;--asoft:rgba(83,166,162,.2);
+ --dent:#53a6a2;--art:#ef8a3c;--quad:#6fb0f0;--ang:#d9b52a;--stap:#c77dd6;--sq:#8f86e8;--mk:#e8736b}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--raised:#fff;--line2:#d2d2d4;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#2b7b77;--asoft:rgba(83,166,162,.18);
+ --dent:#2b7b77;--art:#c25e12;--quad:#0b5aa8;--ang:#9a7b00;--stap:#8e3fa0;--sq:#5a4fc4;--mk:#b3322b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--text);font:15px/1.5 'Libre Franklin',system-ui,sans-serif;padding:30px;max-width:1100px}
+h1{margin:0 0 5px;font-size:30px;font-weight:700;color:var(--strong)}h2{margin:0 0 5px;font-size:20px;font-weight:600;color:var(--strong)}h3{margin:0 0 5px;font-size:17px;font-weight:600;color:var(--strong)}
+p{margin:0 0 15px;color:var(--muted)}a{color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;align-items:center}
+button{background:none;color:var(--text);border:1px solid var(--line2);border-radius:30px;padding:5px 15px;cursor:pointer;font:500 13px 'Libre Franklin',system-ui,sans-serif}
+button:hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--asoft)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{background:var(--surface);border-radius:15px;padding:20px;margin:25px 0}
+svg{width:100%;max-width:760px;margin:0 auto;display:block;background:var(--canvas);border-radius:10px}
+#steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:5px;margin:10px 0}
+#steps button{border-radius:10px;padding:8px 10px;text-align:start;line-height:1.3}#steps small{display:block;font:500 11px Tomorrow,monospace;color:var(--muted)}
+.slide{display:flex;gap:10px;align-items:center;margin:10px 0;font-size:13px;color:var(--muted)}.slide input{flex:1;min-width:0;accent-color:var(--accent)}
+.cap{background:var(--asoft);border-radius:10px;padding:15px;margin:10px 0;min-height:150px}.cap p{color:var(--text);margin:5px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:12px;color:var(--muted)}.meta .ma{font-family:Tomorrow,monospace}.meta a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.cap .s{display:block;margin-top:10px;font-size:12px;color:var(--muted);text-decoration:none}.cap .s:hover{color:var(--accent)}
+.leg{display:flex;flex-wrap:wrap;gap:5px 15px;font-size:13px;margin:10px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.leg i.j{background:none;border:1.5px dashed var(--strong);border-radius:50%}
+.src a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:2px 0}.src a:hover{color:var(--accent)}
+.sm{font:500 11px Tomorrow,monospace;fill:var(--muted)}
+@media(max-width:700px){body{padding:15px}h1{font-size:24px}section{padding:15px}}
+</style>
+</head>
+<body>
+<div class="bar" id="langs" style="justify-content:flex-end"></div>
+<a id="back" href="index.html"></a>
+<h1 id="ttl"></h1><p id="sub"></p>
+
+<section id="ear">
+<h2 id="earT"></h2><p id="earP"></p>
+<div id="steps" role="group"></div>
+<svg id="pic" viewBox="60 80 490 150" role="img"></svg>
+<label class="slide"><span id="sliderL"></span><input id="slider" type="range" min="0" max="4" step="0.01" value="0"></label>
+<div class="leg" id="legend"></div>
+<div class="cap" aria-live="polite"><h3 id="cn"></h3><div class="meta" id="cm"></div><p id="ct"></p><a class="s" id="cs" target="_blank" rel="noopener"></a></div>
+<div class="bar"><button id="prev"></button><button id="play" aria-pressed="false"></button><button id="next"></button></div>
+<p id="schem" style="font-size:13px"></p>
+</section>
+
+<section class="src"><h2 id="srcT"></h2>
+<a href="https://doi.org/10.1111/j.1469-7580.2012.01526.x" target="_blank" rel="noopener">Anthwal, Joshi &amp; Tucker 2012 · Evolution of the mammalian middle ear and jaw: adaptations and novel structures · Journal of Anatomy (PMC3552421)</a>
+<a href="https://doi.org/10.1111/joa.12379" target="_blank" rel="noopener">Maier &amp; Ruf 2016 · Evolution of the mammalian middle ear: a historical review · Journal of Anatomy (PMC4718169)</a>
+<a href="https://doi.org/10.1186/s12983-016-0171-z" target="_blank" rel="noopener">Ramírez-Chaves et al. 2016 · Resolving the evolution of the mammalian middle ear using Bayesian inference · Frontiers in Zoology (PMC4997658)</a>
+<a href="https://doi.org/10.1038/nature09921" target="_blank" rel="noopener">Meng et al. 2011 · Transitional mammalian middle ear from a new Cretaceous Jehol eutriconodont · Nature</a>
+<a href="https://doi.org/10.1098/rspb.2015.2606" target="_blank" rel="noopener">Ramírez-Chaves et al. 2016 · Mammalian development does not recapitulate suspected key transformations in the evolutionary detachment of the mammalian middle ear · Proc R Soc B (PMC4721106)</a>
+</section>
+
+<script>
+// Schematic side view, snout left. Per step: dentary back x, coronoid height, condyle reach 0..1; articular x,y,scale; quadrate x,y,scale;
+// angular centre x,y, radius, ring 0 (jaw plate) .. 1 (eardrum ring); stapes width; squamosal x,y; Meckel opacity; old joint, new joint opacity.
+const SRC=[['Anthwal et al. 2012, J Anat','10.1111/j.1469-7580.2012.01526.x'],['Maier & Ruf 2016, J Anat','10.1111/joa.12379'],['Ramírez-Chaves et al. 2016, Front Zool','10.1186/s12983-016-0171-z'],['Meng et al. 2011, Nature','10.1038/nature09921'],['Ramírez-Chaves et al. 2016, Proc R Soc B','10.1098/rspb.2015.2606']];
+const STEPS=[
+ {k:'synapsid',ma:290,v:[330,8,0, 430,198,1.3, 430,181,1.3, 385,150,58,0, 7, 452,140, .45, 1,0]},
+ {k:'cynodont',ma:250,v:[375,40,.3, 432,196,1, 433,181,1, 405,168,38,.1, 5, 446,150, .45, 1,0]},
+ {k:'morgan',ma:205,v:[405,55,.85, 440,190,.75, 442,178,.75, 425,184,20,.3, 3, 440,162, .45, 1,1]},
+ {k:'yano',ma:125,v:[410,60,1, 480,156,.7, 494,147,.65, 474,166,11,.7, 2, 440,160, 1, 0,1]},
+ {k:'mammal',ma:0,v:[410,60,1, 482,154,.65, 495,146,.6, 476,160,12,.95, 1.6, 440,160, 0, 0,1]}];
+const T={
+id:{title:'Dari Rahang ke Telinga',sub:'Dua dari tiga tulang pendengaranmu dulu tulang rahang. Ikuti perpindahannya lewat fosil.',back:'← Sisa Evolusi',earT:'Sendi rahang reptil jadi tulang telinga mamalia',earP:'Ahli embriologi Karl Reichert (1837) melihat bahwa martil dan landasan tumbuh dari lengkung faring pertama, sama seperti rahang. Ernst Gaupp (1913) mengembangkannya, sehingga disebut teori Reichert–Gaupp. Fosil kemudian membuktikannya. Geser penggeser atau pilih tahap.',sliderL:'Waktu',inner:'telinga dalam',prev:'← Sebelumnya',next:'Berikutnya →',play:'Putar',pause:'Jeda',ma:'jtl',now:'kini',srcT:'Sumber',
+ schem:'Skematis, tidak sesuai skala: tengkorak digambar sama besar, warna mengikuti tiap tulang sepanjang waktu. Pelepasan tulang telinga dari rahang kemungkinan terjadi lebih dari sekali, di garis keturunan mamalia yang berbeda.',
+ lb:{dent:'Dentari (rahang bawah)',art:'Artikular → Martil (maleus)',quad:'Kuadrat → Landasan (inkus)',ang:'Angular → Cincin timpani (penahan gendang telinga)',stap:'Hiomandibula/kolumela → Sanggurdi (stapes)',sq:'Skuamosal',mk:'Tulang rawan Meckel',ja:'Sendi rahang lama',jb:'Sendi rahang baru'},
+ n:{synapsid:'Sinapsida awal (mirip Dimetrodon)',cynodont:'Sinodon (mirip Thrinaxodon)',morgan:'Morganucodon',yano:'Yanoconodon / Liaoconodon',mammal:'Mamalia modern (kamu)'},
+ t:{synapsid:'Rahang bawah tersusun dari beberapa tulang. Dentari yang bergigi hanya bagian depan; di belakangnya ada artikular dan angular. Rahang berengsel antara artikular dan kuadrat tengkorak. Satu sanggurdi tebal (pada ikan: hiomandibula penyangga rahang) meneruskan getaran ke telinga dalam.',
+  cynodont:'Dentari membesar dan punya taju koronoid tinggi untuk otot rahang. Tulang di belakangnya mengecil, tapi masih membentuk engsel rahang. Angular punya sayap tipis yang mungkin menopang gendang telinga awal.',
+  morgan:'Sendi rahang ganda: dentari kini menyentuh skuamosal (sendi mamalia baru), sementara artikular dan kuadrat yang kecil masih berengsel di sampingnya (sendi lama). Keduanya bekerja bersamaan, sehingga tulang kecil bisa mulai mengkhususkan diri untuk mendengar.',
+  yano:'Telinga tengah transisi: artikular, kuadrat dan angular sudah lepas dari sendi rahang dan berada di dekat telinga, tetapi masih terikat ke rahang bawah oleh batang tulang rawan Meckel yang mengeras. Fosil dari Tiongkok, ±125 juta tahun.',
+  mammal:'Telinga tengah sempurna: artikular = martil, kuadrat = landasan, angular = cincin timpani penahan gendang telinga, ditambah sanggurdi. Tulang rawan Meckel hilang. Pada embriomu, martil masih tumbuh dari ujung belakang tulang rawan Meckel, menempel ke rahang, lalu lepas. Namun perkembangan embrio tidak mengulang setiap tahap fosil.'}},
+en:{title:'From Jaw to Ear',sub:'Two of your three ear bones were once jaw bones. Follow their move through the fossils.',back:'← Evolutionary Remnants',earT:'The reptile jaw joint becomes mammal ear bones',earP:'Embryologist Karl Reichert (1837) saw that the hammer and anvil grow from the first pharyngeal arch, just like the jaw. Ernst Gaupp (1913) developed the idea, so it is called the Reichert–Gaupp theory. Fossils later confirmed it. Drag the slider or pick a step.',sliderL:'Time',inner:'inner ear',prev:'← Previous',next:'Next →',play:'Play',pause:'Pause',ma:'Mya',now:'now',srcT:'Sources',
+ schem:'Schematic, not to scale: skulls are drawn the same size and colours follow each bone through time. The ear bones probably broke free of the jaw more than once, in different mammal lineages.',
+ lb:{dent:'Dentary (lower jaw)',art:'Articular → Malleus (hammer)',quad:'Quadrate → Incus (anvil)',ang:'Angular → Ectotympanic (eardrum ring)',stap:'Hyomandibula/columella → Stapes',sq:'Squamosal',mk:'Meckel\'s cartilage',ja:'Old jaw joint',jb:'New jaw joint'},
+ n:{synapsid:'Early synapsid (Dimetrodon-like)',cynodont:'Cynodont (Thrinaxodon-like)',morgan:'Morganucodon',yano:'Yanoconodon / Liaoconodon',mammal:'Modern mammal (you)'},
+ t:{synapsid:'The lower jaw is made of several bones. The toothed dentary is only the front part; behind it sit the articular and the angular. The jaw hinges between the articular and the quadrate of the skull. A single thick stapes (in fish, the hyomandibula that braced the jaw) carries vibration to the inner ear.',
+  cynodont:'The dentary grows larger and gets a tall coronoid process for the jaw muscles. The bones behind it shrink but still form the jaw hinge. The angular has a thin flange that may have held an early eardrum.',
+  morgan:'Double jaw joint: the dentary now touches the squamosal (the new mammal joint) while the small articular and quadrate still hinge beside it (the old joint). Both joints worked at once, so the small bones could start to specialise for hearing.',
+  yano:'Transitional middle ear: the articular, quadrate and angular have left the jaw joint and sit by the ear, but are still tied to the lower jaw by an ossified rod of Meckel\'s cartilage. Fossils from China, about 125 million years old.',
+  mammal:'Definitive middle ear: articular = malleus, quadrate = incus, angular = the ectotympanic ring holding the eardrum, plus the stapes. Meckel\'s cartilage is gone. In your embryo the malleus still grows from the rear of Meckel\'s cartilage, attached to the jaw, and detaches later. But development does not replay every fossil step.'}},
+zh:{title:'从颌骨到耳朵',sub:'你的三块听小骨中有两块曾是颌骨。通过化石追踪它们的迁移。',back:'← 进化遗迹',earT:'爬行类的颌关节变成哺乳类的耳骨',earP:'胚胎学家卡尔·赖歇特(1837)发现,锤骨和砧骨与颌骨一样由第一咽弓发育而来。恩斯特·高普(1913)进一步发展了这一观点,因此称为赖歇特–高普理论。后来的化石证实了它。拖动滑块或选择一个阶段。',sliderL:'时间',inner:'内耳',prev:'← 上一个',next:'下一个 →',play:'播放',pause:'暂停',ma:'百万年前',now:'现在',srcT:'来源',
+ schem:'示意图,不按比例:头骨画成相同大小,颜色跟随每块骨头穿越时间。耳骨与颌骨的分离可能在不同的哺乳动物谱系中发生过不止一次。',
+ lb:{dent:'齿骨(下颌)',art:'关节骨 → 锤骨',quad:'方骨 → 砧骨',ang:'隅骨 → 外鼓骨(鼓膜环)',stap:'舌颌骨/耳柱骨 → 镫骨',sq:'鳞骨',mk:'麦克尔软骨',ja:'旧颌关节',jb:'新颌关节'},
+ n:{synapsid:'早期合弓类(类似异齿龙)',cynodont:'犬齿兽类(类似三尖叉齿兽)',morgan:'摩尔根兽',yano:'燕尖齿兽 / 辽尖齿兽',mammal:'现代哺乳动物(你)'},
+ t:{synapsid:'下颌由多块骨头组成。带牙的齿骨只是前部,后面是关节骨和隅骨。下颌在关节骨与头骨的方骨之间铰接。一根粗壮的镫骨(在鱼类中是支撑颌部的舌颌骨)把振动传到内耳。',
+  cynodont:'齿骨变大,并长出高耸的冠状突供颌肌附着。后面的骨头变小,但仍构成颌关节。隅骨有一片薄翼,可能支撑着早期的鼓膜。',
+  morgan:'双颌关节:齿骨已接触鳞骨(新的哺乳类关节),而小小的关节骨和方骨仍在旁边铰接(旧关节)。两个关节同时工作,于是小骨可以开始专门用于听觉。',
+  yano:'过渡型中耳:关节骨、方骨和隅骨已离开颌关节,位于耳旁,但仍由骨化的麦克尔软骨棒与下颌相连。化石来自中国,约1.25亿年前。',
+  mammal:'完整的中耳:关节骨 = 锤骨,方骨 = 砧骨,隅骨 = 支撑鼓膜的外鼓骨环,再加上镫骨。麦克尔软骨消失了。在你的胚胎中,锤骨仍从麦克尔软骨的后端长出、连着下颌,之后才分离。但胚胎发育并不会重演每一个化石阶段。'}},
+ja:{title:'あごから耳へ',sub:'3つの耳小骨のうち2つは、もとはあごの骨でした。化石でその移動をたどります。',back:'← 進化の名残',earT:'爬虫類のあご関節が哺乳類の耳の骨になった',earP:'発生学者カール・ライヘルト(1837)は、ツチ骨とキヌタ骨があごと同じ第1咽頭弓から育つことに気づきました。エルンスト・ガウプ(1913)がこれを発展させたため、ライヘルト–ガウプ説と呼ばれます。のちに化石がそれを裏づけました。スライダーを動かすか、段階を選んでください。',sliderL:'時間',inner:'内耳',prev:'← 前へ',next:'次へ →',play:'再生',pause:'一時停止',ma:'百万年前',now:'現在',srcT:'出典',
+ schem:'模式図、縮尺は正確ではありません:頭骨を同じ大きさで描き、色で各骨を時代を通して追っています。耳の骨があごから離れる変化は、異なる哺乳類の系統で複数回起きた可能性があります。',
+ lb:{dent:'歯骨(下あご)',art:'関節骨 → ツチ骨',quad:'方形骨 → キヌタ骨',ang:'角骨 → 外鼓骨(鼓膜の輪)',stap:'舌顎骨/耳小柱 → アブミ骨',sq:'鱗状骨',mk:'メッケル軟骨',ja:'古いあご関節',jb:'新しいあご関節'},
+ n:{synapsid:'初期の単弓類(ディメトロドン型)',cynodont:'キノドン類(トリナクソドン型)',morgan:'モルガヌコドン',yano:'ヤノコノドン / リャオコノドン',mammal:'現生の哺乳類(あなた)'},
+ t:{synapsid:'下あごは複数の骨でできています。歯のある歯骨は前の部分だけで、その後ろに関節骨と角骨があります。あごは関節骨と頭骨の方形骨の間で動きます。太いアブミ骨1本(魚ではあごを支える舌顎骨)が振動を内耳に伝えます。',
+  cynodont:'歯骨が大きくなり、あごの筋肉のための高い筋突起ができます。後ろの骨は小さくなりますが、まだあご関節をつくっています。角骨には薄い翼があり、初期の鼓膜を支えていたかもしれません。',
+  morgan:'二重のあご関節:歯骨が鱗状骨に接し(新しい哺乳類の関節)、小さな関節骨と方形骨もその横でまだ関節をつくっています(古い関節)。両方が同時に働いたので、小さな骨は聞くことに特化し始めることができました。',
+  yano:'移行型の中耳:関節骨・方形骨・角骨はあご関節を離れて耳のそばにありますが、骨化したメッケル軟骨の棒でまだ下あごとつながっています。中国の約1億2500万年前の化石です。',
+  mammal:'完成した中耳:関節骨 = ツチ骨、方形骨 = キヌタ骨、角骨 = 鼓膜を支える外鼓骨の輪、そしてアブミ骨。メッケル軟骨は消えました。あなたの胚でも、ツチ骨はメッケル軟骨の後端から育ち、あごにつながったあとで離れます。ただし発生は化石の各段階をそのまま繰り返すわけではありません。'}},
+es:{title:'De la mandíbula al oído',sub:'Dos de tus tres huesecillos del oído fueron antes huesos de la mandíbula. Sigue su traslado a través de los fósiles.',back:'← Restos evolutivos',earT:'La articulación de la mandíbula reptiliana se convierte en huesos del oído',earP:'El embriólogo Karl Reichert (1837) vio que el martillo y el yunque crecen del primer arco faríngeo, igual que la mandíbula. Ernst Gaupp (1913) desarrolló la idea, por eso se llama teoría de Reichert–Gaupp. Los fósiles la confirmaron después. Mueve el control o elige una etapa.',sliderL:'Tiempo',inner:'oído interno',prev:'← Anterior',next:'Siguiente →',play:'Reproducir',pause:'Pausa',ma:'Ma',now:'hoy',srcT:'Fuentes',
+ schem:'Esquema, sin escala: los cráneos se dibujan del mismo tamaño y los colores siguen a cada hueso en el tiempo. La separación de los huesos del oído probablemente ocurrió más de una vez, en distintos linajes de mamíferos.',
+ lb:{dent:'Dentario (mandíbula)',art:'Articular → Martillo',quad:'Cuadrado → Yunque',ang:'Angular → Ectotimpánico (anillo del tímpano)',stap:'Hiomandíbula/columela → Estribo',sq:'Escamoso',mk:'Cartílago de Meckel',ja:'Articulación antigua',jb:'Articulación nueva'},
+ n:{synapsid:'Sinápsido temprano (tipo Dimetrodon)',cynodont:'Cinodonto (tipo Thrinaxodon)',morgan:'Morganucodon',yano:'Yanoconodon / Liaoconodon',mammal:'Mamífero actual (tú)'},
+ t:{synapsid:'La mandíbula inferior está formada por varios huesos. El dentario con dientes es solo la parte delantera; detrás están el articular y el angular. La mandíbula se articula entre el articular y el cuadrado del cráneo. Un solo estribo grueso (en los peces, la hiomandíbula que sostenía la mandíbula) lleva la vibración al oído interno.',
+  cynodont:'El dentario crece y gana una alta apófisis coronoides para los músculos de la mandíbula. Los huesos de detrás se encogen, pero aún forman la articulación. El angular tiene una lámina fina que quizá sostenía un tímpano primitivo.',
+  morgan:'Doble articulación: el dentario ya toca el escamoso (la nueva articulación de mamífero), mientras el pequeño articular y el cuadrado aún se articulan a su lado (la antigua). Ambas funcionaban a la vez, así que los huesecillos podían empezar a especializarse en oír.',
+  yano:'Oído medio de transición: el articular, el cuadrado y el angular ya dejaron la articulación y están junto al oído, pero siguen unidos a la mandíbula por una varilla osificada de cartílago de Meckel. Fósiles de China, de unos 125 millones de años.',
+  mammal:'Oído medio definitivo: articular = martillo, cuadrado = yunque, angular = anillo ectotimpánico que sostiene el tímpano, más el estribo. El cartílago de Meckel desaparece. En tu embrión el martillo aún crece del extremo posterior del cartílago de Meckel, unido a la mandíbula, y se separa después; pero el desarrollo no repite cada etapa fósil.'}},
+fr:{title:'De la mâchoire à l\'oreille',sub:'Deux de vos trois osselets étaient autrefois des os de la mâchoire. Suivez leur déplacement à travers les fossiles.',back:'← Vestiges de l\'évolution',earT:'L\'articulation de la mâchoire reptilienne devient des os de l\'oreille',earP:'L\'embryologiste Karl Reichert (1837) a vu que le marteau et l\'enclume naissent du premier arc pharyngien, comme la mâchoire. Ernst Gaupp (1913) a développé l\'idée, d\'où le nom de théorie de Reichert–Gaupp. Les fossiles l\'ont ensuite confirmée. Faites glisser le curseur ou choisissez une étape.',sliderL:'Temps',inner:'oreille interne',prev:'← Précédent',next:'Suivant →',play:'Lecture',pause:'Pause',ma:'Ma',now:'auj.',srcT:'Sources',
+ schem:'Schéma, sans échelle : les crânes ont la même taille et les couleurs suivent chaque os dans le temps. Les osselets se sont probablement détachés de la mâchoire plus d\'une fois, dans différentes lignées de mammifères.',
+ lb:{dent:'Dentaire (mâchoire inférieure)',art:'Articulaire → Marteau',quad:'Carré → Enclume',ang:'Angulaire → Ectotympanique (anneau du tympan)',stap:'Hyomandibulaire/columelle → Étrier',sq:'Squamosal',mk:'Cartilage de Meckel',ja:'Ancienne articulation',jb:'Nouvelle articulation'},
+ n:{synapsid:'Synapside primitif (type Dimetrodon)',cynodont:'Cynodonte (type Thrinaxodon)',morgan:'Morganucodon',yano:'Yanoconodon / Liaoconodon',mammal:'Mammifère actuel (vous)'},
+ t:{synapsid:'La mâchoire inférieure est faite de plusieurs os. Le dentaire, qui porte les dents, n\'en est que l\'avant ; derrière se trouvent l\'articulaire et l\'angulaire. La mâchoire s\'articule entre l\'articulaire et le carré du crâne. Un seul étrier épais (chez les poissons, l\'hyomandibulaire qui soutenait la mâchoire) transmet les vibrations à l\'oreille interne.',
+  cynodont:'Le dentaire grandit et porte un haut processus coronoïde pour les muscles de la mâchoire. Les os situés derrière rapetissent mais forment encore l\'articulation. L\'angulaire porte une fine lame qui soutenait peut-être un tympan primitif.',
+  morgan:'Double articulation : le dentaire touche désormais le squamosal (la nouvelle articulation des mammifères), tandis que le petit articulaire et le carré s\'articulent encore à côté (l\'ancienne). Les deux fonctionnaient ensemble, si bien que les petits os pouvaient commencer à se spécialiser dans l\'audition.',
+  yano:'Oreille moyenne de transition : l\'articulaire, le carré et l\'angulaire ont quitté l\'articulation et se trouvent près de l\'oreille, mais restent reliés à la mâchoire par une tige ossifiée de cartilage de Meckel. Fossiles de Chine, vieux d\'environ 125 millions d\'années.',
+  mammal:'Oreille moyenne définitive : articulaire = marteau, carré = enclume, angulaire = anneau ectotympanique qui tient le tympan, plus l\'étrier. Le cartilage de Meckel disparaît. Dans votre embryon, le marteau naît encore de l\'extrémité arrière du cartilage de Meckel, attaché à la mâchoire, puis s\'en détache ; mais le développement ne rejoue pas chaque étape fossile.'}},
+ar:{title:'من الفك إلى الأذن',sub:'اثنتان من عظيمات أذنك الثلاث كانتا في الأصل عظمتين في الفك. تتبّع انتقالهما عبر الأحافير.',back:'→ بقايا التطور',earT:'مفصل فك الزواحف يصبح عظام أذن الثدييات',earP:'لاحظ عالم الأجنة كارل رايشرت (1837) أن المطرقة والسندان ينموان من القوس البلعومي الأول مثل الفك. وطوّر إرنست غاوب (1913) الفكرة، لذا تُسمّى نظرية رايشرت–غاوب. ثم أكدتها الأحافير لاحقًا. حرّك المنزلق أو اختر مرحلة.',sliderL:'الزمن',inner:'الأذن الداخلية',prev:'السابق →',next:'← التالي',play:'تشغيل',pause:'إيقاف',ma:'مليون سنة',now:'الآن',srcT:'المصادر',
+ schem:'رسم تخطيطي بلا مقياس: الجماجم مرسومة بالحجم نفسه، والألوان تتبع كل عظمة عبر الزمن. ربما انفصلت عظيمات الأذن عن الفك أكثر من مرة في سلالات مختلفة من الثدييات.',
+ lb:{dent:'العظم السني (الفك السفلي)',art:'المفصلي ← المطرقة',quad:'المربّعي ← السندان',ang:'الزاوي ← الحلقة الطبلية',stap:'اللامي الفكي/العُمَيد ← الركاب',sq:'الحرشفي',mk:'غضروف ميكل',ja:'مفصل الفك القديم',jb:'مفصل الفك الجديد'},
+ n:{synapsid:'مشابك مبكر (شبيه ديميترودون)',cynodont:'كلبي الأسنان (شبيه ثريناكسودون)',morgan:'مورغانوكودون',yano:'يانوكونودون / لياوكونودون',mammal:'ثديي حديث (أنت)'},
+ t:{synapsid:'يتكوّن الفك السفلي من عدة عظام. العظم السني الحامل للأسنان هو الجزء الأمامي فقط، وخلفه العظم المفصلي والعظم الزاوي. يتمفصل الفك بين العظم المفصلي والعظم المربّعي في الجمجمة. وتنقل عظمة ركاب واحدة سميكة (وهي عند الأسماك العظم اللامي الفكي الذي يسند الفك) الاهتزاز إلى الأذن الداخلية.',
+  cynodont:'يكبر العظم السني ويظهر فيه نتوء إكليلي عالٍ لعضلات الفك. تصغر العظام التي خلفه لكنها ما زالت تشكّل مفصل الفك. وللعظم الزاوي صفيحة رقيقة ربما سندت طبلة أذن مبكرة.',
+  morgan:'مفصل فك مزدوج: صار العظم السني يلامس العظم الحرشفي (مفصل الثدييات الجديد)، بينما ما زال العظم المفصلي والمربّعي الصغيران يتمفصلان بجانبه (المفصل القديم). عمل المفصلان معًا، فأمكن للعظام الصغيرة أن تبدأ بالتخصص في السمع.',
+  yano:'أذن وسطى انتقالية: غادرت العظام المفصلي والمربّعي والزاوي مفصل الفك وصارت قرب الأذن، لكنها ما زالت مرتبطة بالفك السفلي بقضيب متعظّم من غضروف ميكل. أحافير من الصين عمرها نحو 125 مليون سنة.',
+  mammal:'أذن وسطى مكتملة: المفصلي = المطرقة، المربّعي = السندان، الزاوي = الحلقة الطبلية التي تحمل طبلة الأذن، إضافة إلى الركاب. يختفي غضروف ميكل. وفي جنينك ما زالت المطرقة تنمو من الطرف الخلفي لغضروف ميكل متصلة بالفك ثم تنفصل لاحقًا، لكن نمو الجنين لا يعيد كل مرحلة أحفورية.'}}};
+const NAMES={id:'Indonesia',en:'English',zh:'中文',ja:'日本語',es:'Español',fr:'Français',ar:'العربية'};
+const COLS=['dent','art','quad','ang','stap','sq','mk'];
+const nav=(navigator.language||'id').slice(0,2);
+const st={lang:localStorage.evoLang||(T[nav]?nav:'id'),v:Math.min(Math.max(parseInt(location.hash.slice(1))||0,0),STEPS.length-1),timer:0};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let tgt=st.v,raf=0;
+const lerp=v=>{const i=Math.min(Math.floor(v),STEPS.length-2),f=v-i,A=STEPS[i].v,B=STEPS[i+1].v;return A.map((a,j)=>a+(B[j]-a)*f)};
+const f1=n=>n.toFixed(1);
+
+function draw(){
+  const [bx,ch,cd,ax,ay,as,qx,qy,qs,gx,gy,gr,ring,sw,sx,sy,mk,ja,jb]=lerp(st.v),IE=[512,150];
+  const cx=bx+cd*22,cy=200-cd*30,D=Math.PI/180,sweep=60+ring*270,a0=(90+sweep/2)*D,a1=(90-sweep/2)*D;
+  let o=`<path d="M70 186Q90 150 150 128Q260 86 380 90Q500 96 532 138Q542 176 508 192L470 196" fill="color-mix(in srgb,var(--muted) 14%,var(--canvas))" stroke="var(--line2)"/>`;
+  o+=`<circle cx="250" cy="132" r="13" fill="none" stroke="var(--line2)"/>`;
+  o+=`<path d="M${IE[0]} ${IE[1]}m-7 0a7 7 0 1 1 7 7a4 4 0 1 1 3-6" fill="none" stroke="var(--muted)" stroke-width="2"/><text class="sm" x="${IE[0]}" y="${IE[1]+26}" text-anchor="middle">${T[st.lang].inner}</text>`;
+  // Meckel's cartilage: from the articular forward inside the jaw
+  o+=`<path d="M${f1(ax)} ${f1(ay)}Q420 206 200 202" fill="none" stroke="var(--mk)" stroke-width="${f1(2+mk*1.5)}" stroke-dasharray="${mk>.9?'none':'5 4'}" opacity="${f1(mk)}"/>`;
+  o+=`<path d="M78 186L120 208L${bx-30} 212Q${bx+5} 212 ${f1(bx+cd*14)} ${f1(204-cd*20)}L${f1(cx+4)} ${f1(cy+2)}L${f1(cx-6)} ${f1(cy-4)}L${bx-8} ${f1(196-ch*.4)}L${f1(bx-35)} ${f1(192-ch)}L${bx-75} 188L120 188Z" fill="color-mix(in srgb,var(--dent) 35%,var(--canvas))" stroke="var(--dent)" stroke-width="2" stroke-linejoin="round"/>`;
+  for(let x=104;x<Math.min(bx-80,280);x+=14)o+=`<path d="M${x} 188l3 -7l3 7" fill="var(--dent)"/>`;
+  o+=`<path d="M${f1(gx+gr*Math.cos(a0))} ${f1(gy+gr*Math.sin(a0))}A${f1(gr)} ${f1(gr)} 0 ${sweep>180?1:0} 0 ${f1(gx+gr*Math.cos(a1))} ${f1(gy+gr*Math.sin(a1))}" fill="none" stroke="var(--ang)" stroke-width="${f1(3+(1-ring)*5)}" stroke-linecap="round"/>`;
+  if(ring>.5)o+=`<ellipse cx="${f1(gx)}" cy="${f1(gy)}" rx="${f1(gr*.75)}" ry="${f1(gr*.75)}" fill="var(--ang)" opacity="${f1((ring-.5)*.5)}"/>`;
+  o+=`<path transform="translate(${f1(sx)} ${f1(sy)})" d="M-26 -8Q0 -20 26 -12L24 3Q0 0 -24 7Z" fill="color-mix(in srgb,var(--sq) 40%,var(--canvas))" stroke="var(--sq)" stroke-width="2"/>`;
+  o+=`<path d="M${f1(qx+5*qs)} ${f1(qy-2*qs)}L${IE[0]-7} ${IE[1]}" stroke="var(--stap)" stroke-width="${f1(sw)}" stroke-linecap="round"/>`;
+  if(sw<3.5)o+=`<path d="M${IE[0]-9} ${IE[1]-5}l-${f1(8-sw)} 5l${f1(8-sw)} 5" fill="none" stroke="var(--stap)" stroke-width="1.6"/>`;
+  o+=`<path transform="translate(${f1(qx)} ${f1(qy)}) scale(${qs.toFixed(2)})" d="M-6 -12Q6 -13 8 -4Q7 6 -1 12Q-8 4 -6 -12Z" fill="var(--quad)"/>`;
+  o+=`<path transform="translate(${f1(ax)} ${f1(ay)}) scale(${as.toFixed(2)})" d="M-12 -6Q0 -12 10 -6Q13 4 3 8L-12 9Q-16 2 -12 -6Z" fill="var(--art)"/>`;
+  o+=`<circle cx="${f1((ax+qx)/2)}" cy="${f1((ay+qy)/2)}" r="11" fill="none" stroke="var(--strong)" stroke-width="1.5" stroke-dasharray="3 3" opacity="${f1(ja)}"/>`;
+  o+=`<circle cx="${f1(cx)}" cy="${f1(cy-4)}" r="11" fill="none" stroke="var(--strong)" stroke-width="1.5" stroke-dasharray="3 3" opacity="${f1(jb)}"/>`;
+  pic.setAttribute('viewBox',innerWidth<600?'300 85 245 140':'60 80 490 150');pic.innerHTML=o;slider.value=st.v;
+}
+function anim(){const d=tgt-st.v;st.v=Math.abs(d)<.005?tgt:st.v+d*.12;draw();raf=st.v===tgt?0:requestAnimationFrame(anim)}
+function go(i){i=(i+STEPS.length)%STEPS.length;history.replaceState(null,'','#'+i);tgt=i;
+  if(RM.matches){st.v=i;draw()}else if(!raf)anim();caption(i)}
+function caption(i){
+  const N=T[st.lang],s=STEPS[i],src=SRC[i];
+  steps.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  cn.textContent=N.n[s.k];ct.textContent=N.t[s.k];
+  cm.innerHTML=`<a href="globe.html#t${s.ma}" title="Ancient Dots: ${s.ma} Ma"><span class="ma">${s.ma?'~'+s.ma+' '+N.ma:N.now}</span> ↗</a>`;
+  cs.href='https://doi.org/'+src[1];cs.textContent='↗ '+src[0];
+  slider.setAttribute('aria-valuetext',N.n[s.k]+', '+(s.ma?'~'+s.ma+' '+N.ma:N.now));
+  pic.setAttribute('aria-label',N.earT+': '+N.n[s.k]);
+}
+const cur=()=>Math.round(tgt);
+function stop(){clearInterval(st.timer);st.timer=0;play.setAttribute('aria-pressed','false');play.textContent=T[st.lang].play}
+function build(){
+  const N=T[st.lang];document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';
+  document.title=ttl.textContent=N.title;
+  for(const id of ['sub','back','earT','earP','sliderL','prev','next','srcT','schem'])document.getElementById(id).textContent=N[id];
+  slider.setAttribute('aria-label',N.sliderL);
+  play.textContent=st.timer?N.pause:N.play;
+  langs.innerHTML=Object.entries(NAMES).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===st.lang}">${v}</button>`).join('');
+  steps.innerHTML=STEPS.map((s,i)=>`<button data-i="${i}">${N.n[s.k]}<small>${s.ma?'~'+s.ma+' '+N.ma:N.now}</small></button>`).join('');
+  legend.innerHTML=COLS.map(c=>`<span><i style="background:var(--${c})"></i>${N.lb[c]}</span>`).join('')+['ja','jb'].map(c=>`<span><i class="j"></i>${N.lb[c]}</span>`).join('');
+  caption(cur());draw();
+}
+langs.onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){st.lang=localStorage.evoLang=k;build()}};
+steps.onclick=e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.i)}};
+slider.oninput=()=>{stop();cancelAnimationFrame(raf);raf=0;st.v=tgt=+slider.value;draw();const i=cur();history.replaceState(null,'','#'+i);caption(i)};
+prev.onclick=()=>{stop();go(cur()-1)};next.onclick=()=>{stop();go(cur()+1)};
+play.onclick=()=>{if(st.timer)return stop();if(cur()===STEPS.length-1)go(0);st.timer=setInterval(()=>{cur()===STEPS.length-1?stop():go(cur()+1)},3200);play.setAttribute('aria-pressed','true');play.textContent=T[st.lang].pause};
+addEventListener('resize',draw);
+tgt=st.v;build();
+</script>
+</body>
+</html>

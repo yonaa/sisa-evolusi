@@ -35,8 +35,30 @@ for (const w of [1280, 360]) {
   assert.ok(await ix.locator('#storiesLink[href="stories.html"]').count());
   await noOverflow(ix, 'index@' + w);
   if (shots) await card.screenshot({ path: `${shots}/placenta-${w}.png` });
+  // ossicles card links the jaw-to-ear page
+  assert.ok(await ix.locator('#earLink[href="ear.html"]').count());
+  assert.equal(await ix.locator('.card', { hasText: 'Ear bones' }).locator('a.more[href="ear.html"]').count(), 1);
 
   await ix.close();
+
+  // ear: every step x language has caption + source + globe link; slider draws in-between states
+  const ea = await page(w, 'ear.html');
+  assert.equal(await ea.locator('#steps button').count(), 5);
+  for (const lang of ['id', 'en', 'zh', 'ja', 'es', 'fr', 'ar']) {
+    await ea.click(`#langs [data-k=${lang}]`);
+    for (let i = 0; i < 5; i++) {
+      await ea.click(`#steps [data-i="${i}"]`);
+      const [n, t, s, g, leg] = await ea.evaluate(() => [cn.textContent, ct.textContent, cs.href, cm.querySelector('a').getAttribute('href'), legend.children.length]);
+      assert.ok(n && t.length > 20 && s.startsWith('https://doi.org/10.') && /^globe\.html#t\d+$/.test(g) && leg === 9, `ear ${lang} step ${i}`);
+    }
+    await noOverflow(ea, `ear@${w} ${lang}`);
+  }
+  for (const v of ['0', '1.5', '2.7', '4']) {
+    await ea.locator('#slider').fill(v);
+    assert.ok(await ea.evaluate(() => pic.querySelectorAll('path').length > 8 && !pic.innerHTML.includes('NaN')), `ear slider ${v}`);
+  }
+  if (shots) { await ea.click('#langs [data-k=en]'); for (const i of [0, 2, 3, 4]) { await ea.click(`#steps [data-i="${i}"]`); await ea.waitForTimeout(1200); await ea.screenshot({ path: `${shots}/ear-${i}-${w}.png`, fullPage: true }); } }
+  await ea.close();
 
   // bones: 16 species in 5 groups x pose x scale draw both limbs; every species caption + source in 7 langs
   const bo = await page(w, 'bones.html');
