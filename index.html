@@ -46,7 +46,7 @@ main{display:grid;grid-template-columns:260px 1fr;gap:25px;align-items:start}
 <div class="bar" id="langs" style="justify-content:flex-end"></div>
 <h1 id="ttl"></h1>
 <p class="sub" id="sub"></p>
-<p style="display:flex;gap:20px;flex-wrap:wrap"><a id="bonesLink" href="bones.html" style="color:var(--accent)"></a><a id="embryoLink" href="embryo.html" style="color:var(--accent)"></a><a id="storiesLink" href="stories.html" style="color:var(--accent)"></a><a id="earLink" href="ear.html" style="color:var(--accent)"></a></p>
+<p style="display:flex;gap:20px;flex-wrap:wrap"><a id="bonesLink" href="bones.html" style="color:var(--accent)"></a><a id="embryoLink" href="embryo.html" style="color:var(--accent)"></a><a id="storiesLink" href="stories.html" style="color:var(--accent)"></a><a id="earLink" href="ear.html" style="color:var(--accent)"></a><a id="homLink" href="homunculus.html" style="color:var(--accent)"></a></p>
 <div class="bar" id="groups"></div>
 <div class="bar" id="evs"></div>
 <div id="count" aria-live="polite"></div>
@@ -75,6 +75,7 @@ function build(){
   embryoLink.textContent=({id:'Jam Pasir Embrio',en:'The Embryo Hourglass',zh:'胚胎沙漏',ja:'胚の砂時計',es:'El reloj de arena embrionario',fr:'Le sablier embryonnaire',ar:'ساعة الأجنة الرملية'}[st.lang]||'The Embryo Hourglass')+(st.lang==='ar'?' ←':' →');
   storiesLink.textContent=({id:'Kisah Evolusi Mengejutkan',en:'Surprising Evolution Stories',zh:'令人惊讶的进化故事',ja:'驚きの進化ストーリー',es:'Historias sorprendentes de la evolución',fr:'Histoires étonnantes de l\'évolution',ar:'قصص تطورية مدهشة'}[st.lang]||'Surprising Evolution Stories')+(st.lang==='ar'?' ←':' →');
   earLink.textContent=({id:'Dari Rahang ke Telinga',en:'From Jaw to Ear',zh:'从颌骨到耳朵',ja:'あごから耳へ',es:'De la mandíbula al oído',fr:'De la mâchoire à l\'oreille',ar:'من الفك إلى الأذن'}[st.lang]||'From Jaw to Ear')+(st.lang==='ar'?' ←':' →');
+  homLink.textContent=({id:'Homunkulus: Peta Tubuh di Otak',en:'Homunculus: the Body Map in Your Brain',zh:'小人图:大脑里的身体地图',ja:'ホムンクルス:脳の中の体の地図',es:'Homúnculo: el mapa del cuerpo en tu cerebro',fr:'Homoncule : la carte du corps dans le cerveau',ar:'القُزَيْم: خريطة الجسم في دماغك'}[st.lang]||'Homunculus')+(st.lang==='ar'?' ←':' →');
   chips(groups,T.g,'g');chips(evs,{all:T.allEv,...L[st.lang].ev},'ev');
 }
 build();

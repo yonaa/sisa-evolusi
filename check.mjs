@@ -126,6 +126,28 @@ for (const w of [1280, 360]) {
   }
   await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); b = await chromium.launch({ channel: 'chrome' });
 
+  // homunculus: 14 bars per map, figure morphs without NaN, 7 langs filled, deep links, linked from index + grasp card
+  const hm = await page(w, 'homunculus.html');
+  for (const lang of ['id', 'en', 'zh', 'ja', 'es', 'fr', 'ar']) {
+    await hm.click(`#langs [data-k=${lang}]`);
+    for (const m of ['sensory', 'motor']) {
+      await hm.click(`#modes [data-m=${m}]`);
+      assert.equal(await hm.locator('#rows .r').count(), 14);
+      assert.ok(await hm.evaluate(() => [...document.querySelectorAll('#rows .r span')].every(e => e.textContent.length > 0) && ['sub', 'mapP', 'scanP', 'molP', 'rowsN'].every(id => document.getElementById(id).textContent.length > 20) && cav.children.length === 3), `homunculus ${lang} ${m}`);
+    }
+    await noOverflow(hm, `homunculus@${w} ${lang}`);
+  }
+  for (const v of ['0', '0.5', '1']) { await hm.locator('#morph').fill(v); assert.ok(await hm.evaluate(() => fig.querySelectorAll('ellipse,circle,path,rect').length > 20 && !fig.innerHTML.includes('NaN')), `homunculus morph ${v}`); }
+  assert.equal(await hm.locator('#new .scan').count(), 2);
+  await hm.goto(url('homunculus.html') + '#motor,0'); await hm.reload();
+  assert.ok(await hm.evaluate(() => st.m === 'motor' && st.t === 0 && document.querySelector('#modes [data-m=motor]').getAttribute('aria-pressed') === 'true'), 'homunculus deep link');
+  if (shots) { await hm.click('#langs [data-k=en]'); for (const h of ['sensory,1', 'motor,0']) { await hm.goto(url('homunculus.html') + '#' + h); await hm.reload(); await hm.screenshot({ path: `${shots}/homunculus-${h.replace(',', '-')}-${w}.png`, fullPage: true }); } }
+  await hm.close();
+  const ix2 = await page(w, 'index.html'); await ix2.click('#langs [data-k=en]');
+  assert.equal(await ix2.locator('#homLink[href="homunculus.html"]').count(), 1);
+  assert.equal(await ix2.locator('.card', { hasText: 'Infant grasp reflex' }).locator('a.more[href="homunculus.html"]').count(), 1);
+  await ix2.close();
+
   // globe: every #t<Ma> deep link used by index, stories, ear and bones lands on that age with dots, plates and env loaded
   const gl = await b.newPage({ viewport: { width: w, height: 800 } }); gl.on('pageerror', e => errs.push('globe: ' + e.message));
   const MAS = new Set(JSON.parse(await readFile(new URL('remnants.json', import.meta.url), 'utf8')).eras.map(e => e.ma));

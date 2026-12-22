@@ -206,6 +206,7 @@ const D={
    "era": "primate",
    "ev": "K",
    "why": "Bayi primata berpegangan pada bulu induk. Kaki bayi juga menggenggam.",
+   "page": "homunculus.html",
    "src": [
     {
      "t": "Primitive reflexes review, Pediatr Neurol 2004",
