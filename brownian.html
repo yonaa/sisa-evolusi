@@ -29,7 +29,7 @@ section{background:var(--surface);border-radius:15px;padding:20px;margin:25px 0}
 .r i.rg{background:linear-gradient(90deg,var(--accent) var(--a),color-mix(in srgb,var(--accent) 40%,transparent) var(--a))}
 .src a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:2px 0}.src a:hover{color:var(--accent)}
 @media(max-width:700px){body{padding:15px}h1{font-size:24px}section{padding:15px}#cv{height:300px}.r{grid-template-columns:minmax(0,7em) minmax(0,1fr) 6.5em}}
-</style>
+#speedN{margin:4px 0 12px}</style>
 </head>
 <body>
 <div class="bar" id="langs" style="justify-content:flex-end"></div>
@@ -42,7 +42,9 @@ section{background:var(--surface);border-radius:15px;padding:20px;margin:25px 0}
 <div class="ctl">
  <label class="slide"><span id="tempL"></span><input id="temp" type="range" min="0.2" max="3" step="0.1" value="1"><b id="tempV" dir="ltr"></b></label>
  <label class="slide"><span id="sizeL"></span><input id="size" type="range" min="6" max="40" step="1" value="18"><b id="sizeV" dir="ltr"></b></label>
+ <label class="slide"><span id="speedL"></span><input id="speed" type="range" min="0.1" max="1" step="0.05" value="0.4"><b id="speedV" dir="ltr"></b></label>
 </div>
+<p class="note" id="speedN"></p>
 <div class="bar"><button id="play" aria-pressed="false"></button><button id="mols" aria-pressed="true"></button><button id="trail" aria-pressed="true"></button><button id="reset"></button></div>
 <p class="note" id="hint"></p>
 </section>
@@ -153,12 +155,19 @@ ar:{title:'الحركة البراونية',sub:'كل ما في خلاياك ت�
  t:{bact:'بكتيريا واحدة (1 µm)',cellH:'خلية بشرية واحدة (10 µm)',mm:'1 ملليمتر',cm:'1 سنتيمتر'},
  whyN:'لهذا يعيش الكائن وحيد الخلية بالانتشار وحده، بينما تحتاج الحيوانات الكبيرة إلى الدم والأوعية والقلب لإيصال الأكسجين والغذاء قرب كل خلية. التقدير بالمعادلة t = x²/6D.',
  u:{ms:'ملي ثانية',s:'ثانية',min:'دقيقة',h:'ساعة',d:'يوم'},srcT:'المصادر'}};
+const SP={id:['Kecepatan putar','Diperlambat. Ini model, bukan rekaman waktu nyata: molekul air sungguhan bergerak ~500 m/detik dan menabrak bintik triliunan kali per detik, terlalu cepat untuk dilihat. ×1 = kecepatan tercepat model ini; geser ke kiri untuk lebih lambat.'],
+en:['Playback speed','Slowed down. This is a model, not real time: real water molecules move ~500 m/s and hit the speck trillions of times a second, far too fast to see. ×1 = this model\'s fastest; slide left to slow it further.'],
+zh:['播放速度','已放慢。这是模型，不是实时：真实的水分子速度约 500 米/秒，每秒撞击颗粒数万亿次，快得无法看见。×1 为本模型最快速度；向左拖动可更慢。'],
+ja:['再生速度','スロー再生です。これはモデルで実時間ではありません。実際の水分子は約500 m/秒で動き、粒子に毎秒何兆回もぶつかるため、目では追えません。×1がこのモデルの最速で、左へ動かすとさらに遅くなります。'],
+es:['Velocidad','Ralentizado. Es un modelo, no tiempo real: las moléculas de agua reales van a ~500 m/s y golpean la mota billones de veces por segundo, demasiado rápido para verlo. ×1 = lo más rápido de este modelo; desliza a la izquierda para ir más lento.'],
+fr:['Vitesse de lecture','Ralenti. C\'est un modèle, pas du temps réel : les vraies molécules d\'eau vont à ~500 m/s et heurtent la particule des milliers de milliards de fois par seconde, bien trop vite pour être vu. ×1 = le plus rapide de ce modèle ; glissez à gauche pour ralentir.'],
+ar:['سرعة التشغيل','مُبطّأ. هذا نموذج وليس زمنًا حقيقيًا: جزيئات الماء الحقيقية تتحرك بنحو 500 م/ث وتصطدم بالجسيم تريليونات المرات في الثانية، أسرع بكثير من أن تُرى. ×1 = أسرع ما في هذا النموذج؛ اسحب يسارًا لإبطاء أكثر.']};
 const nav=(navigator.language||'id').slice(0,2);
 const Q=new URLSearchParams(location.hash.slice(1));
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=(v,a,b,d)=>isNaN(v)||v===null?d:Math.min(b,Math.max(a,v));
-const st={lang:localStorage.evoLang||(T[nav]?nav:'id'),temp:clamp(parseFloat(Q.get('temp')),.2,3,1),size:clamp(parseInt(Q.get('size')),6,40,18),run:!RM.matches,mols:Q.get('mols')!=='0',trail:Q.get('trail')!=='0'};
-temp.value=st.temp;size.value=st.size;
+const st={lang:localStorage.evoLang||(T[nav]?nav:'id'),temp:clamp(parseFloat(Q.get('temp')),.2,3,1),size:clamp(parseInt(Q.get('size')),6,40,18),speed:clamp(parseFloat(Q.get('speed')),.1,1,.4),run:!RM.matches,mols:Q.get('mols')!=='0',trail:Q.get('trail')!=='0'};
+temp.value=st.temp;size.value=st.size;speed.value=st.speed;
 const ctx=cv.getContext('2d');let W=0,H=0,B,M=[],TR=[],raf=0;
 // ponytail: ideal gas (molecules only hit the speck and the walls), enough to show the kicks; add molecule-molecule collisions if a velocity histogram is ever shown
 function seed(){
@@ -190,9 +199,9 @@ function draw(){
   ctx.fillStyle=cs.getPropertyValue('--big');ctx.beginPath();ctx.arc(B.x,B.y,st.size,0,7);ctx.fill();
 }
 let last=0;
-function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;for(let i=0;i<3;i++)step(dt/3);draw();raf=st.run?requestAnimationFrame(loop):0}
+function loop(now){const dt=Math.min(.05,(now-(last||now))/1000)*st.speed;last=now;for(let i=0;i<3;i++)step(dt/3);draw();raf=st.run?requestAnimationFrame(loop):0}
 function run(on){st.run=on;play.setAttribute('aria-pressed',on);play.textContent=T[st.lang][on?'pause':'play'];if(on&&!raf){last=0;raf=requestAnimationFrame(loop)}if(!on){cancelAnimationFrame(raf);raf=0}}
-function hash(){history.replaceState(null,'',`#temp=${st.temp}&size=${st.size}`+(st.mols?'':'&mols=0')+(st.trail?'':'&trail=0'))}
+function hash(){history.replaceState(null,'',`#temp=${st.temp}&size=${st.size}&speed=${st.speed}`+(st.mols?'':'&mols=0')+(st.trail?'':'&trail=0'))}
 const fmt=(s,u)=>s<1?Math.round(s*1000)+' '+u.ms:s<120?(+s.toPrecision(2))+' '+u.s:s<7200?Math.round(s/60)+' '+u.min:s<172800?(+(s/3600).toPrecision(2))+' '+u.h:(+(s/86400).toPrecision(2))+' '+u.d;
 function build(){
   const N=T[st.lang];document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';
@@ -200,7 +209,7 @@ function build(){
   for(const id of ['sub','back','simT','simP','tempL','sizeL','reset','hint','inT','inP','crowd','whyT','whyP','whyN','srcT'])document.getElementById(id).textContent=N[id];
   mols.textContent=N.mols;trail.textContent=N.trail;play.textContent=N[st.run?'pause':'play'];
   mols.setAttribute('aria-pressed',st.mols);trail.setAttribute('aria-pressed',st.trail);play.setAttribute('aria-pressed',st.run);
-  tempV.textContent='×'+st.temp;sizeV.textContent=st.size+' px';
+  tempV.textContent='×'+st.temp;sizeV.textContent=st.size+' px';speedL.textContent=SP[st.lang][0];speedN.textContent=SP[st.lang][1];speedV.textContent='×'+st.speed;
   cv.setAttribute('aria-label',N.simT+'. '+N.hint);
   langs.innerHTML=Object.entries(NAMES).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===st.lang}">${v}</button>`).join('');
   dRows.innerHTML=DIF.map(([k,lo,hi])=>`<div class="r"><span>${N.d[k]}</span><div><i class="${lo<hi?'rg':''}" style="width:${hi/90*100}%;--a:${lo/hi*100}%"></i></div><b>${lo<hi?lo+'–'+hi:lo} ${N.unit}</b></div>`).join('');
@@ -212,6 +221,7 @@ langs.onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){st.lang=lo
 temp.oninput=()=>{st.temp=+temp.value;tempV.textContent='×'+st.temp;hash()};
 size.oninput=()=>{st.size=+size.value;sizeV.textContent=st.size+' px';hash();if(!st.run)draw()};
 play.onclick=()=>run(!st.run);
+speed.oninput=()=>{st.speed=+speed.value;speedV.textContent='×'+st.speed;hash()};
 mols.onclick=()=>{st.mols=!st.mols;mols.setAttribute('aria-pressed',st.mols);hash();if(!st.run)draw()};
 trail.onclick=()=>{st.trail=!st.trail;trail.setAttribute('aria-pressed',st.trail);hash();if(!st.run)draw()};
 reset.onclick=()=>{seed();draw()};
