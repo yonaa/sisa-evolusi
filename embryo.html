@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jam Pasir Embrio</title>
-<meta name="claude:search" content="Embryo hourglass explainer: zebrafish, frog, chicken and human embryos drawn across five stages from cleavage to just before birth or hatching. Slide or play through time, or see all stages in a grid like Haeckel's plate, with a schematic hourglass chart and sources.">
+<meta name="claude:search" content="Embryo hourglass explainer: zebrafish, frog, chicken and human embryos that morph smoothly across five stages from cleavage to just before birth or hatching. Slide or play through time, or see all stages in a grid like Haeckel's plate, with a schematic hourglass chart and sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Tomorrow:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 section{background:var(--surface);border-radius:15px;padding:20px;margin:25px 0}
 svg{width:100%;display:block}
 #cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-#cells.all{grid-template-columns:90px repeat(5,1fr);gap:8px;align-items:center}
+#cells.all{grid-template-columns:90px repeat(5,minmax(0,1fr));gap:8px;align-items:center}
 #cells.all .hd{font:500 12px Tomorrow,monospace;color:var(--muted);text-align:center}#cells.all .rh{font-weight:600;color:var(--strong);font-size:13px}
 .cell{background:var(--canvas);border-radius:10px;padding:10px;text-align:center}.cell b{font-weight:600;color:var(--strong);font-size:14px}.cell small{display:block;font:500 12px Tomorrow,monospace;color:var(--muted)}
 #cells.all .cell{padding:5px}
@@ -34,7 +34,8 @@ svg{width:100%;display:block}
 .sm{font:500 11px Tomorrow,monospace;fill:var(--muted)}
 .src a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:2px 0}.src a:hover{color:var(--accent)}
 .hide{display:none!important}
-@media(max-width:700px){body{padding:15px}#cells.all{grid-template-columns:60px repeat(5,1fr)}}
+[dir=rtl] .ticks span{transform:translateX(50%)}[dir=rtl] .ticks span:first-child{transform:none}[dir=rtl] .ticks span:last-child{transform:translateX(100%)}
+@media(max-width:700px){body{padding:15px}.ticks{height:52px;font-size:10px}.ticks span{overflow-wrap:anywhere;hyphens:auto}#cells.all{grid-template-columns:52px repeat(5,minmax(0,1fr));gap:4px}#cells.all .hd{font-size:9px;overflow-wrap:anywhere}#cells.all .rh{font-size:11px;overflow-wrap:anywhere}#cells.all .cell{padding:2px}#cells.all .cell small{font-size:9px}}
 </style>
 </head>
 <body>
@@ -135,119 +136,52 @@ ar:{t:'ساعة الأجنة الرملية',sub:'تبدأ أجنة الفقار
 const NAMES={id:'Indonesia',en:'English',zh:'中文',ja:'日本語',es:'Español',fr:'Français',ar:'العربية'};
 // approx age after fertilisation per stage (Kimmel 1995, Nieuwkoop & Faber, Hamburger & Hamilton 1951, Carnegie stages)
 const AGE={fish:[[3,'h'],[12,'h'],[24,'h'],[36,'h'],[60,'h']],frog:[[7,'h'],[20,'h'],[30,'h'],[44,'h'],[50,'h']],chick:[[0,'d'],[2,'d'],[3.5,'d'],[8,'d'],[20,'d']],human:[[1,'w'],[4,'w'],[5,'w'],[8,'w'],[38,'w']]};
-
-/* ---------- drawing kit ---------- */
-const f1=n=>(+n).toFixed(1);
-const cr=(p,closed=true)=>{const n=p.length,g=i=>closed?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))];let d=`M${f1(p[0][0])},${f1(p[0][1])}`;
-  for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);d+=`C${f1(b[0]+(c[0]-a[0])/6)},${f1(b[1]+(c[1]-a[1])/6)} ${f1(c[0]-(e[0]-b[0])/6)},${f1(c[1]-(e[1]-b[1])/6)} ${f1(c[0])},${f1(c[1])}`}return d+(closed?'Z':'')};
-const tng=(c,i)=>{const a=c[Math.max(0,i-1)],b=c[Math.min(c.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]};
-const at=(c,u)=>{const n=c.length-1,x=Math.max(0,Math.min(n,u*n)),i=Math.min(Math.floor(x),n-1),f=x-i,a=c[i],b=c[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]};
-const seg=(c,u0,u1)=>{const n=c.length-1,o=[at(c,u0)];for(let i=Math.floor(u0*n)+1;i<u1*n;i++)o.push(c[i]);o.push(at(c,u1));return o};
-const tubeD=c=>{const L=[],R=[];c.forEach((p,i)=>{const[tx,ty]=tng(c,i),h=p[2]/2;L.push([p[0]-ty*h,p[1]+tx*h]);R.push([p[0]+ty*h,p[1]-tx*h])});
-  const s=c[0],e=c[c.length-1],[sx,sy]=tng(c,0),[ex,ey]=tng(c,c.length-1);return cr([...L,[e[0]+ex*e[2]*.5,e[1]+ey*e[2]*.5],...R.reverse(),[s[0]-sx*s[2]*.5,s[1]-sy*s[2]*.5]])};
-const F=k=>k==='body'?'url(#gB)':k==='yolk'?'url(#gY)':`var(--${k})`,OP=o=>o<1?` opacity="${o}"`:'';
-const LN=' stroke="var(--bodylo)" stroke-width=".8"';
-const tube=(c,k='body',o=1,line=true)=>`<path d="${tubeD(c)}" fill="${F(k)}"${OP(o)}${line&&k==='body'?LN:''}/>`;
-const blob=(p,k='body',o=1)=>`<path d="${cr(p)}" fill="${F(k)}"${OP(o)}${k==='body'?LN:''}/>`;
-const C=(x,y,r,k='body',o=1)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${F(k)}"${OP(o)}${k==='body'?LN:''}/>`;
-const E=(x,y,rx,ry,k='body',rot=0,o=1)=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${F(k)}"${rot?` transform="rotate(${rot} ${f1(x)} ${f1(y)})"`:''}${OP(o)}${k==='body'?LN:''}/>`;
-const ring=(x,y,rx,ry,dash,w=1.5)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--muted)" stroke-width="${w}" opacity=".6"${dash?' stroke-dasharray="3 4"':''}/>`;
-const line=(p,w=1,k='bodylo',o=1)=>`<path d="${cr(p,false)}" fill="none" stroke="var(--${k})" stroke-width="${w}" stroke-linecap="round"${OP(o)}/>`;
-const eye=(x,y,r)=>C(x,y,r,'eye')+C(x+r*.3,y-r*.3,r*.28,'bodyhi',.8);   // pigmented eye + lens highlight
-const optic=(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="none" stroke="var(--bodylo)" stroke-width="1.2"/>`;
-const arc=(cx,cy,r,a0,a1,ws)=>ws.map((w,i)=>{const a=(a0+(a1-a0)*i/(ws.length-1))*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a),w]});
-const somites=(c,u0,u1,n,fr=.7)=>{let s='';for(let j=0;j<n;j++){const u=u0+(u1-u0)*(j+.5)/n,p=at(c,u),q=at(c,Math.min(1,u+.005)),dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1,h=p[2]*fr/2;
-  s+=`<line x1="${f1(p[0]-dy/l*h)}" y1="${f1(p[1]+dx/l*h)}" x2="${f1(p[0]+dy/l*h)}" y2="${f1(p[1]-dx/l*h)}" stroke="var(--bodylo)" stroke-width="1" opacity=".7"/>`}return s};
-const arches=(pts,rx,ry,rot=0,o=1)=>pts.map(([x,y])=>E(x,y,rx,ry,'arch',rot,o)).join('');
-const cel=(pts,r)=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--bodylo)" stroke-width=".8" opacity=".8"/>`).join('');
-const lin=(a,b,n)=>[...Array(n)].map((_,i)=>a+(b-a)*i/(n-1));
-const tail=(c,u)=>tube(seg(c,u,1),'tail',1,false);
-
-/* ---------- drawings: 4 species x 5 stages, box -100..100 ---------- */
-const DR={
-fish:[
- ()=>{let s=C(0,20,50,'yolk')+blob([[-46,2],[-36,-26],[0,-40],[36,-26],[46,2],[24,-10],[0,-14],[-24,-10]]);
-   return s+cel([[-28,-16],[-14,-26],[0,-30],[14,-26],[28,-16],[-8,-18],[8,-18],[-20,-6],[20,-6]],6)},
- ()=>{const c=arc(0,10,52,150,392,lin(20,7,26));let s=C(0,10,44,'yolk')+tube(c)+somites(c,.28,.78,12)+tail(c,.82);
-   const h=c[0];return s+C(h[0]-2,h[1]+4,13)+optic(h[0]-4,h[1]+2,6)+line([[h[0]+6,h[1]-8],[c[5][0],c[5][1]]],1.2)},
- ()=>{const c=[[-40,-10,28],[-15,-12,21],[15,-10,16],[45,-6,12],[72,-1,7],[94,4,2]];
-   return C(-30,20,27,'yolk')+E(8,22,32,9,'yolk')+tube([[8,-15,4],[45,-7,24],[72,-1,21],[97,4,5]],'body',.35,false)+tube(c)+somites(c,.2,.88,16)+tail(c,.55)
-   +C(-46,-8,18)+E(-44,-20,10,6,'body',-10)+optic(-52,-10,7)+C(-52,-10,4,'bodylo',.6)+arches([[-33,8],[-27,10],[-21,12]],2.5,5.5,-15)+C(-24,18,5,'heart')+E(-12,8,6,3.5,'limb',20)},
- ()=>{const c=[[-48,-10,26],[-20,-11,19],[15,-9,14],[50,-5,10],[78,0,6],[98,4,2]];
-   return C(-30,20,20,'yolk')+E(0,21,26,7,'yolk')+tube([[-2,-14,4],[40,-8,24],[75,-2,22],[100,4,5]],'body',.35,false)+tube(c)+somites(c,.2,.9,18)+tail(c,.6)
-   +C(-52,-9,17)+E(-50,-21,10,6,'body',-10)+eye(-57,-11,8)+arches([[-40,8],[-34,10],[-28,11],[-22,12]],2.3,5,-15)+C(-33,22,5,'heart')+E(-20,6,10,4,'limb',25)
-   +[...Array(8)].map((_,i)=>C(-25+i*13,-3+i*.6,1.6,'eye',.6)).join('')},
- ()=>{const c=[[-56,-9,24],[-30,-10,18],[10,-8,13],[50,-4,9],[85,0,5],[103,3,2]];
-   return E(-32,13,19,10,'yolk')+E(-6,13,18,5,'yolk')+tube([[-18,-12,4],[30,-6,26],[75,-1,26],[104,3,7]],'body',.35,false)+tube(c)+somites(c,.25,.92,20)+tail(c,.6)
-   +C(-60,-8,15)+E(-73,-2,6,4)+line([[-79,-1],[-70,2]],1)+eye(-62,-11,7.5)+arches([[-48,4],[-43,5],[-38,6],[-33,6.5],[-28,7]],1.8,4.5,-10)+C(-42,14,4,'heart')+E(-30,-1,13,5,'limb',-12)
-   +[...Array(12)].map((_,i)=>C(-24+i*10,-1+i*.35,1.5,'eye',.7)).join('')+[...Array(9)].map((_,i)=>C(-18+i*11,-15+i*.8,1.2,'eye',.5)).join('')}],
-frog:[
- ()=>C(0,5,50,'yolk')+`<path d="M-50,5A50,50 0 0 1 50,5Q25,16 0,16Q-25,16 -50,5Z" fill="url(#gB)"${LN}/>`
-   +cel([[-30,-20],[-12,-30],[8,-30],[26,-20],[-38,-2],[-18,-10],[2,-12],[22,-8],[38,-2]],8)+cel([[-25,28],[0,34],[25,28]],13),
- ()=>E(0,5,56,44,'yolk')+blob([[-56,2],[-48,-26],[-20,-40],[18,-40],[46,-28],[56,0],[30,-6],[-25,-6]])+line([[-50,-24],[-20,-38],[18,-38],[44,-26]],1.6,'bodylo')+line([[-48,-18],[-20,-32],[18,-32],[42,-20]],1.2,'bodylo',.7)
-   +somites([[-30,-36,10],[0,-37,10],[30,-30,10]],0,1,10,.9)+C(-50,-12,7,'body')+optic(-50,-12,4),
- ()=>{const c=[[-48,-4,46],[-20,-8,52],[15,-6,46],[42,0,30],[60,6,14],[70,10,4]];
-   return tube(c)+E(-2,12,38,17,'yolk',0,.85)+somites(c,.32,.72,10,.5)+tail(c,.6)+eye(-52,-14,6)+E(-62,-24,8,5,'body',-20)+C(-68,8,3,'eye',.6)
-   +arches([[-38,6],[-32,8],[-26,10]],2.5,6,-10)+C(-40,20,5,'heart')},
- ()=>{const c=[[-56,-4,40],[-30,-6,40],[5,-5,36],[35,-2,22],[70,2,12],[96,6,3]];
-   return tube([[15,-8,6],[50,-2,36],[82,3,28],[100,6,5]],'body',.35,false)+tube(c)+E(-12,8,32,13,'yolk',0,.85)+somites(c,.38,.85,14,.5)+tail(c,.55)
-   +eye(-61,-13,7)+E(-68,-24,9,5,'body',-20)+C(-76,8,3,'eye',.6)+arches([[-44,6],[-39,8],[-34,10]],3,6,-25)+C(-46,18,5,'heart')},
- ()=>{const c=[[-60,-4,38],[-32,-6,36],[0,-5,30],[30,-2,18],[70,2,10],[102,6,2]];
-   return tube([[0,-8,6],[40,-1,40],[80,3,32],[104,6,6]],'body',.35,false)+tube(c)+E(-20,8,30,11,'yolk',0,.85)+somites(c,.42,.88,16,.5)+tail(c,.5)
-   +eye(-64,-12,7.5)+E(-72,-22,9,5,'body',-20)+C(-80,6,3,'eye',.6)+line([[-82,0],[-74,3]],1.2)
-   +tube([[-44,6,4],[-40,16,3],[-44,24,2]],'arch')+tube([[-38,8,4],[-33,18,3],[-36,27,2]],'arch')+tube([[-32,9,4],[-26,18,3],[-27,26,2]],'arch')+C(-50,16,5,'heart')
-   +[...Array(10)].map((_,i)=>C(-34+i*11,-16+i*.9,1.4,'eye',.55)).join('')}],
-chick:[
- ()=>ring(0,0,70,90,false,2)+C(0,12,56,'yolk')+C(0,12,16,'yolklo',.35)+E(0,-42,18,4.5)+cel([[-10,-43],[0,-43],[10,-43]],3),
- ()=>{const c=[[-56,-14,22],[-34,-18,14],[0,-19,11],[35,-17,9],[58,-14,5]];
-   return C(0,112,92,'yolk')+`<path d="M-80,60Q0,-60 80,60" fill="none" stroke="var(--heart)" stroke-width="1" opacity=".35"/>`+E(0,-17,78,22,'body',0,.25)
-   +tube(c)+somites(c,.3,.85,12)+C(-58,-15,13)+optic(-62,-15,6)+E(-40,-3,8,6,'heart')},
- ()=>{const c=arc(0,0,34,155,418,[...lin(26,16,18),...lin(15,3,10)]);const h=c[0],at2=i=>[c[i][0]*.66,c[i][1]*.66];
-   return C(8,96,46,'yolk')+tube([[2,22,9],[6,52,7]])+tube(c)+somites(c,.32,.72,14,.6)+tail(c,.72)
-   +C(h[0]-8,h[1]+6,22)+C(h[0]-16,h[1]-8,12)+eye(h[0]-13,h[1]+6,8)+arches([at2(1),at2(2),at2(3),at2(4)].map(([x,y])=>[x-4,y+4]),3,6.5,-30)
-   +E(-6,12,12,11,'heart')+E(at2(10)[0]*1.05,at2(10)[1]*1.05,8,4.5,'limb',-10)+E(at2(19)[0],at2(19)[1],8,4.5,'limb',60)},
- ()=>C(22,74,24,'yolk')+tube([[14,34,8],[20,52,6]])+E(14,14,36,30)+tube([[-24,-14,20],[-8,2,26],[10,8,26]],'body',1,false)
-   +C(-30,-36,26)+eye(-36,-38,13)+blob([[-54,-32],[-68,-24],[-52,-22]])+E(-22,-56,10,6,'body',20)
-   +tube([[0,-2,11],[16,10,9],[26,22,5]],'limb')+tube([[26,30,11],[20,46,7],[30,56,4]],'limb')+line([[30,56],[38,60]],2,'limb')+line([[30,56],[34,64]],2,'limb')
-   +E(50,6,7,4,'tail',-20)+C(-10,14,6,'heart',.8)+[...Array(14)].map((_,i)=>C(-2+(i%5)*10,-6+Math.floor(i/5)*10,1.2,'bodylo',.6)).join(''),
- ()=>ring(0,0,72,92,false,2)+`<path d="M-50,-66Q0,-84 50,-66" fill="none" stroke="var(--muted)" stroke-width="1.2" opacity=".6"/>`
-   +blob([[-34,-50],[0,-62],[38,-48],[56,-10],[54,36],[28,68],[-14,74],[-46,50],[-56,8],[-48,-28]])
-   +[...Array(22)].map((_,i)=>line([[-30+(i%6)*15,-30+Math.floor(i/6)*22],[-26+(i%6)*15,-22+Math.floor(i/6)*22]],1,'bodylo',.6)).join('')
-   +E(16,-4,26,40,'limb',-18,.9)+line([[2,-30],[14,0],[22,30]],1.2,'canvas',.4)+line([[12,-34],[24,-4],[32,24]],1.2,'canvas',.4)
-   +C(-26,-36,20)+eye(-32,-40,6)+blob([[-40,-48],[-34,-70],[-26,-52]],'yolklo')
-   +tube([[24,42,12],[0,52,9],[-22,44,6]],'limb')+line([[-22,44],[-34,36]],2,'limb')+line([[-22,44],[-34,46]],2,'limb')+line([[-22,44],[-30,54]],2,'limb')+C(0,30,10,'yolk',.6)],
-human:[
- ()=>ring(0,0,56,56,true)+`<circle r="45" fill="none" stroke="url(#gB)" stroke-width="7"/>`+blob([[-22,-36],[0,-44],[22,-36],[18,-20],[0,-16],[-18,-20]])
-   +cel([[-10,-32],[4,-34],[14,-26],[-4,-24]],5)+[...Array(16)].map((_,i)=>{const a=i/16*6.283;return `<line x1="${f1(41.5*Math.cos(a))}" y1="${f1(41.5*Math.sin(a))}" x2="${f1(48.5*Math.cos(a))}" y2="${f1(48.5*Math.sin(a))}" stroke="var(--bodylo)" stroke-width=".8"/>`}).join(''),
- ()=>{const c=arc(0,0,44,190,372,lin(28,8,24));const h=c[0];
-   return tube([[4,30,7],[8,48,6]])+C(10,62,15,'yolk')+tube(c)+somites(c,.22,.8,16)+tail(c,.86)+C(h[0]+2,h[1]-6,18)+optic(h[0]-2,h[1]-6,5)
-   +line([[h[0]+8,h[1]-22],[c[6][0],c[6][1]-12],[c[14][0],c[14][1]-10]],1.4,'bodylo',.8)+arches([[h[0]+12,h[1]+12],[h[0]+18,h[1]+16]],3,5.5,-20)+E(-14,18,13,11,'heart')},
- ()=>{const c=arc(0,2,32,160,422,[...lin(32,20,16),...lin(19,3,12)]);const h=c[0],at2=(i,k=.6)=>[c[i][0]*k,2+(c[i][1]-2)*k];
-   return C(34,68,10,'yolk')+tube([[8,22,8],[28,60,4]])+tube(c)+somites(c,.3,.74,14,.6)+tail(c,.76)
-   +C(h[0]-4,h[1]-2,27)+C(h[0]+4,h[1]-20,14)+eye(h[0]-14,h[1]+2,4.5)+arches([[h[0]+6,h[1]+18],[h[0]+12,h[1]+22],[h[0]+18,h[1]+24],[h[0]+23,h[1]+24]],3,6.5,-30)
-   +E(-6,16,15,13,'heart')+E(at2(10)[0],at2(10)[1],9,5,'limb',-15)+E(at2(19,.55)[0],at2(19,.55)[1],9,5,'limb',60)},
- ()=>tube([[10,30,7],[36,52,6],[48,78,6]],'body',.7)+blob([[-12,-6],[14,-10],[30,8],[32,32],[18,46],[-6,40],[-18,18]])
-   +tube([[-14,-14,22],[-4,4,24]],'body',1,false)+C(-14,-34,32)+eye(-30,-34,4.5)+line([[-38,-24],[-34,-21]],1.5)+E(-4,-26,4,6.5,'arch')+line([[-30,-54],[-8,-62],[12,-52]],1,'bodylo',.5)
-   +tube([[-6,2,11],[-18,16,9],[-26,20,7]],'limb')+C(-30,22,6.5,'limb')+[...Array(4)].map((_,i)=>line([[-31,22],[-38+i*2,16+i*4]],1.4,'limb')).join('')
-   +tube([[22,34,14],[6,52,10],[-10,54,8]],'limb')+E(-14,52,6,8,'limb',20)+C(4,14,6,'heart',.7),
- ()=>ring(0,0,74,94,true)+tube([[6,12,6],[36,8,6],[52,36,6],[44,70,6]],'body',.6)
-   +blob([[-32,34],[-46,-4],[-38,-44],[-8,-70],[26,-62],[44,-30],[40,6],[22,30]])+C(-6,54,31)
-   +line([[-18,56],[-10,60]],1.6)+E(12,50,4.5,7.5,'arch')+line([[-30,40],[-16,32],[0,30]],1,'bodylo',.4)+line([[-26,72],[-14,80],[2,80]],1,'bodylo',.5)
-   +tube([[30,-48,22],[14,-22,18],[-6,-12,14]],'limb')+tube([[-6,-12,13],[10,4,11],[30,-6,9]],'limb')+E(34,-10,6,10,'limb',30)
-   +tube([[18,20,11],[2,24,9],[-14,20,8]],'limb')+C(-18,18,6.5,'limb')]};
-let DRS;
+// parametric keyframes per species at the 5 stages (schematic); every value interpolates continuously so shapes morph
+// yolk r, body length, curl deg, head r, eye r, arches (count, fractional = fading), tail fraction, limb length, body thickness, heart r, somite count, outer ear 0..1
+const SP={
+ fish: {yolk:[36,30,22,14,6],len:[18,45,70,95,115],curl:[200,210,200,90,25],head:[4,7,9,10,10],eye:[0,1,4,4,4.5],arch:[0,1,4,4,4.5],tail:[0,.15,.3,.33,.35],limb:[0,0,4,7,10],thick:[4,6,8,9,10],heart:[0,1,3,3,2],som:[0,8,16,20,22],ear:[0,0,0,0,0]},
+ frog: {yolk:[32,26,14,6,0],len:[16,40,60,80,100],curl:[200,160,120,60,20],head:[4,8,10,13,16],eye:[0,1,4,4,4],arch:[0,1,4,4,3],tail:[0,.15,.35,.45,.55],limb:[0,0,3,4,7],thick:[5,7,9,11,12],heart:[0,1,3,3,2],som:[0,5,10,14,16],ear:[0,0,0,0,0]},
+ chick:{yolk:[44,40,30,24,20],len:[12,45,70,90,110],curl:[160,200,260,240,190],head:[3,8,12,15,18],eye:[0,2,6,8,9],arch:[0,1,4,2,0],tail:[0,.15,.3,.18,.08],limb:[0,0,8,14,20],thick:[3,6,9,12,14],heart:[0,2,5,5,3],som:[0,8,14,10,0],ear:[0,0,0,.4,.6]},
+ human:{yolk:[6,10,10,6,2],len:[10,35,60,80,105],curl:[150,200,250,220,160],head:[3,8,12,17,22],eye:[0,1,3,3.5,4],arch:[0,1,4,2,0],tail:[0,.2,.3,.12,0],limb:[0,0,8,15,22],thick:[3,6,9,13,16],heart:[0,2,5,5,3],som:[0,8,14,10,0],ear:[0,0,0,.5,1]}};
+const lerp=(a,t)=>{const i=Math.min(Math.floor(t),a.length-2),f=t-i;return a[i]+(a[i+1]-a[i])*f};
+const params=(k,t)=>Object.fromEntries(Object.entries(SP[k]).map(([q,a])=>[q,lerp(a,t)]));
+const f1=n=>n.toFixed(1);
+function embryo(p){
+  const span=Math.max(p.curl,10)*Math.PI/180,R=Math.max(p.len/span,p.yolk+p.thick/2),sp=p.len/R,th0=-Math.PI/2-sp/2;
+  const O=[0,R],P=u=>{const a=th0+u*sp;return[O[0]+R*Math.cos(a),O[1]+R*Math.sin(a)]},N=u=>{const a=th0+u*sp;return[-Math.cos(a),-Math.sin(a)]};// N points inward (ventral)
+  const w=u=>{const tu=1-p.tail;return p.tail>0&&u>tu?p.thick*(1-(u-tu)/p.tail*.85):p.thick};
+  const ribbon=(u0,u1,c)=>{if(u1-u0<.005)return'';const L=[],Rr=[];for(let i=0;i<=24;i++){const u=u0+(u1-u0)*i/24,[x,y]=P(u),[nx,ny]=N(u),h=w(u)/2;L.push(f1(x+nx*h)+','+f1(y+ny*h));Rr.unshift(f1(x-nx*h)+','+f1(y-ny*h))}
+    return`<path d="M${L.join('L')}L${Rr.join('L')}Z" fill="var(--${c})" stroke="var(--${c})" stroke-width="1" stroke-linejoin="round"/>`};
+  const [hx0,hy0]=P(0),a0=th0,tg=[-Math.sin(a0),Math.cos(a0)],hd=[hx0-tg[0]*p.head*.4,hy0-tg[1]*p.head*.4];
+  let s='';
+  if(p.yolk>.5){const[mx,my]=P(.5),[nx,ny]=N(.5);s+=`<circle cx="${f1(mx+nx*(p.yolk+p.thick/2))}" cy="${f1(my+ny*(p.yolk+p.thick/2))}" r="${f1(p.yolk)}" fill="var(--yolk)" opacity=".55"/>`}
+  s+=ribbon(0,1-p.tail,'body')+ribbon(1-p.tail,1,'tail');
+  for(let j=0;j<p.som;j++){const u=.2+j*.03;if(u>1-p.tail*.6)break;const[x,y]=P(u),[nx,ny]=N(u),h=w(u)*.35;// newest somite fades in
+    s+=`<line x1="${f1(x+nx*h)}" y1="${f1(y+ny*h)}" x2="${f1(x-nx*h)}" y2="${f1(y-ny*h)}" stroke="var(--bodylo)" stroke-width="1" opacity="${f1(Math.min(1,p.som-j)*.7)}"/>`}
+  for(const u of[.33,.62]){if(p.limb<.5)continue;const[x,y]=P(u),a=th0+u*sp,c=Math.cos(.6),q=Math.sin(.6),[nx,ny]=N(u),dx=nx*c-Math.sin(a)*q,dy=ny*c+Math.cos(a)*q,ang=Math.atan2(dy,dx)*180/Math.PI,cx=x+nx*p.thick/2+dx*p.limb/2,cy=y+ny*p.thick/2+dy*p.limb/2;// limb tilts ~35deg toward tail
+    s+=`<ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(p.limb/2+1)}" ry="${f1(Math.max(p.thick*.35,2))}" transform="rotate(${f1(ang)} ${f1(cx)} ${f1(cy)})" fill="var(--limb)"/>`}
+  if(p.heart>.3){const[x,y]=P(.16),[nx,ny]=N(.16);s+=`<circle cx="${f1(x+nx*(p.thick/2+p.heart*.7))}" cy="${f1(y+ny*(p.thick/2+p.heart*.7))}" r="${f1(p.heart)}" fill="var(--heart)"/>`}
+  s+=`<circle cx="${f1(hd[0])}" cy="${f1(hd[1])}" r="${f1(p.head)}" fill="var(--body)"/>`;
+  for(let k=0;k<5;k++){const o=Math.max(0,Math.min(1,p.arch-k));if(!o)continue;const u=.05+k*.04,[x,y]=P(u),[nx,ny]=N(u);
+    s+=`<circle cx="${f1(x+nx*p.thick*.25)}" cy="${f1(y+ny*p.thick*.25)}" r="${f1(p.thick*.28)}" fill="var(--arch)" opacity="${f1(o)}"/>`}
+  if(p.ear>.02){const[nx,ny]=N(0),ex=hd[0]+tg[0]*p.head*.35+nx*p.head*.1,ey=hd[1]+tg[1]*p.head*.35+ny*p.head*.1;// outer ear from arches 1+2
+    s+=`<ellipse cx="${f1(ex)}" cy="${f1(ey)}" rx="${f1(p.ear*p.head*.22)}" ry="${f1(p.ear*p.head*.34)}" fill="var(--arch)"/>`}
+  if(p.eye>.3){const[nx,ny]=N(0);s+=`<circle cx="${f1(hd[0]-nx*p.head*.3)}" cy="${f1(hd[1]-ny*p.head*.3)}" r="${f1(p.eye)}" fill="var(--eye)" opacity=".75"/>`}
+  const bot=Math.max(R*(1-Math.cos(Math.min(sp/2,Math.PI))),p.yolk>.5?2*p.yolk+p.thick/2:0,hd[1]+p.head)+p.thick/2,top=Math.min(-p.thick/2,hd[1]-p.head),
+    half=Math.max(R*Math.sin(Math.min(sp/2,Math.PI/2))+p.thick,Math.abs(hd[0])+p.head),k=Math.min(1,120/Math.max(bot-top,2*half));
+  return`<g transform="scale(${k.toFixed(3)}) translate(0 ${f1(-(top+bot)/2)})">${s}</g>`;
+}
 const D=x=>.18+.82*((x-2)/2)**2;// schematic divergence, minimum at phylotypic stage
 
 const st={lang:localStorage.evoLang||(T[(navigator.language||'id').slice(0,2)]?navigator.language.slice(0,2):'id'),t:2,play:0,all:location.hash==='#all'};
 {const h=parseFloat(location.hash.slice(1));if(!isNaN(h))st.t=Math.min(4,Math.max(0,h))}
-const DEFS='<defs><radialGradient id="gB" cx=".35" cy=".3" r=".9"><stop offset="0" style="stop-color:var(--bodyhi)"/><stop offset=".55" style="stop-color:var(--body)"/><stop offset="1" style="stop-color:var(--bodylo)"/></radialGradient><radialGradient id="gY" cx=".35" cy=".3" r=".9"><stop offset="0" style="stop-color:var(--yolk)"/><stop offset="1" style="stop-color:var(--yolklo)"/></radialGradient></defs>';
-const svg=(inner,lab)=>`<svg viewBox="-100 -100 200 200" role="img" aria-label="${lab}">${DEFS}${inner}</svg>`;
+const svg=(inner,lab)=>`<svg viewBox="-68 -68 136 136" role="img" aria-label="${lab}">${inner}</svg>`;
 const age=(k,i)=>{const[a,u]=AGE[k][i];return `~${a} ${T[st.lang].u[u]}`};
 function draw(){
   const N=T[st.lang];
-  if(st.all){cells.innerHTML='<div></div>'+N.st.map(s=>`<div class="hd">${s}</div>`).join('')+Object.keys(DR).map(k=>`<div class="rh">${N.sp[k]}</div>`+DRS[k].map((d,i)=>`<div class="cell">${svg(d,N.sp[k]+', '+N.st[i])}<small>${age(k,i)}</small></div>`).join('')).join('');return}
-  const t=st.t,i=Math.min(Math.floor(t),3),f=Math.max(0,Math.min(1,(t-i-.4)/.2)),si=Math.round(t);// short fade near midpoint, no long double exposure
-  cells.innerHTML=Object.keys(DR).map(k=>`<div class="cell">${svg((f<1?`<g opacity="${f1(1-f)}">${DRS[k][i]}</g>`:'')+(f>0?`<g opacity="${f1(f)}">${DRS[k][i+1]}</g>`:''),N.sp[k]+', '+N.st[si])}<b>${N.sp[k]}</b><small>${age(k,si)}</small></div>`).join('');
+  if(st.all){cells.innerHTML='<div></div>'+N.st.map(s=>`<div class="hd">${s}</div>`).join('')+Object.keys(SP).map(k=>`<div class="rh">${N.sp[k]}</div>`+N.st.map((s,i)=>`<div class="cell">${svg(embryo(params(k,i)),N.sp[k]+', '+s)}<small>${age(k,i)}</small></div>`).join('')).join('');return}
+  const t=st.t,si=Math.round(t);
+  cells.innerHTML=Object.keys(SP).map(k=>`<div class="cell">${svg(embryo(params(k,t)),N.sp[k]+', '+N.st[si])}<b>${N.sp[k]}</b><small>${age(k,si)}</small></div>`).join('');
   note.textContent=N.n[si];
   const x=40+t/4*560;hgCur.setAttribute('x1',x);hgCur.setAttribute('x2',x);
 }
@@ -267,12 +201,13 @@ function build(){
    <text class="sm" x="40" y="12">↕ ${N.hgY} · ${N.hgNote}</text>`;
   draw();
 }
-DRS=Object.fromEntries(Object.entries(DR).map(([k,a])=>[k,a.map(fn=>fn())]));
 langs.onclick=e=>{const k=e.target.dataset.k;if(k){st.lang=localStorage.evoLang=k;build()}};
-mOne.onclick=()=>{st.all=false;build()};mAll.onclick=()=>{st.all=true;build()};
+let raf,tm;const stop=()=>{st.play=0;cancelAnimationFrame(raf);clearTimeout(tm);play.textContent=T[st.lang].play};
+mOne.onclick=()=>{st.all=false;build()};mAll.onclick=()=>{stop();st.all=true;build()};
 t.oninput=()=>{st.t=+t.value;draw()};
-let raf;play.onclick=()=>{st.play=!st.play;play.textContent=T[st.lang][st.play?'pause':'play'];if(st.play){if(st.t>=4)st.t=0;let last=performance.now();
-  const step=n=>{st.t=Math.min(4,st.t+(n-last)/2500);last=n;t.value=st.t;draw();if(st.t<4&&st.play)raf=requestAnimationFrame(step);else{st.play=0;play.textContent=T[st.lang].play}};raf=requestAnimationFrame(step)}else cancelAnimationFrame(raf)};
+play.onclick=()=>{if(st.play)return stop();st.play=1;play.textContent=T[st.lang].pause;if(st.t>=4)st.t=0;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){const hop=()=>{st.t=Math.min(4,Math.floor(st.t)+1);t.value=st.t;draw();st.t<4?tm=setTimeout(hop,1500):stop()};tm=setTimeout(hop,1500);return}// reduced motion: jump stage to stage
+  let last=performance.now();const step=n=>{st.t=Math.min(4,st.t+(n-last)/3000);last=n;t.value=st.t;draw();st.t<4?raf=requestAnimationFrame(step):stop()};raf=requestAnimationFrame(step)};
 t.value=st.t;build();
 </script>
 </body>

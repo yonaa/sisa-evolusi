@@ -60,6 +60,35 @@ for (const w of [1280, 360]) {
   if (shots) { await ea.click('#langs [data-k=en]'); for (const i of [0, 2, 3, 4]) { await ea.click(`#steps [data-i="${i}"]`); await ea.waitForTimeout(1200); await ea.screenshot({ path: `${shots}/ear-${i}-${w}.png`, fullPage: true }); } }
   await ea.close();
 
+  // embryo: continuous morph (path coords shift slightly between t and t+0.01, no crossfade), all-stages grid, deep links
+  const em = await page(w, 'embryo.html');
+  const shape = () => em.evaluate(() => [...cells.querySelectorAll('svg')].map(s => s.querySelector('path').getAttribute('d')));
+  const nums = d => d.match(/-?\d+\.?\d*/g).map(Number);
+  for (const v of [0.3, 0.99, 1.5, 2.5, 3.2, 3.9]) {
+    await em.locator('#t').fill(String(v)); const a = await shape();
+    await em.locator('#t').fill(String(+(v + 0.01).toFixed(2))); const c = await shape();
+    assert.equal(a.length, 4);
+    a.forEach((d, i) => {
+      const x = nums(d), y = nums(c[i]); assert.equal(x.length, y.length, `embryo ${v} sp${i} path topology`);
+      const m = Math.max(...x.map((n, j) => Math.abs(n - y[j])));
+      assert.ok(m > 0 && m < 6, `embryo ${v} sp${i} morph step ${m}`);
+    });
+    assert.ok(await em.evaluate(() => !cells.querySelector('g[opacity]') && !cells.innerHTML.includes('NaN')), `embryo ${v} no crossfade`);
+  }
+  for (const lang of ['id', 'en', 'zh', 'ja', 'es', 'fr', 'ar']) {
+    await em.click(`#langs [data-k=${lang}]`);
+    assert.ok(await em.evaluate(() => note.textContent.length > 20 && leg.children.length === 5 && cells.querySelectorAll('small')[0].textContent.startsWith('~')), `embryo ${lang}`);
+    await noOverflow(em, `embryo@${w} ${lang}`);
+  }
+  await em.click('#langs [data-k=en]'); await em.click('#mAll');
+  assert.equal(await em.evaluate(() => [...cells.querySelectorAll('.cell svg')].filter(s => s.querySelectorAll('path,circle').length > 0).length), 20);
+  await noOverflow(em, 'embryo all@' + w);
+  if (shots) await em.locator('section').first().screenshot({ path: `${shots}/embryo-all-${w}.png` });
+  for (const h of ['0', '4']) { await em.goto(url('embryo.html') + '#' + h); await em.reload(); assert.equal(await em.evaluate(() => st.t), +h, `embryo #${h}`); }
+  if (shots) for (const v of ['0', '1', '1.5', '2', '3', '4']) { await em.goto(url('embryo.html') + '#' + v); await em.reload(); await em.waitForTimeout(400); await em.locator('section').first().screenshot({ path: `${shots}/embryo-${v}-${w}.png` }); }
+  await em.close();
+  await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); b = await chromium.launch({ channel: 'chrome' }); // stay under the ~30 s Chrome kill
+
   // bones: 16 species in 5 groups x pose x scale draw both limbs; every species caption + source in 7 langs
   const bo = await page(w, 'bones.html');
   const GR = await bo.evaluate(() => GR);
