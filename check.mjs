@@ -2,6 +2,11 @@
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+// globe.html fetches json, which file:// blocks: serve the folder over http
+const srv = http.createServer(async (q, r) => { try { const f = decodeURI(q.url.split(/[?#]/)[0]); r.setHeader('content-type', f.endsWith('.html') ? 'text/html' : f.endsWith('.json') ? 'application/json' : 'text/javascript'); r.end(await readFile(new URL('.' + f, import.meta.url))); } catch { r.statusCode = 404; r.end(); } }).listen(0);
+const served = f => `http://localhost:${srv.address().port}/${f}`;
 const url = f => pathToFileURL(new URL(f, import.meta.url).pathname).href;
 const shots = process.argv[2];
 let b; // relaunched per width: this machine kills Chrome after ~30 s
@@ -119,8 +124,28 @@ for (const w of [1280, 360]) {
     await bo.goto(url('bones.html') + '#' + sp); await bo.reload(); await bo.waitForTimeout(900);
     await bo.locator('section').first().screenshot({ path: `${shots}/bones-${sp}-${w}.png` });
   }
+  await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); b = await chromium.launch({ channel: 'chrome' });
+
+  // globe: every #t<Ma> deep link used by index, stories, ear and bones lands on that age with dots, plates and env loaded
+  const gl = await b.newPage({ viewport: { width: w, height: 800 } }); gl.on('pageerror', e => errs.push('globe: ' + e.message));
+  const MAS = new Set(JSON.parse(await readFile(new URL('remnants.json', import.meta.url), 'utf8')).eras.map(e => e.ma));
+  for (const f of ['stories.html', 'ear.html']) { await gl.goto(url(f)); for (const m of await gl.evaluate(() => STEPS.map(s => s.ma))) MAS.add(m); }
+  await gl.goto(url('bones.html')); for (const m of Object.values(await gl.evaluate(() => MA))) MAS.add(m);
+  for (const m of [...MAS].slice(0, w === 360 ? 3 : 99)) {
+    await gl.goto(served('globe.html#t' + m)); await gl.reload();
+    await gl.waitForFunction(() => !document.getElementById('load'), null, { timeout: 15000 });
+    assert.equal(await gl.evaluate(() => 500 - +document.getElementById('t').value), m, `globe #t${m}`);
+    assert.ok(await gl.evaluate(t => document.getElementById('age').textContent.includes(t ? String(t) : 'Today'), m), `globe #t${m} label`);
+  }
+  await gl.waitForFunction(() => !document.getElementById('env').hidden && !document.getElementById('strips').hidden, null, { timeout: 15000 });
+  assert.equal(await gl.locator('#evo[href="index.html"]').count(), 1);
+  await gl.evaluate(() => { location.hash = '#t250'; }); await gl.waitForFunction(() => document.getElementById('t').value === '250');
+  await noOverflow(gl, 'globe@' + w);
+  if (shots) await gl.screenshot({ path: `${shots}/globe-${w}.png`, fullPage: true });
+  await gl.close();
   await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); // close can hang after screenshots
 }
+srv.close();
 assert.deepEqual(errs, []);
 console.log('ok');
 process.exit(0);
