@@ -182,7 +182,7 @@
   },
   "erv": {
    "n": "Virus anciens dans l'ADN",
-   "why": "~8 % du génome est constitué de restes de rétrovirus endogènes."
+   "why": "~8 % du génome est constitué de restes de rétrovirus endogènes. La plupart sont morts, mais certains gènes viraux ont été recyclés : la syncytine construit le placenta, et Arc (issu d'un rétroélément proche des virus) transporte de l'ARN entre neurones pour la mémoire."
   },
   "male-nipple": {
    "n": "Mamelons masculins",
@@ -191,6 +191,10 @@
   "tonsil": {
    "n": "Amygdales",
    "why": "Pas un vestige évolutif : organe immunitaire actif."
+  },
+  "placenta": {
+   "n": "Un placenta fait d'un gène de virus",
+   "why": "Le gène syncytine-1 vient du gène d'enveloppe (env) d'un rétrovirus entré dans le génome des primates il y a ~25 millions d'années. Le virus s'en servait pour fusionner avec les cellules ; aujourd'hui il fusionne les cellules du placenta en une seule couche (le syncytiotrophoblaste) entre la mère et le fœtus."
   }
  }
 }

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kisah Evolusi Mengejutkan</title>
+<meta name="claude:search" content="Surprising evolution stories. First story: how whales came from land mammals, stepping through fossils Indohyus, Pakicetus, Ambulocetus, Rodhocetus, Basilosaurus and modern whales while the hind leg bones shrink in an animated schematic. Timeline in millions of years, one verified source per step, seven languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Tomorrow:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#53a6a2;--asoft:rgba(83,166,162,.2);--water:rgba(111,176,240,.14);
+ --hum:#53a6a2;--rad:#6fb0f0;--uln:#8f86e8;--carp:#d9b52a;--meta:#c77dd6;--phal:#ef8a3c}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--raised:#fff;--line2:#d2d2d4;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#2b7b77;--asoft:rgba(83,166,162,.18);--water:rgba(11,90,168,.1);
+ --hum:#2b7b77;--rad:#0b5aa8;--uln:#5a4fc4;--carp:#9a7b00;--meta:#8e3fa0;--phal:#c25e12}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--text);font:15px/1.5 'Libre Franklin',system-ui,sans-serif;padding:30px;max-width:1100px}
+h1{margin:0 0 5px;font-size:30px;font-weight:700;color:var(--strong)}h2{margin:0 0 5px;font-size:20px;font-weight:600;color:var(--strong)}h3{margin:0 0 5px;font-size:17px;font-weight:600;color:var(--strong)}
+p{margin:0 0 15px;color:var(--muted)}a{color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;align-items:center}
+button{background:none;color:var(--text);border:1px solid var(--line2);border-radius:30px;padding:5px 15px;cursor:pointer;font:500 13px 'Libre Franklin',system-ui,sans-serif}
+button:hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--asoft)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{background:var(--surface);border-radius:15px;padding:20px;margin:25px 0}
+svg{width:100%;max-width:760px;margin:0 auto;display:block;background:var(--canvas);border-radius:10px}
+#steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px;margin:10px 0}
+#steps button{border-radius:10px;padding:8px 10px;text-align:start;line-height:1.3}#steps small{display:block;font:500 11px Tomorrow,monospace;color:var(--muted)}
+.cap{background:var(--asoft);border-radius:10px;padding:15px;margin:10px 0;min-height:150px}.cap p{color:var(--text);margin:5px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:12px;color:var(--muted)}.meta .ma{font-family:Tomorrow,monospace}.meta a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.cap .s{display:block;margin-top:10px;font-size:12px;color:var(--muted);text-decoration:none}.cap .s:hover{color:var(--accent)}
+.leg{display:flex;flex-wrap:wrap;gap:5px 15px;font-size:13px;margin:10px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.src a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:2px 0}.src a:hover{color:var(--accent)}
+.sm{font:500 11px Tomorrow,monospace;fill:var(--muted)}
+@media(max-width:700px){body{padding:15px}h1{font-size:24px}section{padding:15px}}
+</style>
+</head>
+<body>
+<div class="bar" id="langs" style="justify-content:flex-end"></div>
+<a id="back" href="index.html"></a>
+<h1 id="ttl"></h1><p id="sub"></p>
+
+<section id="whale">
+<h2 id="whaleT"></h2><p id="whaleP"></p>
+<div id="steps" role="group"></div>
+<svg id="pic" viewBox="45 20 440 255" role="img"></svg>
+<div class="leg" id="legend"></div>
+<div class="cap" aria-live="polite"><h3 id="cn"></h3><div class="meta" id="cm"></div><p id="ct"></p><a class="s" id="cs" target="_blank" rel="noopener"></a></div>
+<div class="bar"><button id="prev"></button><button id="play" aria-pressed="false"></button><button id="next"></button></div>
+<p id="schem" style="font-size:13px"></p>
+</section>
+
+<section class="src"><h2 id="srcT"></h2>
+<a href="https://doi.org/10.1007/s12052-009-0135-2" target="_blank" rel="noopener">Thewissen et al. 2009 · From Land to Water: the Origin of Whales, Dolphins, and Porpoises · Evolution: Education and Outreach</a>
+<a href="https://doi.org/10.1038/nature06343" target="_blank" rel="noopener">Thewissen et al. 2007 · Whales originated from aquatic artiodactyls in the Eocene epoch of India · Nature</a>
+<a href="https://doi.org/10.1038/35095005" target="_blank" rel="noopener">Thewissen et al. 2001 · Skeletons of terrestrial cetaceans and the relationship of whales to artiodactyls · Nature</a>
+<a href="https://doi.org/10.1126/science.263.5144.210" target="_blank" rel="noopener">Thewissen, Hussain &amp; Arif 1994 · Fossil evidence for the origin of aquatic locomotion in archaeocete whales · Science</a>
+<a href="https://doi.org/10.1126/science.1063902" target="_blank" rel="noopener">Gingerich et al. 2001 · Origin of whales from early artiodactyls: hands and feet of Eocene Protocetidae from Pakistan · Science</a>
+<a href="https://doi.org/10.1126/science.249.4965.154" target="_blank" rel="noopener">Gingerich, Smith &amp; Simons 1990 · Hind limbs of Eocene Basilosaurus: evidence of feet in whales · Science</a>
+<a href="https://doi.org/10.1073/pnas.0602920103" target="_blank" rel="noopener">Thewissen et al. 2006 · Developmental basis for hind-limb loss in dolphins and origin of the cetacean bodyplan · PNAS</a>
+</section>
+
+<script>
+// Each step: Ma, size, source index into SRC, body {bh half-height, fl fluke 0..1, wet water 0..1}, hind leg in bones.html units
+// (lengths relative to body length 100; a = [hip, knee, ankle, toe] degrees, 0 = forward, 90 = down). Schematic, approximate.
+const SRC=[['Thewissen et al. 2007, Nature','10.1038/nature06343'],['Thewissen et al. 2001, Nature','10.1038/35095005'],['Thewissen et al. 1994, Science','10.1126/science.263.5144.210'],['Gingerich et al. 2001, Science','10.1126/science.1063902'],['Gingerich et al. 1990, Science','10.1126/science.249.4965.154'],['Thewissen et al. 2006, PNAS','10.1073/pnas.0602920103']];
+const STEPS=[
+ {k:'indohyus',ma:48,sz:'~0.5 m',bh:12,fl:0,wet:.25,w:.9,h:17,r:19,c:3,m:[0,4,7,7,4],p:[0,2,4,4,2],s:3,a:[75,45,-60,-20]},
+ {k:'pakicetus',ma:50,sz:'~1–2 m',bh:12,fl:0,wet:.1,w:1,h:18,r:19,c:3,m:[0,4,8,8,4],p:[0,2,4,4,2],s:3,a:[75,45,-60,-20]},
+ {k:'ambulocetus',ma:49,sz:'~3 m',bh:14,fl:.1,wet:.5,w:1.1,h:13,r:10,c:3,m:[5,8,9,9,8],p:[6,9,10,10,8],s:7,a:[95,35,-55,10]},
+ {k:'rodhocetus',ma:47,sz:'~3 m',bh:13,fl:.25,wet:.75,w:1,h:10,r:8,c:2.5,m:[4,7,8,8,6],p:[4,8,9,9,7],s:6,a:[130,20,10,10]},
+ {k:'basilosaurus',ma:38,sz:'~15 m',bh:8,fl:.8,wet:1,w:.5,h:2.2,r:1.6,c:.5,m:[0,.9,1,.9,0],p:[0,.7,.8,.7,0],s:10,a:[130,40,0,20]},
+ {k:'modern',ma:0,sz:'~15 m',bh:14,fl:1,wet:1,w:.5,h:.9,r:0,c:0,m:[0,0,0,0,0],p:[0,0,0,0,0],s:0,a:[160,0,0,0]}];
+const T={
+id:{title:'Kisah Evolusi Mengejutkan',sub:'Cerita evolusi yang terdengar mustahil, tapi tercatat di fosil dan DNA.',back:'← Sisa Evolusi',whaleT:'Paus: dari darat ke laut',whaleP:'Nenek moyang paus adalah mamalia darat berkaki empat, kerabat kuda nil dan rusa. Dalam ±15 juta tahun, kaki belakangnya mengecil hingga hampir hilang. Pilih tiap fosil.',prev:'← Sebelumnya',next:'Berikutnya →',play:'Putar',pause:'Jeda',ma:'jtl',now:'kini',srcT:'Sumber',schem:'Skematis: tubuh disamakan panjangnya agar ukuran kaki belakang bisa dibandingkan. Garis samar = kaki Indohyus. Warna tulang sama dengan halaman Tulang Sama, Ukuran Beda.',
+ lb:{hum:'Paha',rad:'Tulang kering',uln:'Fibula',carp:'Pergelangan kaki',meta:'Telapak kaki',phal:'Jari kaki'},
+ n:{indohyus:'Indohyus',pakicetus:'Pakicetus',ambulocetus:'Ambulocetus',rodhocetus:'Rodhocetus',basilosaurus:'Basilosaurus',modern:'Paus modern'},
+ t:{indohyus:'Kerabat paus seukuran rakun. Berkaki empat ramping, tapi tulang telinganya sudah khas paus dan tulangnya tebal untuk mengarungi air. Bukan nenek moyang langsung, melainkan sepupu terdekat.',
+  pakicetus:'Hidup di tepi sungai dan berlari di darat dengan kaki panjang. Telinga dalamnya mirip paus. Tulang pergelangan kakinya berkatrol ganda seperti rusa dan babi: bukti paus berkerabat dengan hewan berkuku genap.',
+  ambulocetus:'"Paus yang berjalan". Kaki pendek dengan telapak besar seperti dayung. Berenang dengan mengayuh kaki belakang dan mengayun tubuh, mirip berang-berang, tapi masih bisa berjalan di darat.',
+  rodhocetus:'Kaki belakang makin pendek dibanding tubuh, telapak panjang untuk mendayung. Panggul masih tersambung ke tulang belakang, jadi masih bisa naik ke darat.',
+  basilosaurus:'Panjang ±15 m dan sepenuhnya hidup di laut. Kaki belakangnya masih lengkap dengan lutut dan 3 jari, tapi sangat kecil dibanding tubuh: tidak untuk berjalan, mungkin membantu saat kawin.',
+  modern:'Kaki belakang tidak terlihat. Tersisa tulang panggul kecil (kadang sepotong tulang paha) di dalam tubuh. Embrio lumba-lumba masih menumbuhkan tunas kaki belakang, lalu tunas itu berhenti tumbuh.'}},
+en:{title:'Surprising Evolution Stories',sub:'Evolution stories that sound impossible, yet are written in fossils and DNA.',back:'← Evolutionary Remnants',whaleT:'Whales: from land to sea',whaleP:'The ancestors of whales were four-legged land mammals, relatives of hippos and deer. In about 15 million years their hind legs shrank until they almost vanished. Pick each fossil.',prev:'← Previous',next:'Next →',play:'Play',pause:'Pause',ma:'Mya',now:'now',srcT:'Sources',schem:'Schematic: bodies are drawn the same length so hind-leg size can be compared. Faint outline = Indohyus leg. Bone colours match the Same Bones, Different Sizes page.',
+ lb:{hum:'Thigh',rad:'Shin (tibia)',uln:'Fibula',carp:'Ankle',meta:'Sole',phal:'Toes'},
+ n:{indohyus:'Indohyus',pakicetus:'Pakicetus',ambulocetus:'Ambulocetus',rodhocetus:'Rodhocetus',basilosaurus:'Basilosaurus',modern:'Modern whale'},
+ t:{indohyus:'A raccoon-sized whale relative. Four slender legs, but its ear bone is already whale-like and its bones are thick for wading. Not a direct ancestor but the closest cousin.',
+  pakicetus:'Lived by rivers and ran on land on long legs. Its inner ear looks like a whale\'s. Its ankle bone has a double pulley like deer and pigs: evidence that whales are related to even-toed hoofed mammals.',
+  ambulocetus:'The "walking whale". Short legs with big paddle-like feet. It swam by paddling with its hind feet and undulating its body, like an otter, but could still walk on land.',
+  rodhocetus:'Hind legs shorter compared with the body, long feet for paddling. The pelvis is still joined to the backbone, so it could still come ashore.',
+  basilosaurus:'About 15 m long and fully marine. Its hind legs still have a knee and 3 toes, but are tiny next to the body: not for walking, perhaps a help during mating.',
+  modern:'No visible hind legs. A small pelvic bone (sometimes a bit of thigh bone) remains inside the body. Dolphin embryos still grow hind-limb buds, then the buds stop growing.'}},
+zh:{title:'令人惊讶的进化故事',sub:'听起来不可能,却记录在化石和DNA中的进化故事。',back:'← 进化遗迹',whaleT:'鲸:从陆地到海洋',whaleP:'鲸的祖先是四条腿的陆生哺乳动物,与河马和鹿是亲戚。在约1500万年里,它们的后腿缩小到几乎消失。点选每个化石。',prev:'← 上一个',next:'下一个 →',play:'播放',pause:'暂停',ma:'百万年前',now:'现在',srcT:'来源',schem:'示意图:身体画成相同长度,便于比较后腿大小。淡色轮廓 = 印多霍斯兽的腿。骨头颜色与"相同的骨头,不同的大小"页面一致。',
+ lb:{hum:'股骨',rad:'胫骨',uln:'腓骨',carp:'踝骨',meta:'跖骨',phal:'趾骨'},
+ n:{indohyus:'印多霍斯兽',pakicetus:'巴基鲸',ambulocetus:'游走鲸',rodhocetus:'罗德侯鲸',basilosaurus:'龙王鲸',modern:'现代鲸'},
+ t:{indohyus:'浣熊大小的鲸类近亲。四条细腿,但耳骨已具鲸的特征,骨骼厚重,便于涉水。不是直接祖先,而是最近的表亲。',
+  pakicetus:'生活在河边,用长腿在陆地奔跑。内耳像鲸。踝骨有双滑车结构,和鹿、猪一样:证明鲸与偶蹄动物有亲缘关系。',
+  ambulocetus:'"会走路的鲸"。腿短,脚掌大如桨。靠后脚划水、身体起伏游泳,像水獭,但仍能在陆地行走。',
+  rodhocetus:'后腿相对身体更短,脚掌长,用于划水。骨盆仍与脊柱相连,所以还能上岸。',
+  basilosaurus:'长约15米,完全生活在海里。后腿仍有膝盖和3个脚趾,但相对身体极小:不能行走,可能在交配时起辅助作用。',
+  modern:'看不到后腿。体内只剩一小块骨盆(有时还有一点股骨)。海豚胚胎仍会长出后肢芽,随后停止生长。'}},
+ja:{title:'驚きの進化ストーリー',sub:'ありえないように聞こえても、化石とDNAに記録されている進化の話。',back:'← 進化の名残',whaleT:'クジラ:陸から海へ',whaleP:'クジラの祖先は、カバやシカの親戚にあたる四本足の陸生哺乳類でした。約1500万年で後ろ脚はほとんど消えるまで小さくなりました。化石を一つずつ選んでください。',prev:'← 前へ',next:'次へ →',play:'再生',pause:'一時停止',ma:'百万年前',now:'現在',srcT:'出典',schem:'模式図:後ろ脚の大きさを比べやすいよう、体の長さをそろえています。薄い線 = インドヒウスの脚。骨の色は「同じ骨、違う大きさ」のページと同じです。',
+ lb:{hum:'大腿骨',rad:'脛骨',uln:'腓骨',carp:'足首',meta:'中足骨',phal:'足の指'},
+ n:{indohyus:'インドヒウス',pakicetus:'パキケトゥス',ambulocetus:'アンブロケトゥス',rodhocetus:'ロドケトゥス',basilosaurus:'バシロサウルス',modern:'現生のクジラ'},
+ t:{indohyus:'アライグマほどの大きさのクジラの親戚。細い四本の脚ですが、耳の骨はすでにクジラ型で、水の中を歩くために骨が厚くなっています。直接の祖先ではなく、最も近いいとこです。',
+  pakicetus:'川辺に住み、長い脚で陸を走りました。内耳はクジラに似ています。足首の骨はシカやブタと同じ二重滑車型:クジラが偶蹄類の仲間である証拠です。',
+  ambulocetus:'「歩くクジラ」。脚は短く、足はオールのように大きい。後ろ足で水をかき、体をくねらせて泳ぎました。カワウソのようですが、陸も歩けました。',
+  rodhocetus:'体に比べて後ろ脚がさらに短く、足は水をかくために長い。骨盤はまだ背骨とつながっていて、陸に上がることもできました。',
+  basilosaurus:'全長約15mで完全に海で暮らしました。後ろ脚にはまだ膝と3本の指がありますが、体に比べてとても小さい:歩くためではなく、交尾の助けだったのかもしれません。',
+  modern:'後ろ脚は見えません。体の中に小さな骨盤(ときに大腿骨のかけら)が残るだけです。イルカの胚は今も後ろ脚の芽をつくり、その後成長を止めます。'}},
+es:{title:'Historias sorprendentes de la evolución',sub:'Historias de la evolución que parecen imposibles, pero están escritas en fósiles y ADN.',back:'← Restos evolutivos',whaleT:'Ballenas: de la tierra al mar',whaleP:'Los antepasados de las ballenas eran mamíferos terrestres de cuatro patas, parientes de hipopótamos y ciervos. En unos 15 millones de años sus patas traseras se encogieron hasta casi desaparecer. Elige cada fósil.',prev:'← Anterior',next:'Siguiente →',play:'Reproducir',pause:'Pausa',ma:'Ma',now:'hoy',srcT:'Fuentes',schem:'Esquema: los cuerpos se dibujan con el mismo largo para comparar el tamaño de la pata trasera. Contorno tenue = pata de Indohyus. Los colores de los huesos coinciden con la página Mismos huesos, distinto tamaño.',
+ lb:{hum:'Fémur',rad:'Tibia',uln:'Peroné',carp:'Tobillo',meta:'Planta',phal:'Dedos del pie'},
+ n:{indohyus:'Indohyus',pakicetus:'Pakicetus',ambulocetus:'Ambulocetus',rodhocetus:'Rodhocetus',basilosaurus:'Basilosaurus',modern:'Ballena actual'},
+ t:{indohyus:'Un pariente de las ballenas del tamaño de un mapache. Cuatro patas finas, pero su hueso del oído ya es de ballena y sus huesos son gruesos para vadear. No es un antepasado directo, sino el primo más cercano.',
+  pakicetus:'Vivía junto a ríos y corría en tierra con patas largas. Su oído interno se parece al de una ballena. Su hueso del tobillo tiene doble polea, como ciervos y cerdos: prueba de que las ballenas son parientes de los artiodáctilos.',
+  ambulocetus:'La "ballena que camina". Patas cortas con pies grandes como remos. Nadaba remando con las patas traseras y ondulando el cuerpo, como una nutria, pero aún podía caminar en tierra.',
+  rodhocetus:'Patas traseras más cortas respecto al cuerpo, pies largos para remar. La pelvis sigue unida a la columna, así que aún podía salir a tierra.',
+  basilosaurus:'Unos 15 m de largo y totalmente marino. Sus patas traseras aún tienen rodilla y 3 dedos, pero son diminutas junto al cuerpo: no servían para caminar, quizá ayudaban en el apareamiento.',
+  modern:'No se ven patas traseras. Queda un pequeño hueso pélvico (a veces un trozo de fémur) dentro del cuerpo. Los embriones de delfín aún forman brotes de patas traseras, que luego dejan de crecer.'}},
+fr:{title:'Histoires étonnantes de l\'évolution',sub:'Des histoires d\'évolution qui semblent impossibles, mais qui sont écrites dans les fossiles et l\'ADN.',back:'← Vestiges de l\'évolution',whaleT:'Baleines : de la terre à la mer',whaleP:'Les ancêtres des baleines étaient des mammifères terrestres à quatre pattes, parents des hippopotames et des cerfs. En environ 15 millions d\'années, leurs pattes arrière ont rapetissé jusqu\'à presque disparaître. Choisissez chaque fossile.',prev:'← Précédent',next:'Suivant →',play:'Lecture',pause:'Pause',ma:'Ma',now:'auj.',srcT:'Sources',schem:'Schéma : les corps ont la même longueur pour comparer la taille des pattes arrière. Contour pâle = patte d\'Indohyus. Les couleurs des os sont celles de la page Mêmes os, tailles différentes.',
+ lb:{hum:'Fémur',rad:'Tibia',uln:'Fibula',carp:'Cheville',meta:'Plante',phal:'Orteils'},
+ n:{indohyus:'Indohyus',pakicetus:'Pakicetus',ambulocetus:'Ambulocetus',rodhocetus:'Rodhocetus',basilosaurus:'Basilosaurus',modern:'Baleine actuelle'},
+ t:{indohyus:'Un parent des baleines de la taille d\'un raton laveur. Quatre pattes fines, mais son os de l\'oreille est déjà celui d\'une baleine et ses os sont épais pour patauger. Pas un ancêtre direct, mais le cousin le plus proche.',
+  pakicetus:'Vivait au bord des rivières et courait sur terre avec de longues pattes. Son oreille interne ressemble à celle d\'une baleine. Son os de la cheville a une double poulie comme chez le cerf et le porc : preuve que les baleines sont parentes des artiodactyles.',
+  ambulocetus:'La « baleine qui marche ». Pattes courtes et grands pieds en forme de pagaie. Elle nageait en pagayant avec les pattes arrière et en ondulant le corps, comme une loutre, mais marchait encore sur terre.',
+  rodhocetus:'Pattes arrière plus courtes par rapport au corps, pieds longs pour pagayer. Le bassin est encore relié à la colonne, il pouvait donc encore venir à terre.',
+  basilosaurus:'Environ 15 m de long et entièrement marin. Ses pattes arrière ont encore un genou et 3 orteils, mais sont minuscules à côté du corps : pas pour marcher, peut-être une aide pendant l\'accouplement.',
+  modern:'Pas de pattes arrière visibles. Il reste un petit os du bassin (parfois un bout de fémur) dans le corps. Les embryons de dauphin forment encore des bourgeons de pattes arrière, qui cessent ensuite de grandir.'}},
+ar:{title:'قصص تطورية مدهشة',sub:'قصص تطور تبدو مستحيلة، لكنها مكتوبة في الأحافير والحمض النووي.',back:'→ بقايا التطور',whaleT:'الحيتان: من البر إلى البحر',whaleP:'أسلاف الحيتان ثدييات برية ذات أربع أرجل، من أقارب أفراس النهر والغزلان. خلال نحو 15 مليون سنة صغرت أرجلها الخلفية حتى كادت تختفي. اختر كل أحفورة.',prev:'السابق →',next:'← التالي',play:'تشغيل',pause:'إيقاف',ma:'مليون سنة',now:'الآن',srcT:'المصادر',schem:'رسم تخطيطي: رُسمت الأجسام بالطول نفسه لمقارنة حجم الساق الخلفية. الخط الباهت = ساق إندوهيوس. ألوان العظام مطابقة لصفحة العظام نفسها، بأحجام مختلفة.',
+ lb:{hum:'الفخذ',rad:'الظنبوب',uln:'الشظية',carp:'الكاحل',meta:'المشط',phal:'أصابع القدم'},
+ n:{indohyus:'إندوهيوس',pakicetus:'باكيسيتوس',ambulocetus:'أمبولوسيتوس',rodhocetus:'رودوسيتوس',basilosaurus:'باسيلوصور',modern:'الحوت الحديث'},
+ t:{indohyus:'قريب للحيتان بحجم الراكون. له أربع أرجل نحيلة، لكن عظم أذنه يشبه عظم الحوت، وعظامه سميكة للخوض في الماء. ليس سلفًا مباشرًا بل أقرب الأقارب.',
+  pakicetus:'عاش قرب الأنهار وجرى على البر بأرجل طويلة. أذنه الداخلية تشبه أذن الحوت. عظم كاحله ذو بكرة مزدوجة كالغزال والخنزير: دليل على قرابة الحيتان بشفعيات الأصابع.',
+  ambulocetus:'«الحوت الماشي». أرجل قصيرة وأقدام كبيرة كالمجداف. سبح بالتجديف بقدميه الخلفيتين وتموج جسمه مثل ثعلب الماء، لكنه ظل يستطيع المشي على البر.',
+  rodhocetus:'أرجل خلفية أقصر مقارنة بالجسم وأقدام طويلة للتجديف. الحوض ما زال متصلًا بالعمود الفقري، فكان يستطيع الخروج إلى البر.',
+  basilosaurus:'طوله نحو 15 مترًا ويعيش في البحر تمامًا. ما زالت لساقيه الخلفيتين ركبة و3 أصابع، لكنهما صغيرتان جدًا مقارنة بالجسم: لا تصلحان للمشي، وربما ساعدتا في التزاوج.',
+  modern:'لا أرجل خلفية ظاهرة. يبقى عظم حوض صغير (وأحيانًا قطعة من عظم الفخذ) داخل الجسم. أجنة الدلافين ما زالت تنمّي براعم أرجل خلفية، ثم تتوقف عن النمو.'}}};
+const NAMES={id:'Indonesia',en:'English',zh:'中文',ja:'日本語',es:'Español',fr:'Français',ar:'العربية'};
+const COLS=['hum','rad','uln','carp','meta','phal'];
+const nav=(navigator.language||'id').slice(0,2);
+const st={lang:localStorage.evoLang||(T[nav]?nav:'id'),i:Math.min(Math.max(parseInt(location.hash.slice(1))||0,0),STEPS.length-1),timer:0};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const flat=s=>[s.bh,s.fl,s.wet,s.w,s.h,s.r,s.c,...s.m,...s.p,s.s,...s.a];
+let cur=flat(STEPS[st.i]),tgt=cur.slice(),raf=0;
+
+// Same bone chain as bones.html drawLimb (hip -> thigh -> tibia+fibula -> ankle -> sole -> toes), drawn facing left.
+function legPaths(v,hx,hy,U,ghost){
+  const [,,,w,h,r,c]=v,m=v.slice(7,12),p=v.slice(12,17),s=v[17],a=v.slice(18,22),D=Math.PI/180,segs=[];
+  const step=(P,len,ang)=>[P[0]+len*Math.cos(ang*D),P[1]+len*Math.sin(ang*D)];
+  let ang=a[0];const P1=step([0,0],h,ang);segs.push({A:[0,0],B:P1,col:'hum',t:1.3,bd:.03});
+  ang+=a[1];const P2=step(P1,r,ang);segs.push({A:P1,B:P2,col:'rad',t:.9,bd:.01,off:-.6},{A:P1,B:P2,col:'uln',t:.9,bd:-.01,off:.6});
+  ang+=a[2];const P3=step(P2,c,ang);segs.push({A:P2,B:P3,col:'carp',t:.8,bd:0});
+  const nx=Math.cos((ang+90)*D),ny=Math.sin((ang+90)*D),sp=Math.max(c,1)*.3;
+  for(let i=0;i<5;i++){const da=ang+(i-2)*s,base=[P3[0]+nx*(i-2)*sp,P3[1]+ny*(i-2)*sp],Q=step(base,m[i],da);
+    segs.push({A:base,B:Q,col:'meta',t:.7,bd:0},{A:Q,B:step(Q,p[i],da+a[3]),col:'phal',t:.55,bd:0})}
+  const X=P=>[hx-P[0]*U,hy+P[1]*U],th=2.2*U*w;let out='';
+  for(const g of segs){if(Math.hypot(g.B[0]-g.A[0],g.B[1]-g.A[1])<.15)continue;
+    let [ax,ay]=X(g.A),[bx,by]=X(g.B);const len=Math.hypot(bx-ax,by-ay),ux=(bx-ax)/len,uy=(by-ay)/len,o=-(g.off||0)*th;
+    ax-=uy*o;ay+=ux*o;bx-=uy*o;by+=ux*o;const cx=(ax+bx)/2+uy*g.bd*len,cy=(ay+by)/2-ux*g.bd*len;
+    out+=`<path d="M${ax.toFixed(1)} ${ay.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}" stroke="${ghost?'var(--muted)':`var(--${g.col})`}" stroke-width="${Math.max(g.t*th,1.2).toFixed(1)}" stroke-linecap="round" fill="none"${ghost?' opacity=".25"':''}/>`}
+  return out;
+}
+function draw(){
+  const v=cur,[bh,fl,wet]=v,VW=600,VH=300,U=3.4,x0=60,by=80,L=100*U,hx=x0+72*U,hy=by+bh*.5*U,tx=x0+L+12*U,ty=by+(1-fl)*10*U,f=fl*9*U;
+  let out=`<rect x="0" y="${(20+(VH-20)*(1-wet)).toFixed(1)}" width="${VW}" height="${((VH-20)*wet).toFixed(1)}" fill="var(--water)"/>`;
+  out+=`<path d="M${x0+88*U} ${by}Q${x0+100*U} ${by+(1-fl)*2*U} ${tx} ${ty}" stroke="var(--line2)" stroke-width="${(3+fl*4).toFixed(1)}" fill="none" stroke-linecap="round"/>`;
+  if(f>1)out+=`<path d="M${tx} ${ty}l${f*.6} ${-f}l${f*.15} ${f}l${-f*.15} ${f}z" fill="var(--line2)"/>`;
+  out+=`<ellipse cx="${x0+L/2}" cy="${by}" rx="${L/2}" ry="${bh*U}" fill="color-mix(in srgb,var(--muted) 22%,var(--canvas))" stroke="var(--line2)"/>`;
+  out+=`<circle cx="${x0+8*U}" cy="${by-bh*.35*U}" r="3" fill="var(--muted)"/>`;
+  out+=legPaths(flat(STEPS[0]),hx,by+STEPS[0].bh*.5*U,U,true)+legPaths(v,hx,hy,U,false);
+  pic.innerHTML=out;
+}
+function anim(){let done=true;cur=cur.map((x,i)=>{const d=tgt[i]-x;if(Math.abs(d)>.01)done=false;return x+d*.15});draw();raf=done?0:requestAnimationFrame(anim)}
+function go(i){st.i=(i+STEPS.length)%STEPS.length;history.replaceState(null,'','#'+st.i);tgt=flat(STEPS[st.i]);
+  if(RM.matches){cur=tgt.slice();draw()}else if(!raf)anim();caption()}
+function caption(){
+  const N=T[st.lang],s=STEPS[st.i],src=SRC[st.i];
+  steps.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.i));
+  cn.textContent=N.n[s.k];ct.textContent=N.t[s.k];
+  cm.innerHTML=`<a href="globe.html#t${s.ma}" title="Ancient Dots: ${s.ma} Ma"><span class="ma">${s.ma?'~'+s.ma+' '+N.ma:N.now}</span> ↗</a><span>${s.sz}</span>`;
+  cs.href='https://doi.org/'+src[1];cs.textContent='↗ '+src[0];
+  pic.setAttribute('aria-label',N.whaleT+': '+N.n[s.k]);
+}
+function stop(){clearInterval(st.timer);st.timer=0;play.setAttribute('aria-pressed','false');play.textContent=T[st.lang].play}
+function build(){
+  const N=T[st.lang];document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';
+  document.title=ttl.textContent=N.title;
+  for(const id of ['sub','back','whaleT','whaleP','prev','next','srcT','schem'])document.getElementById(id).textContent=N[id];
+  play.textContent=st.timer?N.pause:N.play;
+  langs.innerHTML=Object.entries(NAMES).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===st.lang}">${v}</button>`).join('');
+  steps.innerHTML=STEPS.map((s,i)=>`<button data-i="${i}">${N.n[s.k]}<small>${s.ma?'~'+s.ma+' '+N.ma:N.now}</small></button>`).join('');
+  legend.innerHTML=COLS.map(c=>`<span><i style="background:var(--${c})"></i>${N.lb[c]}</span>`).join('');
+  caption();
+}
+langs.onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){st.lang=localStorage.evoLang=k;build()}};
+steps.onclick=e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.i)}};
+prev.onclick=()=>{stop();go(st.i-1)};next.onclick=()=>{stop();go(st.i+1)};
+play.onclick=()=>{if(st.timer)return stop();if(st.i===STEPS.length-1)go(0);st.timer=setInterval(()=>{st.i===STEPS.length-1?stop():go(st.i+1)},2600);play.setAttribute('aria-pressed','true');play.textContent=T[st.lang].pause};
+build();draw();
+</script>
+</body>
+</html>

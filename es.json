@@ -182,7 +182,7 @@
   },
   "erv": {
    "n": "Virus antiguos en el ADN",
-   "why": "~8 % del genoma son restos de retrovirus endógenos."
+   "why": "~8 % del genoma son restos de retrovirus endógenos. La mayoría están muertos, pero algunos genes virales se reutilizaron: la sincitina construye la placenta y Arc (de un retroelemento parecido a un virus) lleva ARN entre neuronas para la memoria."
   },
   "male-nipple": {
    "n": "Pezones masculinos",
@@ -191,6 +191,10 @@
   "tonsil": {
    "n": "Amígdalas",
    "why": "No son un vestigio evolutivo: son un órgano inmunitario activo."
+  },
+  "placenta": {
+   "n": "Una placenta hecha con un gen de virus",
+   "why": "El gen sincitina-1 viene del gen de envoltura (env) de un retrovirus que entró en el genoma de los primates hace ~25 millones de años. El virus lo usaba para fusionarse con las células; hoy fusiona las células de la placenta en una sola capa (el sincitiotrofoblasto) entre madre y feto."
   }
  }
 }

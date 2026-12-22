@@ -542,11 +542,38 @@
    "b": "dna",
    "era": null,
    "ev": "K",
-   "why": "~8% genom = sisa retrovirus endogen.",
+   "why": "~8% genom = sisa retrovirus endogen. Kebanyakan mati, tapi beberapa gen virus dipakai ulang: syncytin membangun plasenta, Arc (dari retroelemen mirip virus) membawa RNA antar-sel saraf untuk memori.",
    "src": [
     {
      "t": "Human Genome Consortium 2001, Nature",
      "u": "https://doi.org/10.1038/35057062"
+    },
+    {
+     "t": "Lavialle et al. 2013, Phil Trans R Soc B",
+     "u": "https://doi.org/10.1098/rstb.2012.0507"
+    },
+    {
+     "t": "Pastuzyn et al. 2018, Cell (Arc)",
+     "u": "https://doi.org/10.1016/j.cell.2017.12.024"
+    }
+   ]
+  },
+  {
+   "id": "placenta",
+   "n": "Plasenta dari gen virus",
+   "g": "genome",
+   "b": "belly",
+   "era": "ape",
+   "ev": "K",
+   "why": "Gen syncytin-1 berasal dari gen selubung (env) retrovirus yang masuk ke genom primata ~25 juta tahun lalu. Dulu virus memakainya untuk melebur ke sel; kini ia meleburkan sel plasenta jadi satu lapisan (sinsitiotrofoblas) antara ibu dan janin.",
+   "src": [
+    {
+     "t": "Mi et al. 2000, Nature (syncytin-1)",
+     "u": "https://doi.org/10.1038/35001608"
+    },
+    {
+     "t": "Lavialle et al. 2013, Phil Trans R Soc B",
+     "u": "https://doi.org/10.1098/rstb.2012.0507"
     }
    ]
   },

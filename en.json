@@ -182,7 +182,7 @@
   },
   "erv": {
    "n": "Ancient viruses in DNA",
-   "why": "~8% of the genome is endogenous retrovirus remnants."
+   "why": "~8% of the genome is endogenous retrovirus remnants. Most are dead, but some viral genes were reused: syncytin builds the placenta, and Arc (from a virus-like retroelement) carries RNA between neurons for memory."
   },
   "male-nipple": {
    "n": "Male nipples",
@@ -191,6 +191,10 @@
   "tonsil": {
    "n": "Tonsils",
    "why": "Not an evolutionary leftover: active immune organ."
+  },
+  "placenta": {
+   "n": "A placenta built from a virus gene",
+   "why": "The syncytin-1 gene comes from the envelope (env) gene of a retrovirus that entered the primate genome ~25 million years ago. The virus used it to fuse with cells; now it fuses placenta cells into one layer (the syncytiotrophoblast) between mother and fetus."
   }
  }
 }
