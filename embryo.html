@@ -6,7 +6,7 @@
 <title>Jam Pasir Embrio</title>
 <meta name="claude:search" content="Embryo hourglass explainer: zebrafish, frog, chicken and human embryos that morph smoothly across five stages from cleavage to just before birth or hatching. Slide or play through time, or see all stages in a grid like Haeckel's plate, with a schematic hourglass chart and sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Tomorrow:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#53a6a2;--asoft:rgba(83,166,162,.2);
  --body:#8a8580;--bodyhi:#b8b2aa;--bodylo:#4a4643;--yolk:#d9b52a;--yolklo:#8a6f10;--arch:#ef8a3c;--tail:#c77dd6;--limb:#6fb0f0;--eye:#111;--heart:#d96060}
@@ -24,14 +24,14 @@ section{background:var(--surface);border-radius:15px;padding:20px;margin:25px 0}
 svg{width:100%;display:block}
 #cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
 #cells.all{grid-template-columns:90px repeat(5,minmax(0,1fr));gap:8px;align-items:center}
-#cells.all .hd{font:500 12px Tomorrow,monospace;color:var(--muted);text-align:center}#cells.all .rh{font-weight:600;color:var(--strong);font-size:13px}
-.cell{background:var(--canvas);border-radius:10px;padding:10px;text-align:center}.cell b{font-weight:600;color:var(--strong);font-size:14px}.cell small{display:block;font:500 12px Tomorrow,monospace;color:var(--muted)}
+#cells.all .hd{font:500 12px 'Libre Franklin',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--muted);text-align:center}#cells.all .rh{font-weight:600;color:var(--strong);font-size:13px}
+.cell{background:var(--canvas);border-radius:10px;padding:10px;text-align:center}.cell b{font-weight:600;color:var(--strong);font-size:14px}.cell small{display:block;font:500 12px 'Libre Franklin',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--muted)}
 #cells.all .cell{padding:5px}
 #t{width:100%;accent-color:var(--accent);margin:15px 0 0}
-.ticks{position:relative;height:36px;font:500 12px Tomorrow,monospace;color:var(--muted)}.ticks span{position:absolute;top:0;width:19%;text-align:center;transform:translateX(-50%)}.ticks span:first-child{transform:none;text-align:start}.ticks span:last-child{transform:translateX(-100%);text-align:end}
+.ticks{position:relative;height:36px;font:500 12px 'Libre Franklin',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--muted)}.ticks span{position:absolute;top:0;width:19%;text-align:center;transform:translateX(-50%)}.ticks span:first-child{transform:none;text-align:start}.ticks span:last-child{transform:translateX(-100%);text-align:end}
 .note{background:var(--asoft);border-radius:10px;padding:10px;min-height:44px;color:var(--text);margin:10px 0}
 .leg{display:flex;flex-wrap:wrap;gap:5px 15px;font-size:13px;margin:10px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
-.sm{font:500 11px Tomorrow,monospace;fill:var(--muted)}
+.sm{font:500 11px 'Libre Franklin',system-ui,sans-serif;font-variant-numeric:tabular-nums;fill:var(--muted)}
 .src a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:2px 0}.src a:hover{color:var(--accent)}
 .hide{display:none!important}
 [dir=rtl] .ticks span{transform:translateX(50%)}[dir=rtl] .ticks span:first-child{transform:none}[dir=rtl] .ticks span:last-child{transform:translateX(100%)}
