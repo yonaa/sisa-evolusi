@@ -6,8 +6,11 @@ Pages:
 - `index.html`: card gallery and body map. Each era label opens the globe at that time.
 - `bones.html`: limb and neck homology across species.
 - `embryo.html`: the embryo hourglass, Haeckel vs. the data.
+- `brownian.html`: Brownian motion, with a crowded *E. coli* scene inspired by David Goodsell's cell paintings (own shapes, speeds fitted to measured values).
 - `globe.html` + `dots.json`: copy of [Ancient dots](https://github.com/yonaa/ancient-dots) (PALEOMAP, C. R. Scotese, CC BY 4.0).
 
 Data: `remnants.json` (base, Indonesian) plus `<lang>.json` translations; `build.sh` regenerates `data.js`.
 
 Body map polygons from react-body-highlighter (MIT).
+
+Card glow ported to plain JavaScript from [React Bits](https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md) MagicBento, Copyright (c) 2026 David Haz (MIT + Commons Clause).

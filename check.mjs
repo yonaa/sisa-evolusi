@@ -163,10 +163,23 @@ for (const w of [1280, 360]) {
     assert.ok(await br.evaluate(() => dRows.children.length === 3 && tRows.children.length === 4 && [...tRows.querySelectorAll('b')].every(b => /\d/.test(b.textContent)) && ['simP', 'hint', 'crowd', 'whyN'].every(id => document.getElementById(id).textContent.length > 20)), `brownian ${lang}`);
     await noOverflow(br, `brownian@${w} ${lang}`);
   }
+  // crowded cell: molecules move, stay apart, spread more slowly when crowded, and every control works
+  await br.locator('#gcv').scrollIntoViewIfNeeded(); const g0 = await br.evaluate(() => [L[2].P[0].x, L[2].pool[0].x]); await br.waitForTimeout(500);
+  assert.ok(await br.evaluate(([a, c]) => L[2].P[0].x !== a && L[2].pool[0].x !== c && gT.length > 4, g0), 'cell moves');
+  await br.click('#gPlay'); assert.ok(await br.evaluate(() => !G.run && !gRaf), 'cell pause');
+  const cd = await br.evaluate(() => [5, 40, 50].map(d => {
+    gDens.value = d; gDens.oninput(); for (let i = 0; i < 1200; i++) gStep(.003);
+    const P = L[2].P; let o = 0; for (let i = 0; i < P.length; i++) for (let j = 0; j < i; j++) if (P[i].k !== 'dna' || P[j].k !== 'dna') o = Math.max(o, P[i].r + P[j].r - Math.hypot(wrap(P[i].x - P[j].x, gW), wrap(P[i].y - P[j].y, gH)));
+    return { D: MS.sum / MS.n, o, n: P.length, shown: /\d/.test(gMeas.textContent) }; }));
+  assert.ok(cd[1].D < cd[0].D * .4 && cd[1].D > 3 && cd[1].D < 14 && cd[2].n > cd[0].n && cd.every(c => c.o < 1.5 && c.shown), 'cell crowding slows proteins ' + JSON.stringify(cd));
+  await br.click('#gLeg [data-k=ribo]'); assert.equal(await br.evaluate(() => G.hl), 'ribo'); await br.click('#gLeg [data-k=ribo]');
+  await br.click('#gFol'); assert.ok(await br.evaluate(() => !G.fol && location.hash.includes('crowd=50') && location.hash.includes('follow=0')), 'cell deep link');
+  await br.reload(); assert.ok(await br.evaluate(() => G.dens === 50 && !G.fol && +gDens.value === 50), 'cell link restores');
+  for (const lang of ['id', 'en', 'zh', 'ja', 'es', 'fr', 'ar']) { await br.click(`#langs [data-k=${lang}]`); assert.ok(await br.evaluate(() => [gP, gNote, gMeas, gDensL, gSpdL, gFol, gPlay].every(e => e.textContent && !/undefined/.test(e.textContent)) && gLeg.children.length === 6), 'cell ' + lang); await noOverflow(br, `cell@${w} ${lang}`); }
   if (shots) { await br.click('#langs [data-k=en]'); await br.screenshot({ path: `${shots}/brownian-${w}.png`, fullPage: true }); }
   await br.close();
   const rm = await b.newPage({ viewport: { width: w, height: 800 }, reducedMotion: 'reduce' }); await rm.goto(url('brownian.html'));
-  assert.ok(await rm.evaluate(() => !st.run && play.getAttribute('aria-pressed') === 'false'), 'brownian reduced motion starts paused'); await rm.close();
+  assert.ok(await rm.evaluate(() => !st.run && play.getAttribute('aria-pressed') === 'false'), 'brownian reduced motion starts paused'); assert.ok(await rm.evaluate(() => !G.run && !gRaf && gPlay.getAttribute('aria-pressed') === 'false'), 'cell reduced motion'); await rm.close();
   const ix3 = await page(w, 'index.html');
   assert.equal(await ix3.locator('#brownLink[href="brownian.html"]').count(), 1);
   // videos: every item except darwin-tubercle (no reputable video found) has >= 1 YouTube id, and the filled gaps render on cards

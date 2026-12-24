@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--line:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#53a6a2;--on:#000;--asoft:rgba(83,166,162,.2);
+:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--line:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#f58020;--on:#000;--asoft:rgba(245,128,32,.16);--glow:245,128,32;--spot:.1;
  --k:#4cc061;--ksoft:rgba(35,134,50,.22);--h:#d9b52a;--hsoft:rgba(198,167,14,.2);--d:#6fb0f0;--dsoft:rgba(14,106,198,.22);--m:#e8736b;--msoft:rgba(198,58,50,.22)}
-@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--raised:#fff;--line:#e5e5e5;--line2:#d2d2d4;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#2b7b77;--on:#fff;--asoft:rgba(83,166,162,.18);
+@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--raised:#fff;--line:#e5e5e5;--line2:#d2d2d4;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#a84b00;--on:#fff;--asoft:rgba(245,128,32,.14);--glow:216,98,10;--spot:.09;
  --k:#1f7f2e;--ksoft:#d5eed9;--h:#7d6300;--hsoft:rgba(198,167,14,.18);--d:#0b5aa8;--dsoft:#cfe1f4;--m:#b3322b;--msoft:#f4d8d6}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--canvas);color:var(--text);font:15px/1.5 'Libre Franklin',system-ui,sans-serif;padding:30px}
@@ -39,6 +39,18 @@ main{display:grid;grid-template-columns:260px 1fr;gap:25px;align-items:start}
 .src{margin-top:10px;font-size:12px}.src a{color:var(--muted);display:block;text-decoration:none;padding:2px 0}.src a:hover{color:var(--accent)}
 .vids{display:grid;gap:8px;margin-top:10px}.vid{display:flex;gap:10px;text-decoration:none;font-size:12px;align-items:center;color:var(--muted)}.vid img{width:96px;height:54px;object-fit:cover;border-radius:6px;flex:none;background:var(--raised)}.vid b{display:block;font-weight:600;font-size:13px;line-height:1.3;color:var(--text)}.vid:hover b{color:var(--accent)}
 .more{display:inline-block;margin-top:10px;color:var(--accent);font-weight:600;font-size:14px}
+#tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);grid-auto-flow:row dense;gap:12px;margin:0 0 30px}
+.tile{display:flex;flex-direction:column;background:var(--surface);border-radius:20px;padding:12px;color:var(--text);text-decoration:none}
+.tile b{display:block;font-size:17px;line-height:1.3;font-weight:600;color:var(--strong);margin:8px 8px 0;text-wrap:balance}.tile p{margin:8px 8px 6px;font-size:14px;line-height:1.45;color:var(--muted)}
+.tile picture{position:relative;display:block;flex:1;min-height:170px;border-radius:10px;overflow:hidden;background:var(--canvas)}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.b{grid-column:span 2;grid-row:span 2}.tile.b b{font-size:22px;margin-top:16px}.tile.d{grid-column:span 2;display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:auto 1fr}.tile.d picture{grid-row:1/3}#earLink img,#homLink img{object-fit:contain;padding:6px}
+.glow{position:relative;isolation:isolate;overflow:hidden;transform:scale(var(--p,1))}.tile:hover b{color:var(--accent)}.tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Glow, spotlight and click wave ported from MagicBento, React Bits. Copyright (c) 2026 David Haz, MIT + Commons Clause: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md */
+.mb .glow::before,.mb .glow::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.mb .glow::before{background:radial-gradient(300px circle at var(--x,-999px) var(--y,-999px),rgba(var(--glow),calc(var(--spot)*var(--hot,0))),rgba(var(--glow),calc(var(--spot)*var(--hot,0)*.59)) 45%,rgba(var(--glow),0))}
+.mb .glow::after{z-index:1;padding:1.5px;background:radial-gradient(225px circle at var(--x,-999px) var(--y,-999px),rgba(var(--glow),calc(.85*var(--near,0))),rgba(var(--glow),calc(.5*var(--near,0))) 45%,rgba(var(--glow),0)),radial-gradient(circle at var(--wx,-999px) var(--wy,-999px),rgba(var(--glow),0) calc(var(--wr,0px) - 110px),rgba(var(--glow),calc(.85*var(--wa,0))) calc(var(--wr,0px) - 3px),rgba(var(--glow),0) var(--wr,0px));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media(max-width:1000px){#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#tiles{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.tile.b,.tile.d{grid-area:auto;display:flex}.tile.b picture,.tile.d picture{flex:none;aspect-ratio:8/5}.tile.b b{font-size:19px;margin-top:12px}.tile.d b{margin-top:12px}}
 .try{margin-top:10px;background:var(--asoft);border-radius:10px;padding:10px;font-size:14px}
 </style>
 </head>
@@ -46,7 +58,7 @@ main{display:grid;grid-template-columns:260px 1fr;gap:25px;align-items:start}
 <div class="bar" id="langs" style="justify-content:flex-end"></div>
 <h1 id="ttl"></h1>
 <p class="sub" id="sub"></p>
-<p style="display:flex;gap:20px;flex-wrap:wrap"><a id="bonesLink" href="bones.html" style="color:var(--accent)"></a><a id="embryoLink" href="embryo.html" style="color:var(--accent)"></a><a id="storiesLink" href="stories.html" style="color:var(--accent)"></a><a id="earLink" href="ear.html" style="color:var(--accent)"></a><a id="homLink" href="homunculus.html" style="color:var(--accent)"></a><a id="brownLink" href="brownian.html" style="color:var(--accent)"></a></p>
+<nav id="tiles"><a id="brownLink" class="tile glow b" href="brownian.html"><picture><source srcset="img/brownian-light.webp" media="(prefers-color-scheme:light)"><img src="img/brownian-dark.webp" alt=""></picture><b></b><p></p></a><a id="earLink" class="tile glow d" href="ear.html"><picture><source srcset="img/ear-light.webp" media="(prefers-color-scheme:light)"><img src="img/ear-dark.webp" alt=""></picture><b></b><p></p></a><a id="homLink" class="tile glow d" href="homunculus.html"><picture><source srcset="img/homunculus-light.webp" media="(prefers-color-scheme:light)"><img src="img/homunculus-dark.webp" alt=""></picture><b></b><p></p></a><a id="storiesLink" class="tile glow d" href="stories.html"><picture><source srcset="img/stories-light.webp" media="(prefers-color-scheme:light)"><img src="img/stories-dark.webp" alt=""></picture><b></b><p></p></a><a id="bonesLink" class="tile glow " href="bones.html"><b></b><p></p></a><a id="embryoLink" class="tile glow " href="embryo.html"><b></b><p></p></a></nav>
 <div class="bar" id="groups"></div>
 <div class="bar" id="evs"></div>
 <div id="count" aria-live="polite"></div>
@@ -70,13 +82,15 @@ function chips(el,map,key){
 }
 chips(langs,LANGS,'lang');
 bodyx.onclick=e=>{const k=e.target.dataset.k;if(k){st.b=k;render()}};
+const SUBS={"brownLink":{"id":"Semua di dalam selmu terus ditabrak molekul air. Tabrakan acak itulah yang menggerakkan protein ke tempatnya.","en":"Everything inside your cells is constantly hit by water molecules. Those random kicks are what move proteins to where they work.","zh":"细胞里的一切都不断被水分子撞击。正是这些随机的撞击把蛋白质送到工作的地方。","ja":"細胞の中のすべては水分子にたえずぶつけられています。そのでたらめな衝突が、タンパク質を働く場所へ運びます。","es":"Todo lo que hay en tus células recibe sin parar golpes de moléculas de agua. Esos golpes al azar llevan a las proteínas a donde trabajan.","fr":"Tout ce qui se trouve dans tes cellules est sans cesse frappé par des molécules d'eau. Ces chocs au hasard amènent les protéines là où elles travaillent.","ar":"كل ما في خلاياك تصطدم به جزيئات الماء بلا توقف. هذه الضربات العشوائية هي ما يحمل البروتينات إلى أماكن عملها."},"earLink":{"id":"Dua dari tiga tulang pendengaranmu dulu tulang rahang. Ikuti perpindahannya lewat fosil.","en":"Two of your three ear bones were once jaw bones. Follow their move through the fossils.","zh":"你的三块听小骨中有两块曾是颌骨。通过化石追踪它们的迁移。","ja":"3つの耳小骨のうち2つは、もとはあごの骨でした。化石でその移動をたどります。","es":"Dos de tus tres huesecillos del oído fueron antes huesos de la mandíbula. Sigue su traslado a través de los fósiles.","fr":"Deux de vos trois osselets étaient autrefois des os de la mâchoire. Suivez leur déplacement à travers les fossiles.","ar":"اثنتان من عظيمات أذنك الثلاث كانتا في الأصل عظمتين في الفك. تتبّع انتقالهما عبر الأحافير."},"homLink":{"id":"Otakmu menyimpan peta tubuh. Bibir, lidah dan jari mendapat ruang jauh lebih besar daripada punggung atau paha.","en":"Your brain keeps a map of your body. Lips, tongue and fingers get far more room than your back or thighs.","zh":"大脑保存着一张身体地图。嘴唇、舌头和手指占的空间远大于背部或大腿。","ja":"脳は体の地図を持っています。唇、舌、指には背中や太ももよりはるかに広い場所が割り当てられています。","es":"Tu cerebro guarda un mapa de tu cuerpo. Labios, lengua y dedos ocupan mucho más espacio que la espalda o los muslos.","fr":"Ton cerveau garde une carte de ton corps. Lèvres, langue et doigts y ont bien plus de place que le dos ou les cuisses.","ar":"يحتفظ دماغك بخريطة لجسمك. تحصل الشفتان واللسان والأصابع على مساحة أكبر بكثير من الظهر أو الفخذين."},"storiesLink":{"id":"Cerita evolusi yang terdengar mustahil, tapi tercatat di fosil dan DNA.","en":"Evolution stories that sound impossible, yet are written in fossils and DNA.","zh":"听起来不可能,却记录在化石和DNA中的进化故事。","ja":"ありえないように聞こえても、化石とDNAに記録されている進化の話。","es":"Historias de la evolución que parecen imposibles, pero están escritas en fósiles y ADN.","fr":"Des histoires d'évolution qui semblent impossibles, mais qui sont écrites dans les fossiles et l'ADN.","ar":"قصص تطور تبدو مستحيلة، لكنها مكتوبة في الأحافير والحمض النووي."},"bonesLink":{"id":"Lengan, sayap, sirip, dan kaki depan memakai pola tulang yang sama. Yang berubah adalah \"instruksi\" panjang dan lebarnya.","en":"Arms, wings, flippers and forelegs share one bone pattern. What changes is the \"instruction\" for length and width.","zh":"手臂、翅膀、鳍和前腿共用同一种骨骼模式。改变的是长度和宽度的\"指令\"。","ja":"腕、翼、ひれ、前脚は同じ骨のパターンを持っています。変わるのは長さと幅の「指示」です。","es":"Brazos, alas, aletas y patas delanteras comparten un mismo patrón óseo. Lo que cambia es la \"instrucción\" de largo y ancho.","fr":"Bras, ailes, nageoires et pattes avant partagent le même plan osseux. Ce qui change, c'est « l'instruction » de longueur et de largeur.","ar":"الذراع والجناح والزعنفة والساق الأمامية تشترك في نمط عظمي واحد. ما يتغير هو «تعليمات» الطول والعرض."},"embryoLink":{"id":"Embrio vertebrata mulai berbeda, menjadi paling mirip di tengah, lalu berpisah lagi sampai lahir atau menetas. Geser waktunya.","en":"Vertebrate embryos start different, look most alike in the middle, then diverge again until birth or hatching. Slide through time.","zh":"脊椎动物胚胎起初各不相同,中期最相似,之后再次分化,直到出生或孵化。拖动时间看看。","ja":"脊椎動物の胚は最初は違い、中ごろに最も似て、誕生や孵化までにまた分かれていく。時間を動かしてみよう。","es":"Los embriones de vertebrados empiezan distintos, se parecen más a mitad del desarrollo y vuelven a divergir hasta nacer o eclosionar. Desliza el tiempo.","fr":"Les embryons de vertébrés commencent différents, se ressemblent le plus au milieu, puis divergent jusqu'à la naissance ou l'éclosion. Faites glisser le temps.","ar":"تبدأ أجنة الفقاريات مختلفة، وتتشابه أكثر في المنتصف، ثم تتباعد حتى الولادة أو الفقس. حرّك الزمن."}};
 function build(){
-  const T=L[st.lang].ui;document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';document.title=ttl.textContent=T.title;sub.textContent=T.sub;bonesLink.textContent=({id:'Tulang Sama, Ukuran Beda',en:'Same Bones, Different Sizes',zh:'相同的骨头,不同的大小',ja:'同じ骨、違う大きさ',es:'Mismos huesos, distinto tamaño',fr:'Mêmes os, tailles différentes',ar:'العظام نفسها، بأحجام مختلفة'}[st.lang]||'Same Bones, Different Sizes')+(st.lang==='ar'?' ←':' →');
-  embryoLink.textContent=({id:'Jam Pasir Embrio',en:'The Embryo Hourglass',zh:'胚胎沙漏',ja:'胚の砂時計',es:'El reloj de arena embrionario',fr:'Le sablier embryonnaire',ar:'ساعة الأجنة الرملية'}[st.lang]||'The Embryo Hourglass')+(st.lang==='ar'?' ←':' →');
-  storiesLink.textContent=({id:'Kisah Evolusi Mengejutkan',en:'Surprising Evolution Stories',zh:'令人惊讶的进化故事',ja:'驚きの進化ストーリー',es:'Historias sorprendentes de la evolución',fr:'Histoires étonnantes de l\'évolution',ar:'قصص تطورية مدهشة'}[st.lang]||'Surprising Evolution Stories')+(st.lang==='ar'?' ←':' →');
-  earLink.textContent=({id:'Dari Rahang ke Telinga',en:'From Jaw to Ear',zh:'从颌骨到耳朵',ja:'あごから耳へ',es:'De la mandíbula al oído',fr:'De la mâchoire à l\'oreille',ar:'من الفك إلى الأذن'}[st.lang]||'From Jaw to Ear')+(st.lang==='ar'?' ←':' →');
-  homLink.textContent=({id:'Homunkulus: Peta Tubuh di Otak',en:'Homunculus: the Body Map in Your Brain',zh:'小人图:大脑里的身体地图',ja:'ホムンクルス:脳の中の体の地図',es:'Homúnculo: el mapa del cuerpo en tu cerebro',fr:'Homoncule : la carte du corps dans le cerveau',ar:'القُزَيْم: خريطة الجسم في دماغك'}[st.lang]||'Homunculus')+(st.lang==='ar'?' ←':' →');
-  brownLink.textContent=({id:'Gerak Brown',en:'Brownian Motion',zh:'布朗运动',ja:'ブラウン運動',es:'Movimiento browniano',fr:'Mouvement brownien',ar:'الحركة البراونية'}[st.lang]||'Brownian Motion')+(st.lang==='ar'?' ←':' →');
+  const T=L[st.lang].ui;document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';document.title=ttl.textContent=T.title;sub.textContent=T.sub;bonesLink.children[0].textContent=({id:'Tulang Sama, Ukuran Beda',en:'Same Bones, Different Sizes',zh:'相同的骨头,不同的大小',ja:'同じ骨、違う大きさ',es:'Mismos huesos, distinto tamaño',fr:'Mêmes os, tailles différentes',ar:'العظام نفسها، بأحجام مختلفة'}[st.lang]||'Same Bones, Different Sizes')+(st.lang==='ar'?' ←':' →');
+  embryoLink.children[0].textContent=({id:'Jam Pasir Embrio',en:'The Embryo Hourglass',zh:'胚胎沙漏',ja:'胚の砂時計',es:'El reloj de arena embrionario',fr:'Le sablier embryonnaire',ar:'ساعة الأجنة الرملية'}[st.lang]||'The Embryo Hourglass')+(st.lang==='ar'?' ←':' →');
+  storiesLink.children[1].textContent=({id:'Kisah Evolusi Mengejutkan',en:'Surprising Evolution Stories',zh:'令人惊讶的进化故事',ja:'驚きの進化ストーリー',es:'Historias sorprendentes de la evolución',fr:'Histoires étonnantes de l\'évolution',ar:'قصص تطورية مدهشة'}[st.lang]||'Surprising Evolution Stories')+(st.lang==='ar'?' ←':' →');
+  earLink.children[1].textContent=({id:'Dari Rahang ke Telinga',en:'From Jaw to Ear',zh:'从颌骨到耳朵',ja:'あごから耳へ',es:'De la mandíbula al oído',fr:'De la mâchoire à l\'oreille',ar:'من الفك إلى الأذن'}[st.lang]||'From Jaw to Ear')+(st.lang==='ar'?' ←':' →');
+  homLink.children[1].textContent=({id:'Homunkulus: Peta Tubuh di Otak',en:'Homunculus: the Body Map in Your Brain',zh:'小人图:大脑里的身体地图',ja:'ホムンクルス:脳の中の体の地図',es:'Homúnculo: el mapa del cuerpo en tu cerebro',fr:'Homoncule : la carte du corps dans le cerveau',ar:'القُزَيْم: خريطة الجسم في دماغك'}[st.lang]||'Homunculus')+(st.lang==='ar'?' ←':' →');
+  brownLink.children[1].textContent=({id:'Gerak Brown',en:'Brownian Motion',zh:'布朗运动',ja:'ブラウン運動',es:'Movimiento browniano',fr:'Mouvement brownien',ar:'الحركة البراونية'}[st.lang]||'Brownian Motion')+(st.lang==='ar'?' ←':' →');
+  for(const[k,v]of Object.entries(SUBS))document.getElementById(k).querySelector('p').textContent=v[st.lang]||v.en;
   chips(groups,T.g,'g');chips(evs,{all:T.allEv,...L[st.lang].ev},'ev');
 }
 build();
@@ -96,12 +110,50 @@ function render(){
   bodyx.innerHTML=BK.map(k=>`<button data-k="${k}" aria-pressed="${st.b===k}"${k==='all'||n(k)?'':' class="z"'}>${T.b[k]}${k==='all'?'':' ('+n(k)+')'}</button>`).join('');
   const list=pre.filter(i=>inB(i,st.b));
   count.textContent=list.length+' '+T.items;
-  grid.innerHTML=list.map(i0=>{const i={...i0,...X.items[i0.id]},e=era[i.era];return `<div class="card">
+  grid.innerHTML=list.map(i0=>{const i={...i0,...X.items[i0.id]},e=era[i.era];return `<div class="card glow">
     <h3>${i.n}</h3>
     <div class="meta"><span class="ev ev-${i.ev}">${X.ev[i.ev]}</span><span>${T.g[i.g]}</span>${e?`<a class="era" href="globe.html#t${e.ma}" title="Ancient Dots: ${e.ma} Ma">${X.eras[e.id]||e.label} · <span class="ma">~${e.ma} ${T.ma}</span> ↗</a>`:''}</div>
     <div>${i.why}</div>${i.try?`<div class="try">${T.try}: ${i.try}</div>`:''}${i0.page?`<a class="more" href="${i0.page}">${({id:'Lihat animasinya',en:'See the animation',zh:'查看动画',ja:'アニメーションを見る',es:'Ver la animación',fr:'Voir l\'animation',ar:'شاهد الرسم المتحرك'})[st.lang]||'See the animation'} ${st.lang==='ar'?'←':'→'}</a>`:''}<div class="src">${i.src.map(s=>`<a href="${s.u}" target="_blank" rel="noopener">↗ ${s.t}</a>`).join('')}</div>${media(i0.id)}</div>`}).join('');
 }
 render();
+// Pointer glow for the cards, after MagicBento (React Bits). Idle when nothing moves; without it the cards keep a plain hover outline.
+(() => {
+  const root = document.body, still = matchMedia('(prefers-reduced-motion:reduce)');
+  const ptr = { x: -1e5, y: -1e5, on: false, down: -1 }, lit = { x: 0, y: 0, near: 0, ready: false }, wave = { x: 0, y: 0, t: -1, reach: 800 };
+  let cards = [], st = [], rects = [], dirty = true, raf = 0, last = 0;
+  root.classList.add('mb');
+  const find = () => { cards = [...root.querySelectorAll('.glow')]; st = cards.map(() => ({ hot: 0, press: 1, v: 0 })); dirty = true; if (ptr.on) wake(); };
+  const frame = now => {
+    raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; let busy = false;
+    if (dirty) { rects = cards.map(c => c.getBoundingClientRect()); dirty = false; }
+    if (ptr.on && !lit.ready) { lit.x = ptr.x; lit.y = ptr.y; lit.ready = true; }
+    const f = 1 - Math.exp(-dt / .05), on = +ptr.on; lit.x += (ptr.x - lit.x) * f; lit.y += (ptr.y - lit.y) * f;
+    lit.near += (on - lit.near) * (1 - Math.exp(-dt / (on ? .12 : .4))); if (Math.abs(on - lit.near) < .002) lit.near = on; else busy = true;
+    if (on && Math.abs(ptr.x - lit.x) + Math.abs(ptr.y - lit.y) > .3) busy = true;
+    let wr = 0, wa = 0;
+    if (wave.t >= 0) { wave.t += dt; const k = Math.min(1, wave.t / 1.1); wr = wave.reach * (1 - (1 - k) ** 2.2); wa = (1 - k) ** 1.3; if (k >= 1) wave.t = -1; else busy = true; }
+    cards.forEach((c, i) => {
+      const r = rects[i], s = st[i]; if (r.bottom < -300 || r.top > innerHeight + 300) return;
+      const hot = +(ptr.on && ptr.x >= r.left && ptr.x <= r.right && ptr.y >= r.top && ptr.y <= r.bottom), press = ptr.down === i && !still.matches ? .985 : 1;
+      s.hot += (hot - s.hot) * (1 - Math.exp(-dt / (hot > s.hot ? .14 : .32))); if (Math.abs(hot - s.hot) < .002) s.hot = hot; else busy = true;
+      const n = Math.max(1, Math.ceil(dt * 240)); for (let k = 0; k < n; k++) { s.v += (420 * (press - s.press) - 28 * s.v) * dt / n; s.press += s.v * dt / n; }
+      if (Math.abs(press - s.press) < .0002 && Math.abs(s.v) < .001) { s.press = press; s.v = 0; } else busy = true;
+      for (const [k, v] of [['--x', (lit.x - r.left).toFixed(1) + 'px'], ['--y', (lit.y - r.top).toFixed(1) + 'px'], ['--near', lit.near.toFixed(3)], ['--hot', s.hot.toFixed(3)], ['--p', s.press.toFixed(4)], ['--wx', (wave.x - r.left).toFixed(1) + 'px'], ['--wy', (wave.y - r.top).toFixed(1) + 'px'], ['--wr', wr.toFixed(1) + 'px'], ['--wa', wa.toFixed(3)]]) if (s[k] !== v) c.style.setProperty(k, s[k] = v);
+    });
+    if (busy) raf = requestAnimationFrame(frame);
+  };
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }, off = () => { ptr.on = false; ptr.down = -1; wake(); }, at = e => cards.indexOf(e.target.closest?.('.glow'));
+  const move = e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; wake(); }, moved = () => { dirty = true; wake(); }, o = { passive: true };
+  addEventListener('pointermove', move, o); addEventListener('pointerdown', e => { ptr.down = at(e); move(e); }, o);
+  addEventListener('pointerup', e => { ptr.down = -1; e.pointerType === 'mouse' ? wake() : off(); }, o); addEventListener('pointercancel', off, o);
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget) off(); }); addEventListener('scroll', moved, o); addEventListener('resize', moved, o);
+  new MutationObserver(find).observe(grid, { childList: true }); find(); // the grid is redrawn by every filter
+  addEventListener('pageshow', e => { if (e.persisted) { wave.t = -1; off(); } });
+  root.addEventListener('click', e => {
+    const c = cards[at(e)]; if (!c || still.matches) return; const r = c.getBoundingClientRect();
+    [wave.x, wave.y] = e.detail ? [e.clientX, e.clientY] : [r.left + r.width / 2, r.top + r.height / 2]; wave.t = 0; wave.reach = Math.hypot(innerWidth, innerHeight); wake();
+  });
+})();
 </script>
 </body>
 </html>
