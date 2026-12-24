@@ -139,6 +139,7 @@ for (const w of [1280, 360]) {
   }
   for (const v of ['0', '0.5', '1']) { await hm.locator('#morph').fill(v); assert.ok(await hm.evaluate(() => fig.querySelectorAll('ellipse,circle,path,rect').length > 20 && !fig.innerHTML.includes('NaN')), `homunculus morph ${v}`); }
   assert.equal(await hm.locator('#new .scan').count(), 2);
+  for (const v of ['0', '0.5', '1']) { await hm.locator('#mm').fill(v); assert.ok(await hm.evaluate(() => mfig.querySelectorAll('path').length === 36 && !mfig.innerHTML.includes('NaN') && rays.children.length === 3), `mole morph ${v}`); }
   await hm.goto(url('homunculus.html') + '#motor,0'); await hm.reload();
   assert.ok(await hm.evaluate(() => st.m === 'motor' && st.t === 0 && document.querySelector('#modes [data-m=motor]').getAttribute('aria-pressed') === 'true'), 'homunculus deep link');
   if (shots) { await hm.click('#langs [data-k=en]'); for (const h of ['sensory,1', 'motor,0']) { await hm.goto(url('homunculus.html') + '#' + h); await hm.reload(); await hm.screenshot({ path: `${shots}/homunculus-${h.replace(',', '-')}-${w}.png`, fullPage: true }); } }

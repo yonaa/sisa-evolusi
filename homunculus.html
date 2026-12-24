@@ -11,7 +11,7 @@
 :root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#53a6a2;--asoft:rgba(83,166,162,.2);
  --leg:#6fb0f0;--trunk:#8f86e8;--arm:#53a6a2;--face:#d9b52a;--mouth:#ef8a3c;--scan:#c77dd6}
 @media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--raised:#fff;--line2:#d2d2d4;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#2b7b77;--asoft:rgba(83,166,162,.18);
- --leg:#0b5aa8;--trunk:#5a4fc4;--arm:#2b7b77;--face:#9a7b00;--mouth:#c25e12;--scan:#8e3fa0}}
+ --leg:#0b5aa8;--trunk:#5a4fc4;--arm:#2b7b77;--face:#856a00;--mouth:#b55510;--scan:#8e3fa0}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--canvas);color:var(--text);font:15px/1.5 'Libre Franklin',system-ui,sans-serif;padding:30px;max-width:1100px}
 h1{margin:0 0 5px;font-size:30px;font-weight:700;color:var(--strong)}h2{margin:0 0 5px;font-size:20px;font-weight:600;color:var(--strong)}h3{margin:0 0 5px;font-size:17px;font-weight:600;color:var(--strong)}
@@ -22,7 +22,7 @@ button:hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:v
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 section{background:var(--surface);border-radius:15px;padding:20px;margin:25px 0}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
-#fig{width:100%;max-width:340px;margin:0 auto;display:block;background:var(--canvas);border-radius:10px}
+#fig,#mfig{width:100%;max-width:340px;margin:0 auto;display:block;background:var(--canvas);border-radius:10px}
 .slide{display:flex;gap:10px;align-items:center;margin:10px 0;font-size:13px;color:var(--muted)}.slide input{flex:1;min-width:0;accent-color:var(--accent)}
 #rows{display:grid;gap:3px}
 .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:13px}
@@ -30,8 +30,10 @@ section{background:var(--surface);border-radius:15px;padding:20px;margin:25px 0}
 .r i{display:block;height:12px;border-radius:0 3px 3px 0;transition:width .4s}
 .note{font-size:12px;color:var(--muted);margin:10px 0 0}
 .strip{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:5px 0 15px;font:600 12px 'Libre Franklin',sans-serif}
-.strip div{display:flex;align-items:center;justify-content:center;color:#000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 4px;min-width:0}
+.strip div{display:flex;align-items:center;justify-content:center;color:var(--canvas);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 4px;min-width:0}
 .strip .scan{background:repeating-linear-gradient(45deg,var(--scan) 0 6px,color-mix(in srgb,var(--scan) 60%,var(--canvas)) 6px 12px)}
+.strip .scan b{background:var(--scan);padding:3px 6px;border-radius:5px}
+#rays{display:grid;gap:5px}
 .lbl{font-size:13px;color:var(--strong);font-weight:600}
 ul{margin:0;padding-inline-start:20px;color:var(--muted)}li{margin-bottom:8px}
 .src a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:2px 0}.src a:hover{color:var(--accent)}
@@ -62,7 +64,12 @@ ul{margin:0;padding-inline-start:20px;color:var(--muted)}li{margin-bottom:8px}
 <p id="scanP"></p>
 </section>
 
-<section id="mole"><h2 id="molT"></h2><p id="molP"></p></section>
+<section id="mole"><h2 id="molT"></h2><p id="molP"></p>
+<div class="two">
+ <div><svg id="mfig" viewBox="0 0 300 260" role="img"></svg>
+  <label class="slide"><span id="mhL"></span><input id="mm" type="range" min="0" max="1" step="0.01" value="1"><span id="mmL"></span></label></div>
+ <div><p class="lbl" id="rayT"></p><div id="rays"></div><p class="note" id="mNote"></p></div>
+</div></section>
 
 <section><h2 id="cavT"></h2><ul id="cav"></ul></section>
 
@@ -70,6 +77,10 @@ ul{margin:0;padding-inline-start:20px;color:var(--muted)}li{margin-bottom:8px}
 <a href="https://doi.org/10.1093/brain/60.4.389" target="_blank" rel="noopener">Penfield &amp; Boldrey 1937 · Somatic motor and sensory representation in the cerebral cortex of man as studied by electrical stimulation · Brain</a>
 <a href="https://doi.org/10.1038/s41586-023-05964-2" target="_blank" rel="noopener">Gordon et al. 2023 · A somato-cognitive action network alternates with effector regions in motor cortex · Nature (PMID 37076628)</a>
 <a href="https://doi.org/10.1098/rstb.2011.0128" target="_blank" rel="noopener">Catania 2011 · The sense of touch in the star-nosed mole: from mechanoreceptors to the brain · Phil Trans R Soc B (PMC3172592)</a>
+<a href="https://doi.org/10.1371/journal.pone.0022406" target="_blank" rel="noopener">Catania et al. 2011 · A star in the brainstem reveals the first step of cortical magnification · PLoS ONE</a>
+<a href="https://doi.org/10.1126/science.270.5234.305" target="_blank" rel="noopener">Elbert et al. 1995 · Increased cortical representation of the fingers of the left hand in string players · Science</a>
+<a href="https://neurograd.ucsf.edu/node/79051" target="_blank" rel="noopener">Merzenich et al. 1984 · Somatosensory cortical map changes following digit amputation in adult monkeys · J Comp Neurol 224:591–605</a>
+<a href="https://doi.org/10.1038/s41593-025-02037-7" target="_blank" rel="noopener">Schone et al. 2025 · Stable cortical body maps before and after arm amputation · Nature Neuroscience</a>
 </section>
 
 <script>
@@ -88,9 +99,9 @@ id:{title:'Homunkulus: Peta Tubuh di Otak',sub:'Otakmu menyimpan peta tubuh. Bib
  clsL:'Klasik (Penfield)',newL:'Gordon dkk. 2023',foot:'Kaki',hand:'Tangan',mouth:'Mulut',scan:'SCAN',legW:'Tungkai',trunkW:'Badan',armW:'Lengan & tangan',faceW:'Wajah',
  scanP:'Wilayah kaki, tangan dan mulut berselang-seling dengan wilayah antara (arsir) yang tidak mengurus satu otot tertentu. Wilayah antara ini terhubung satu sama lain dan ke jaringan cingulo-opercular, yang terlibat dalam merencanakan tindakan, kewaspadaan dan kendali organ dalam. Penulis menyebutnya somato-cognitive action network (SCAN). Mereka menemukan padanannya pada kera makaka dan bayi: tanda bahwa sistem ini tua. Temuan ini masih baru, jadi tunggu uji ulang dari kelompok peneliti lain.',
  molT:'Hewan lain, peta lain',molP:'Peta tubuh di otak mengikuti cara hidup. Tikus tanah hidung-bintang punya 22 tentakel di moncongnya. Tentakel tengah adalah "fovea sentuh" untuk memeriksa mangsa, dan wilayahnya di korteks jauh lebih besar daripada ukurannya. Bintang itu bahkan terlihat sebagai garis-garis di permukaan otak (Catania 2011).',
- cavT:'Hati-hati membacanya',cav:['Patung homunkulus yang terkenal adalah kartun. Penfield sendiri menyebut gambarnya kasar.','Data Penfield berasal dari pasien epilepsi yang dioperasi, dengan rangsangan listrik di permukaan otak; batas antarbagian tumpang-tindih dan berbeda antar orang.','Peta itu berubah dengan latihan dan cedera: pemain biola punya wilayah jari kiri yang lebih luas, dan wilayah jari yang hilang diambil alih bagian tetangga.'],
+ cavT:'Hati-hati membacanya',cav:['Patung homunkulus yang terkenal adalah kartun. Penfield sendiri menyebut gambarnya kasar.','Data Penfield berasal dari pasien epilepsi yang dioperasi, dengan rangsangan listrik di permukaan otak; batas antarbagian tumpang-tindih dan berbeda antar orang.',"Peta itu bisa berubah: pemain alat musik gesek punya wilayah jari kiri yang lebih luas (Elbert 1995). Soal jari atau tangan yang hilang masih diperdebatkan: pada monyet, bagian tetangga mengambil alih wilayahnya (Merzenich 1984), tetapi pada orang dewasa petanya ternyata tetap stabil, bahkan bertahun-tahun setelah amputasi (Schone 2025)."],
  srcT:'Sumber'},
-en:{title:'Homunculus: the Body Map in Your Brain',sub:'Your brain keeps a map of your body. Lips, tongue and fingers get far more room than your back or thighs.',back:'← Sisa Evolusi',
+en:{title:'Homunculus: the Body Map in Your Brain',sub:'Your brain keeps a map of your body. Lips, tongue and fingers get far more room than your back or thighs.',back:'← Evolutionary Remnants',
  mapT:'Sensory and motor maps',mapP:'In the 1930s Wilder Penfield stimulated the brain surface of awake epilepsy patients during surgery. Each point made a touch felt on a different body part, and points just in front of it moved muscles. The order is neat: feet at the top of the head, then trunk, arm, hand, face, and mouth down the side.',
  sensory:'Sensory (touch)',motor:'Motor (movement)',realL:'Real body',brainL:'As the brain sees it',play:'Play',pause:'Pause',rowsT:'Share of cortex, top of head to side',
  rowsN:'Bar lengths are rough estimates read from Penfield\'s drawings, not measurements. The big pattern is solid: sensitive and finely moved parts get large shares.',
@@ -99,9 +110,9 @@ en:{title:'Homunculus: the Body Map in Your Brain',sub:'Your brain keeps a map o
  clsL:'Classic (Penfield)',newL:'Gordon et al. 2023',foot:'Foot',hand:'Hand',mouth:'Mouth',scan:'SCAN',legW:'Leg',trunkW:'Trunk',armW:'Arm & hand',faceW:'Face',
  scanP:'Foot, hand and mouth regions alternate with in-between regions (hatched) that do not drive any one muscle. These link to each other and to the cingulo-opercular network, which is involved in planning actions, arousal and control of internal organs. The authors call it the somato-cognitive action network (SCAN). They found counterparts in macaque monkeys and in babies, a sign that the system is old. The finding is new, so wait for other groups to test it.',
  molT:'Other animals, other maps',molP:'A brain\'s body map follows how the animal lives. The star-nosed mole has 22 fleshy rays on its snout. The central ray is a "touch fovea" for checking prey, and its patch of cortex is far bigger than its size. The star even shows as visible stripes on the brain surface (Catania 2011).',
- cavT:'Read it with care',cav:['The famous homunculus statue is a cartoon. Penfield himself called his drawing rough.','Penfield\'s data came from epilepsy surgery, stimulating the brain surface with current; borders between parts overlap and differ between people.','The map changes with practice and injury: violinists have a larger left-finger region, and the region of a lost finger is taken over by its neighbours.'],
+ cavT:'Read it with care',cav:['The famous homunculus statue is a cartoon. Penfield himself called his drawing rough.','Penfield\'s data came from epilepsy surgery, stimulating the brain surface with current; borders between parts overlap and differ between people.',"The map can change: string players have a larger left-finger region (Elbert 1995). What happens after losing a finger or hand is debated: in monkeys the neighbours took over (Merzenich 1984), but in adult humans the map stayed stable, even years after amputation (Schone 2025)."],
  srcT:'Sources'},
-zh:{title:'小人图:大脑里的身体地图',sub:'大脑保存着一张身体地图。嘴唇、舌头和手指占的空间远大于背部或大腿。',back:'← Sisa Evolusi',
+zh:{title:'小人图:大脑里的身体地图',sub:'大脑保存着一张身体地图。嘴唇、舌头和手指占的空间远大于背部或大腿。',back:'← 进化遗迹',
  mapT:'感觉图和运动图',mapP:'20世纪30年代,怀尔德·彭菲尔德在手术中刺激清醒癫痫患者的大脑表面。每个点会让身体不同部位产生触感,而它前方的点会让肌肉运动。顺序很整齐:脚在头顶,然后是躯干、手臂、手、脸,嘴在侧面。',
  sensory:'感觉(触觉)',motor:'运动',realL:'真实身体',brainL:'大脑眼中',play:'播放',pause:'暂停',rowsT:'皮层占比,从头顶到侧面',
  rowsN:'条形长度是根据彭菲尔德的图粗略估计的,不是测量值。大趋势可靠:敏感或动作精细的部位占比大。',
@@ -110,9 +121,9 @@ zh:{title:'小人图:大脑里的身体地图',sub:'大脑保存着一张身体�
  clsL:'经典(彭菲尔德)',newL:'Gordon 等 2023',foot:'脚',hand:'手',mouth:'嘴',scan:'SCAN',legW:'腿',trunkW:'躯干',armW:'臂和手',faceW:'脸',
  scanP:'脚、手、嘴的区域与中间区域(斜线)交替排列,中间区域不控制某一块特定肌肉。它们彼此相连,并与扣带-岛盖网络相连,该网络参与动作计划、警觉和内脏控制。作者称之为躯体-认知动作网络(SCAN)。他们在猕猴和婴儿身上也找到了对应结构,说明这个系统很古老。这一发现还很新,需要其他团队验证。',
  molT:'别的动物,别的地图',molP:'大脑中的身体地图跟随动物的生活方式。星鼻鼹的鼻端有22条肉质触须。中央那条是检查猎物的“触觉中央凹”,它在皮层中的区域远大于它的实际大小。这颗“星”甚至在大脑表面显示为可见的条纹(Catania 2011)。',
- cavT:'阅读时要小心',cav:['著名的小人雕像是漫画。彭菲尔德自己也说他的图很粗略。','彭菲尔德的数据来自癫痫手术中对大脑表面的电刺激;各部位的边界相互重叠,且因人而异。','地图会随练习和损伤而改变:小提琴手的左手指区域更大,失去的手指的区域会被相邻部位接管。'],
+ cavT:'阅读时要小心',cav:['著名的小人雕像是漫画。彭菲尔德自己也说他的图很粗略。','彭菲尔德的数据来自癫痫手术中对大脑表面的电刺激;各部位的边界相互重叠,且因人而异。',"地图可以改变:弦乐演奏者的左手指区域更大(Elbert 1995)。失去手指或手之后会怎样仍有争议:在猴子身上,相邻部位接管了该区域(Merzenich 1984);但在成年人身上,即使截肢多年后地图仍保持稳定(Schone 2025)。"],
  srcT:'来源'},
-ja:{title:'ホムンクルス:脳の中の体の地図',sub:'脳は体の地図を持っています。唇、舌、指には背中や太ももよりはるかに広い場所が割り当てられています。',back:'← Sisa Evolusi',
+ja:{title:'ホムンクルス:脳の中の体の地図',sub:'脳は体の地図を持っています。唇、舌、指には背中や太ももよりはるかに広い場所が割り当てられています。',back:'← 進化の名残',
  mapT:'感覚の地図と運動の地図',mapP:'1930年代、ワイルダー・ペンフィールドは手術中に意識のあるてんかん患者の脳表面を刺激しました。点ごとに体の違う場所に触覚が生じ、そのすぐ前の点は筋肉を動かしました。並びは整然としています:頭頂に足、次に胴、腕、手、顔、側面に口。',
  sensory:'感覚(触覚)',motor:'運動',realL:'実際の体',brainL:'脳から見ると',play:'再生',pause:'一時停止',rowsT:'皮質の割合(頭頂から側面へ)',
  rowsN:'棒の長さはペンフィールドの図から読んだ大まかな推定で、測定値ではありません。大きな傾向は確かです:敏感な部分や細かく動く部分ほど広い。',
@@ -121,9 +132,9 @@ ja:{title:'ホムンクルス:脳の中の体の地図',sub:'脳は体の地図�
  clsL:'古典(ペンフィールド)',newL:'Gordonら 2023',foot:'足',hand:'手',mouth:'口',scan:'SCAN',legW:'脚',trunkW:'胴',armW:'腕と手',faceW:'顔',
  scanP:'足・手・口の領域が、特定の筋肉を動かさない中間領域(斜線)と交互に並びます。中間領域どうしは互いに、また帯状弁蓋ネットワークとつながっています。このネットワークは行動の計画、覚醒、内臓の制御に関わります。著者らはこれを体性認知行動ネットワーク(SCAN)と呼びました。マカクザルや乳児にも対応するものが見つかり、古い仕組みであることを示します。新しい発見なので、他の研究グループによる検証を待ちましょう。',
  molT:'ほかの動物、ほかの地図',molP:'脳の体地図は暮らし方に従います。ホシバナモグラの鼻先には22本の肉質の突起があります。中央の突起は獲物を調べる「触覚の中心窩」で、皮質での領域は実際の大きさよりはるかに大きい。星形は脳表面に縞として見えるほどです(Catania 2011)。',
- cavT:'読むときの注意',cav:['有名なホムンクルス像は戯画です。ペンフィールド自身も図は大まかだと述べました。','データはてんかん手術中の脳表面の電気刺激によるもので、部位の境界は重なり合い、人によって異なります。','地図は練習やけがで変わります:バイオリン奏者は左手の指の領域が広く、失った指の領域は隣の部位に引き継がれます。'],
+ cavT:'読むときの注意',cav:['有名なホムンクルス像は戯画です。ペンフィールド自身も図は大まかだと述べました。','データはてんかん手術中の脳表面の電気刺激によるもので、部位の境界は重なり合い、人によって異なります。',"地図は変わることがあります:弦楽器奏者は左手の指の領域が広い(Elbert 1995)。指や手を失った後については議論があります:サルでは隣の部位が引き継ぎました(Merzenich 1984)が、成人では切断から何年たっても地図は安定していました(Schone 2025)。"],
  srcT:'出典'},
-es:{title:'Homúnculo: el mapa del cuerpo en tu cerebro',sub:'Tu cerebro guarda un mapa de tu cuerpo. Labios, lengua y dedos ocupan mucho más espacio que la espalda o los muslos.',back:'← Sisa Evolusi',
+es:{title:'Homúnculo: el mapa del cuerpo en tu cerebro',sub:'Tu cerebro guarda un mapa de tu cuerpo. Labios, lengua y dedos ocupan mucho más espacio que la espalda o los muslos.',back:'← Restos evolutivos',
  mapT:'Mapas sensorial y motor',mapP:'En los años 1930 Wilder Penfield estimuló la superficie cerebral de pacientes con epilepsia despiertos durante la cirugía. Cada punto hacía sentir un toque en una parte distinta del cuerpo, y los puntos justo delante movían músculos. El orden es claro: pies en lo alto de la cabeza, luego tronco, brazo, mano, cara y boca hacia el costado.',
  sensory:'Sensorial (tacto)',motor:'Motor (movimiento)',realL:'Cuerpo real',brainL:'Como lo ve el cerebro',play:'Reproducir',pause:'Pausa',rowsT:'Parte de la corteza, de lo alto de la cabeza al costado',
  rowsN:'Las barras son estimaciones aproximadas leídas de los dibujos de Penfield, no mediciones. El patrón general es sólido: las partes sensibles o de movimiento fino ocupan mucho.',
@@ -132,9 +143,9 @@ es:{title:'Homúnculo: el mapa del cuerpo en tu cerebro',sub:'Tu cerebro guarda 
  clsL:'Clásico (Penfield)',newL:'Gordon y col. 2023',foot:'Pie',hand:'Mano',mouth:'Boca',scan:'SCAN',legW:'Pierna',trunkW:'Tronco',armW:'Brazo y mano',faceW:'Cara',
  scanP:'Las regiones del pie, la mano y la boca se alternan con regiones intermedias (rayadas) que no mueven ningún músculo concreto. Se conectan entre sí y con la red cíngulo-opercular, que participa en planificar acciones, el estado de alerta y el control de los órganos internos. Los autores la llaman red de acción somato-cognitiva (SCAN). Hallaron equivalentes en macacos y en bebés, señal de que el sistema es antiguo. El hallazgo es reciente: hay que esperar a que otros grupos lo pongan a prueba.',
  molT:'Otros animales, otros mapas',molP:'El mapa corporal del cerebro sigue el modo de vida del animal. El topo de nariz estrellada tiene 22 apéndices carnosos en el hocico. El central es una "fóvea táctil" para examinar presas, y su zona de corteza es mucho mayor que su tamaño. La estrella se ve incluso como franjas en la superficie del cerebro (Catania 2011).',
- cavT:'Léelo con cuidado',cav:['La famosa estatua del homúnculo es una caricatura. El propio Penfield dijo que su dibujo era aproximado.','Los datos de Penfield vienen de cirugías de epilepsia, estimulando la superficie del cerebro con corriente; los límites entre partes se solapan y varían entre personas.','El mapa cambia con la práctica y las lesiones: los violinistas tienen una región mayor para los dedos izquierdos, y la región de un dedo perdido la ocupan sus vecinos.'],
+ cavT:'Léelo con cuidado',cav:['La famosa estatua del homúnculo es una caricatura. El propio Penfield dijo que su dibujo era aproximado.','Los datos de Penfield vienen de cirugías de epilepsia, estimulando la superficie del cerebro con corriente; los límites entre partes se solapan y varían entre personas.',"El mapa puede cambiar: los músicos de cuerda tienen una región mayor para los dedos izquierdos (Elbert 1995). Qué ocurre al perder un dedo o una mano se debate: en monos los vecinos ocuparon la zona (Merzenich 1984), pero en humanos adultos el mapa siguió estable, incluso años después de la amputación (Schone 2025)."],
  srcT:'Fuentes'},
-fr:{title:'Homoncule : la carte du corps dans le cerveau',sub:'Ton cerveau garde une carte de ton corps. Lèvres, langue et doigts y ont bien plus de place que le dos ou les cuisses.',back:'← Sisa Evolusi',
+fr:{title:'Homoncule : la carte du corps dans le cerveau',sub:'Ton cerveau garde une carte de ton corps. Lèvres, langue et doigts y ont bien plus de place que le dos ou les cuisses.',back:'← Vestiges de l\'évolution',
  mapT:'Cartes sensorielle et motrice',mapP:'Dans les années 1930, Wilder Penfield a stimulé la surface du cerveau de patients épileptiques éveillés pendant l\'opération. Chaque point faisait sentir un contact sur une partie différente du corps, et les points juste devant faisaient bouger des muscles. L\'ordre est net : les pieds au sommet du crâne, puis le tronc, le bras, la main, le visage et la bouche sur le côté.',
  sensory:'Sensorielle (toucher)',motor:'Motrice (mouvement)',realL:'Corps réel',brainL:'Vu par le cerveau',play:'Lecture',pause:'Pause',rowsT:'Part du cortex, du sommet du crâne vers le côté',
  rowsN:'Les barres sont des estimations grossières lues sur les dessins de Penfield, pas des mesures. La tendance est solide : les parties sensibles ou aux gestes fins prennent beaucoup de place.',
@@ -143,9 +154,9 @@ fr:{title:'Homoncule : la carte du corps dans le cerveau',sub:'Ton cerveau garde
  clsL:'Classique (Penfield)',newL:'Gordon et al. 2023',foot:'Pied',hand:'Main',mouth:'Bouche',scan:'SCAN',legW:'Jambe',trunkW:'Tronc',armW:'Bras et main',faceW:'Visage',
  scanP:'Les régions du pied, de la main et de la bouche alternent avec des régions intermédiaires (hachurées) qui ne commandent aucun muscle précis. Elles sont reliées entre elles et au réseau cingulo-operculaire, impliqué dans la planification des actions, l\'éveil et le contrôle des organes internes. Les auteurs l\'appellent réseau d\'action somato-cognitif (SCAN). Ils en ont trouvé des équivalents chez le macaque et chez le bébé, signe que ce système est ancien. Le résultat est récent : attendons que d\'autres équipes le testent.',
  molT:'D\'autres animaux, d\'autres cartes',molP:'La carte du corps dans le cerveau suit le mode de vie. La taupe à nez étoilé a 22 appendices charnus sur le museau. Celui du centre est une « fovéa tactile » pour examiner les proies, et sa zone de cortex est bien plus grande que sa taille. L\'étoile apparaît même en bandes visibles à la surface du cerveau (Catania 2011).',
- cavT:'À lire avec prudence',cav:['La célèbre statue de l\'homoncule est une caricature. Penfield lui-même jugeait son dessin approximatif.','Les données de Penfield viennent de la chirurgie de l\'épilepsie, par stimulation électrique de la surface du cerveau ; les limites entre parties se chevauchent et varient d\'une personne à l\'autre.','La carte change avec l\'entraînement et les lésions : les violonistes ont une région plus grande pour les doigts gauches, et la région d\'un doigt perdu est reprise par ses voisins.'],
+ cavT:'À lire avec prudence',cav:['La célèbre statue de l\'homoncule est une caricature. Penfield lui-même jugeait son dessin approximatif.','Les données de Penfield viennent de la chirurgie de l\'épilepsie, par stimulation électrique de la surface du cerveau ; les limites entre parties se chevauchent et varient d\'une personne à l\'autre.',"La carte peut changer : les joueurs d’instruments à cordes ont une région plus grande pour les doigts gauches (Elbert 1995). Ce qui se passe après la perte d’un doigt ou d’une main est débattu : chez le singe, les voisins ont pris la place (Merzenich 1984), mais chez l’humain adulte la carte est restée stable, même des années après l’amputation (Schone 2025)."],
  srcT:'Sources'},
-ar:{title:'القُزَيْم: خريطة الجسم في دماغك',sub:'يحتفظ دماغك بخريطة لجسمك. تحصل الشفتان واللسان والأصابع على مساحة أكبر بكثير من الظهر أو الفخذين.',back:'Sisa Evolusi →',
+ar:{title:'القُزَيْم: خريطة الجسم في دماغك',sub:'يحتفظ دماغك بخريطة لجسمك. تحصل الشفتان واللسان والأصابع على مساحة أكبر بكثير من الظهر أو الفخذين.',back:'بقايا التطور →',
  mapT:'الخريطتان الحسية والحركية',mapP:'في ثلاثينيات القرن العشرين نبّه وايلدر بنفيلد سطح الدماغ لدى مرضى صرع مستيقظين أثناء الجراحة. كل نقطة جعلت المريض يشعر بلمسة في جزء مختلف من الجسم، والنقاط التي أمامها مباشرة حرّكت العضلات. الترتيب منظم: القدمان في أعلى الرأس، ثم الجذع والذراع واليد والوجه، والفم على الجانب.',
  sensory:'حسية (اللمس)',motor:'حركية',realL:'الجسم الحقيقي',brainL:'كما يراه الدماغ',play:'تشغيل',pause:'إيقاف',rowsT:'حصة القشرة، من أعلى الرأس إلى الجانب',
  rowsN:'أطوال الأشرطة تقديرات تقريبية من رسوم بنفيلد، وليست قياسات. النمط العام ثابت: الأجزاء الحساسة أو دقيقة الحركة تأخذ حصة كبيرة.',
@@ -154,8 +165,33 @@ ar:{title:'القُزَيْم: خريطة الجسم في دماغك',sub:'يح�
  clsL:'التقليدية (بنفيلد)',newL:'غوردون وزملاؤه 2023',foot:'القدم',hand:'اليد',mouth:'الفم',scan:'SCAN',legW:'الساق',trunkW:'الجذع',armW:'الذراع واليد',faceW:'الوجه',
  scanP:'تتناوب مناطق القدم واليد والفم مع مناطق بينية (مخططة) لا تحرّك عضلة بعينها. ترتبط هذه المناطق ببعضها وبالشبكة الحزامية الغطائية، المشاركة في تخطيط الأفعال واليقظة والتحكم في الأعضاء الداخلية. سمّاها المؤلفون شبكة الفعل الجسدي المعرفي (SCAN). ووجدوا نظائرها لدى قرود المكاك والرضّع، ما يدل على أن النظام قديم. الاكتشاف حديث، فلننتظر اختباره من فرق أخرى.',
  molT:'حيوانات أخرى، خرائط أخرى',molP:'تتبع خريطة الجسم في الدماغ طريقة عيش الحيوان. لخُلد الأنف النجمي 22 زائدة لحمية على خطمه. الزائدة الوسطى «نقرة لمسية» لفحص الفريسة، ومنطقتها في القشرة أكبر بكثير من حجمها. بل تظهر النجمة خطوطًا مرئية على سطح الدماغ (Catania 2011).',
- cavT:'اقرأها بحذر',cav:['تمثال القُزَيْم الشهير رسم كاريكاتيري. وصف بنفيلد نفسه رسمه بأنه تقريبي.','بيانات بنفيلد من جراحات الصرع بتنبيه سطح الدماغ كهربائيًا؛ الحدود بين الأجزاء متداخلة وتختلف بين الناس.','تتغير الخريطة بالتدريب والإصابة: لعازفي الكمان منطقة أكبر لأصابع اليد اليسرى، ومنطقة الإصبع المفقود تستولي عليها الأجزاء المجاورة.'],
+ cavT:'اقرأها بحذر',cav:['تمثال القُزَيْم الشهير رسم كاريكاتيري. وصف بنفيلد نفسه رسمه بأنه تقريبي.','بيانات بنفيلد من جراحات الصرع بتنبيه سطح الدماغ كهربائيًا؛ الحدود بين الأجزاء متداخلة وتختلف بين الناس.',"يمكن أن تتغير الخريطة: لدى عازفي الآلات الوترية منطقة أكبر لأصابع اليد اليسرى (Elbert 1995). أما ما يحدث بعد فقدان إصبع أو يد فموضع خلاف: لدى القرود استولت الأجزاء المجاورة على المنطقة (Merzenich 1984)، لكن لدى البالغين من البشر بقيت الخريطة مستقرة حتى بعد سنوات من البتر (Schone 2025)."],
  srcT:'المصادر'}};
+// mole section: [human, mole, slider label, note, bar title, nerve, brainstem, cortex]; ray 11 shares from Catania et al. 2011 (PLoS ONE)
+const MO={"id": ["Manusia", "Tikus tanah hidung-bintang", "Geser: bentuk tubuh menurut otak, dari manusia ke tikus tanah", "Skematis. Untuk tikus tanah hanya porsi tentakel yang diukur; ukuran cakar dan badan digambar kira-kira.", "Tentakel ke-11 (oranye): porsinya dari seluruh bintang", "Serabut saraf", "Batang otak", "Korteks"], "en": ["Human", "Star-nosed mole", "Slide: the body as the brain sees it, from human to mole", "Schematic. For the mole only the ray shares were measured; paw and body sizes are drawn by eye.", "Ray 11 (orange): its share of the whole star", "Nerve fibres", "Brainstem", "Cortex"], "zh": ["人", "星鼻鼹", "滑动:大脑眼中的身体,从人到鼹鼠", "示意图。鼹鼠只有触须的占比是测量值;爪和身体的大小是估画的。", "第11条触须(橙色):占整颗“星”的比例", "神经纤维", "脑干", "皮层"], "ja": ["ヒト", "ホシバナモグラ", "スライド:脳から見た体、ヒトからモグラへ", "模式図。モグラで測定されたのは突起の割合だけで、手と体の大きさは目安です。", "第11突起(オレンジ):星全体に占める割合", "神経線維", "脳幹", "皮質"], "es": ["Humano", "Topo de nariz estrellada", "Desliza: el cuerpo según el cerebro, del humano al topo", "Esquema. En el topo solo se midió la parte de los apéndices; patas y cuerpo están dibujados a ojo.", "Apéndice 11 (naranja): su parte de toda la estrella", "Fibras nerviosas", "Tronco encefálico", "Corteza"], "fr": ["Humain", "Taupe à nez étoilé", "Glisse : le corps vu par le cerveau, de l’humain à la taupe", "Schéma. Chez la taupe, seule la part des appendices a été mesurée ; pattes et corps sont dessinés à l’œil.", "Appendice 11 (orange) : sa part de toute l’étoile", "Fibres nerveuses", "Tronc cérébral", "Cortex"], "ar": ["الإنسان", "خُلد الأنف النجمي", "حرّك: الجسم كما يراه الدماغ، من الإنسان إلى الخُلد", "رسم تخطيطي. لدى الخُلد قيست حصص الزوائد فقط، أما حجم الكفين والجسم فمرسوم بالتقدير.", "الزائدة 11 (برتقالي): حصتها من النجمة كلها", "الألياف العصبية", "جذع الدماغ", "القشرة"]};
+const RAY11=[11,14,25];
+let mt=1;
+function moleDraw(){
+  const m=(a,b)=>a+(b-a)*mt,E=(x,y,rx,ry,f,e='')=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${f}" ${e}/>`;
+  const L=(x,y,X,Y,w,f)=>`<path d="M${f1(x)} ${f1(y)}L${f1(X)} ${f1(Y)}" stroke="${f}" stroke-width="${f1(w)}" stroke-linecap="round"/>`;
+  const hy=m(62,120),ny=m(60,122);let o='';
+  for(const s of[-1,1]){ // legs, then arms with five fingers that shorten into digging claws
+    o+=L(150+s*m(10,34),m(175,205),150+s*m(14,46),m(228,236),m(8,9),'var(--leg)')+E(150+s*m(20,52),m(232,240),m(13,12),m(6,6),'var(--leg)');
+    const hx=150+s*m(82,104),y=m(158,196),pr=m(15,21);
+    o+=L(150+s*m(20,40),m(118,170),hx,y,m(8,17),'var(--arm)')+E(hx,y,pr,pr*m(1,.9),'var(--arm)');
+    for(let j=0;j<5;j++){const a=(m(20,15)+j*m(33,30)-m(0,10))*Math.PI/180,l=pr+m(j===4?17:25,13);o+=L(hx,y,hx+s*Math.cos(a)*l,y+Math.sin(a)*l,m(9,5),'var(--arm)')}
+  }
+  o+=E(150,m(146,172),m(25,60),m(42,58),'var(--trunk)')+E(150,hy,m(40,50),m(44,46),'color-mix(in srgb,var(--face) 55%,var(--canvas))','stroke="var(--face)" stroke-width="1.5"');
+  for(const s of[-1,1])o+=E(150+s*m(16,38),m(46,86),m(6,2),m(6,2),'var(--canvas)','stroke="var(--face)" stroke-width="1.5"');
+  o+=E(150,m(92,176),m(12,6),m(11,4),'color-mix(in srgb,var(--mouth) 70%,#e8736b)')+E(150,m(82,170),m(27,10),m(10,4),'var(--mouth)');
+  for(const s of[-1,1]){ // 11 rays a side, top to bottom; ray 11 sits lowest beside the midline and is largest in the cortex
+    for(let r=1;r<=11;r++){const a=(-82+(r-1)*16.6)*Math.PI/180,l=m(3,r===11?62:46),w=m(2,r===11?17:7.5),cx=150+s*m(3,9);
+      o+=L(cx+s*Math.cos(a)*m(0,9),ny+Math.sin(a)*m(0,9),cx+s*Math.cos(a)*l,ny+Math.sin(a)*l,w,r===11?`color-mix(in srgb,var(--mouth) ${f1(mt*100)}%,var(--face))`:`color-mix(in srgb,var(--scan) ${f1(mt*100)}%,var(--face))`)}
+    o+=E(150+s*m(3,8),ny,m(1.5,4),m(1.5,4),'var(--canvas)');
+  }
+  mfig.innerHTML=o;mm.value=mt;
+}
+mm.oninput=()=>{mt=+mm.value;moleDraw()};
 const nav=(navigator.language||'id').slice(0,2);
 const [hm,ht]=location.hash.slice(1).split(',');
 const st={lang:localStorage.evoLang||(T[nav]?nav:'id'),m:hm==='motor'?'motor':'sensory',t:ht!==undefined&&!isNaN(+ht)?Math.min(1,Math.max(0,+ht)):1,timer:0};
@@ -207,10 +243,13 @@ function build(){
   langs.innerHTML=Object.entries(NAMES).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===st.lang}">${v}</button>`).join('');
   modes.querySelectorAll('button').forEach(b=>{b.textContent=N[b.dataset.m];b.setAttribute('aria-pressed',b.dataset.m===st.m)});
   cls.innerHTML=[['leg',12,N.legW],['trunk',4,N.trunkW],['arm',40,N.armW],['face',12,N.faceW],['mouth',32,N.mouth]].map(([g,v,l])=>`<div style="flex:${v};background:var(--${g})" title="${l}">${l}</div>`).join('');
-  document.getElementById('new').innerHTML=[['leg',16,N.foot],['scan',9,N.scan],['arm',33,N.hand],['scan',9,N.scan],['mouth',33,N.mouth]].map(([g,v,l])=>`<div class="${g==='scan'?'scan':''}" style="flex:${v};${g==='scan'?'':`background:var(--${g})`}" title="${l}">${l}</div>`).join('');
+  document.getElementById('new').innerHTML=[['leg',16,N.foot],['scan',9,N.scan],['arm',33,N.hand],['scan',9,N.scan],['mouth',33,N.mouth]].map(([g,v,l])=>`<div class="${g==='scan'?'scan':''}" style="flex:${v};${g==='scan'?'':`background:var(--${g})`}" title="${l}">${g==='scan'?`<b>${l}</b>`:l}</div>`).join('');
   cav.innerHTML=N.cav.map(x=>`<li>${x}</li>`).join('');
   fig.setAttribute('aria-label',N.title+': '+N[st.m]);
-  rows();draw();
+  const Q=MO[st.lang];mhL.textContent=Q[0];mmL.textContent=Q[1];mNote.textContent=Q[3];rayT.textContent=Q[4];
+  mm.setAttribute('aria-label',Q[2]);mfig.setAttribute('aria-label',Q[2]);
+  rays.innerHTML=RAY11.map((v,i)=>`<div class="r"><span>${Q[5+i]}</span><div><i style="width:${v/25*100}%;background:var(--mouth)"></i></div><b>${i===2?'~':''}${v}%</b></div>`).join('');
+  rows();draw();moleDraw();
 }
 langs.onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){st.lang=localStorage.evoLang=k;build()}};
 modes.onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(m){st.m=m;hash();build()}};
