@@ -7,7 +7,7 @@ Pages:
 - `bones.html`: limb and neck homology across species.
 - `embryo.html`: the embryo hourglass, Haeckel vs. the data.
 - `brownian.html`: Brownian motion, with a crowded *E. coli* scene inspired by David Goodsell's cell paintings (own shapes, speeds fitted to measured values).
-- `globe.html` + `dots.json`: copy of [Ancient dots](https://github.com/yonaa/ancient-dots) (PALEOMAP, C. R. Scotese, CC BY 4.0).
+- `globe.html` + `dots.json`, `plates.json`, `bounds.json`, `heights.webp`: copy of [Ancient dots](https://github.com/yonaa/ancient-dots) (plate model of Merdith et al. 2021; seas and heights from PaleoDEM, Scotese & Wright 2018; both CC BY 4.0).
 
 Data: `remnants.json` (base, Indonesian) plus `<lang>.json` translations; `build.sh` regenerates `data.js`.
 
