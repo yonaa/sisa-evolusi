@@ -182,6 +182,7 @@ for (const w of [1280, 360]) {
   assert.ok(await rm.evaluate(() => !st.run && play.getAttribute('aria-pressed') === 'false'), 'brownian reduced motion starts paused'); assert.ok(await rm.evaluate(() => !G.run && !gRaf && gPlay.getAttribute('aria-pressed') === 'false'), 'cell reduced motion'); await rm.close();
   const ix3 = await page(w, 'index.html');
   assert.equal(await ix3.locator('#brownLink[href="brownian.html"]').count(), 1);
+  for (const lang of ['id', 'en', 'zh', 'ja', 'es', 'fr', 'ar']) { await ix3.click(`#langs [data-k=${lang}]`); assert.ok(await ix3.evaluate(() => treeLink.href === 'https://yonaa.github.io/silsilah/' && treeLink.children[1].textContent.length > 3 && treeLink.children[2].textContent.length > 15), 'tree link ' + lang); }
   // videos: every item except darwin-tubercle (no reputable video found) has >= 1 YouTube id, and the filled gaps render on cards
   assert.deepEqual(await ix3.evaluate(() => D.items.map(i => i.id).filter(k => !(MEDIA[k]?.v.length && MEDIA[k].v.every(([v]) => /^[\w-]{11}$/.test(v))))), ['darwin-tubercle']);
   await ix3.click('#langs [data-k=en]');
